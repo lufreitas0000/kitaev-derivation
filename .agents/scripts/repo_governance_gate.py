@@ -223,35 +223,50 @@ def _parse_automation_contract_escrow(repo: Path) -> dict[str, Any]:
     return {"present": True, "current_sprint": cur_sprint, "escrows": escrows, "expired": expired}
 
 
-def _lineage_family(lineage: str) -> str:
-    low = lineage.strip().lower()
-    if "argon" in low:
-        raise ValueError(f"Banned Argon model lineage is forbidden by Rule 09 §2.1: {lineage!r}")
-    for prefixes, family in (
-        (("gpt-", "openai", "o3", "o4"), "openai"),
-        (("gemini", "google"), "google"),
-        (("claude", "anthropic"), "anthropic"),
-        (("qwen",), "qwen"),
-    ):
-        if low.startswith(prefixes):
-            return family
-    return low
+try:
+    from gate_core.lineage import provider_family as _lineage_family, sub_lineage as _sub_lineage
+except ImportError:
+    def _lineage_family(lineage: str) -> str:
+        low = lineage.strip().lower()
+        if "argon" in low:
+            raise ValueError(f"Banned Argon model lineage is forbidden by Rule 09 §2.1: {lineage!r}")
+        if any(tok in low for tok in ("gemini", "google", "neon", "carbon", "hydrogen", "flash")):
+            return "google"
+        if any(tok in low for tok in ("claude", "anthropic", "opus", "sonnet", "haiku")):
+            return "anthropic"
+        if any(tok in low for tok in ("gpt", "openai", "codex", "o3", "o4", "sol", "terra", "luna", "astra")):
+            return "openai"
+        if any(tok in low for tok in ("qwen", "ollama", "llama", "deepseek", "local")):
+            return "local"
+        return re.sub(r"[^a-z0-9]+", "-", low).strip("-") or "unknown"
 
-
-def _sub_lineage(lineage: str) -> str:
-    """Distinct intra-vendor sub-lineage for `inner_dev` review_scope (bans Argon)."""
-    fam = _lineage_family(lineage)
-    low = lineage.strip().lower()
-    if fam == "google":
-        if "neon" in low:
-            return "google-neon"
-        if "hydrogen" in low:
-            return "google-hydrogen"
-        if "flash" in low:
-            return "google-flash"
-        if "carbon" in low or low == "gemini-pro-orchestrator":
-            return "google-carbon"
-    return fam
+    def _sub_lineage(lineage: str) -> str:
+        """Distinct intra-vendor sub-lineage for `inner_dev` review_scope (mirrors gate_core.lineage)."""
+        fam = _lineage_family(lineage)
+        low = lineage.strip().lower()
+        if fam == "google":
+            if "neon" in low:
+                return "google-neon"
+            if "hydrogen" in low:
+                return "google-hydrogen"
+            if "flash" in low:
+                return "google-flash"
+            if "carbon" in low or low == "gemini-pro-orchestrator":
+                return "google-carbon"
+            return "google-other"
+        if fam == "anthropic":
+            for tok, out in (("opus", "anthropic-opus"), ("sonnet", "anthropic-sonnet"), ("haiku", "anthropic-haiku")):
+                if tok in low:
+                    return out
+            return "anthropic-other"
+        if fam == "openai":
+            for tok, out in (("sol", "openai-sol"), ("terra", "openai-terra"), ("luna", "openai-luna")):
+                if tok in low:
+                    return out
+            return "openai-gpt"
+        if fam == "local":
+            return "local-qwen" if "qwen" in low else "local-other"
+        return fam
 
 
 def validate_review_json(
@@ -342,6 +357,265 @@ def _scientific_diff_lines(repo: Path, base_ref: str | None) -> int:
     return changed
 
 
+_CONST_EXACT = frozenset({
+    "VERSION",
+    "rules/AGENTS.md",
+    "scripts/constitution_gate.py",
+    "scripts/repo_governance_gate.py",
+    "docs/CONSTITUTIONAL_AND_LEGISLATIVE_PROTOCOL.md",
+    ".github/workflows/pi-auth-gate.yml",
+    ".github/CODEOWNERS",
+    "constitution_manifest.json",
+    "constitution_manifest.json.sig",
+    "governance/pi_allowed_signers.pub",
+})
+_CONST_PREFIXES = ("core/", "scripts/gate_core/", "governance/ratification/")
+
+
+def _is_const_path_local(rel: str) -> bool:
+    import posixpath as _pp
+
+    raw = str(rel or "").strip().replace("\\", "/")
+    if not raw:
+        return False
+    norm = _pp.normpath(raw).lstrip("/")
+    return norm in _CONST_EXACT or any(norm.startswith(p) for p in _CONST_PREFIXES)
+
+
+def _git_has_blob(repo: Path, ref: str, rel: str) -> bool:
+    return _git(repo, ["cat-file", "-e", f"{ref}:{rel}"]).returncode == 0
+
+
+def _git_blob_bytes(repo: Path, ref: str, rel: str) -> bytes | None:
+    proc = subprocess.run(
+        ["git", "--no-optional-locks", "-C", str(repo), "cat-file", "-p", f"{ref}:{rel}"],
+        capture_output=True,
+        check=False,
+        timeout=15,
+    )
+    return proc.stdout if proc.returncode == 0 else None
+
+
+_UBD_CORE_FIELDS = (
+    "schema_version", "id", "slug", "title", "summary", "tier", "door", "risk",
+    "states_affected", "decision_makers", "options", "recommended",
+    "non_llm_anchors", "confirmation_check", "deadline", "debate", "red_objections",
+)
+
+
+def _verify_const_sig_standalone(
+    repo: Path,
+    eff_base: str | None,
+    payload_sha: str,
+    sig_path: Path,
+    *,
+    namespace: str = "pi-auth-code",
+    scope_id: str = "constitution_manifest.json",
+    action: str = "modify",
+    constitution_verifier: Any | None = None,
+) -> None:
+    """Verify a PI OpenSSH signature without ever trusting working-tree signers or code."""
+    if constitution_verifier is not None:
+        constitution_verifier.verify(
+            namespace=namespace,
+            scope_id=scope_id,
+            action=action,
+            payload_sha256=payload_sha,
+            signature=sig_path,
+        )
+        return
+
+    host_signers = Path("/etc/projects-hub/pi_allowed_signers")
+    fed_verify = Path("/usr/local/bin/fed-verify-sig")
+    if os.environ.get("SEC_INC_02B_ENFORCE") == "1" or host_signers.is_file():
+        if not fed_verify.is_file() or not os.access(fed_verify, os.X_OK):
+            raise PermissionError(f"Root PI verifier missing: {fed_verify}")
+        proc = subprocess.run(
+            [
+                str(fed_verify),
+                "--namespace", namespace,
+                "--scope-id", scope_id,
+                "--action", action,
+                "--sha256", payload_sha,
+                "--sig", str(sig_path),
+            ],
+            env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"},
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=15,
+        )
+        if proc.returncode != 0:
+            raise PermissionError((proc.stderr or proc.stdout or f"exit {proc.returncode}").strip())
+        return
+
+    # Standalone runner without host root anchor: trust ONLY eff_base's governance/pi_allowed_signers.pub!
+    if not eff_base:
+        raise PermissionError("Cannot anchor pi_allowed_signers.pub without eff_base or host root verifier")
+    base_signers = _git_blob_bytes(repo, eff_base, "governance/pi_allowed_signers.pub")
+    if not base_signers:
+        raise PermissionError(f"Missing trusted governance/pi_allowed_signers.pub at base {eff_base}")
+    import tempfile as _tf
+
+    envelope = (
+        f"SEC_INC_02B_V1\nnamespace={namespace}\nscope_id={scope_id}\n"
+        f"action={action}\npayload_sha256={payload_sha}\n"
+    ).encode("utf-8")
+    with _tf.TemporaryDirectory(prefix="rgg_signers_") as td:
+        sfile = Path(td) / "allowed_signers.pub"
+        sfile.write_bytes(base_signers)
+        proc = subprocess.run(
+            [
+                "/usr/bin/ssh-keygen", "-Y", "verify",
+                "-f", str(sfile), "-I", "pi@projects-hub",
+                "-n", namespace, "-s", str(sig_path),
+            ],
+            input=envelope,
+            env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"},
+            capture_output=True,
+            check=False,
+            timeout=15,
+        )
+    if proc.returncode != 0:
+        raise PermissionError(proc.stderr.decode("utf-8", errors="replace").strip() or f"exit {proc.returncode}")
+
+
+def _check_constitutional_modifications(
+    repo: Path,
+    eff_base: str | None,
+    *,
+    targeting_main: bool,
+    allow_unsigned_constitution: bool = False,
+    constitution_verifier: Any | None = None,
+) -> tuple[list[str], list[str]]:
+    """Layer 2 fail-closed guard on unsigned edits/deletions of protected constitutional paths.
+
+    Never imports working-tree code from `repo` and never trusts working-tree `pi_allowed_signers.pub`.
+    """
+    is_const_repo = (
+        (repo / "rules" / "AGENTS.md").is_file()
+        and (repo / "scripts" / "constitution_gate.py").is_file()
+    ) or (
+        bool(eff_base)
+        and (
+            _git_has_blob(repo, eff_base, "rules/AGENTS.md")
+            or _git_has_blob(repo, eff_base, "scripts/constitution_gate.py")
+            or _git_has_blob(repo, eff_base, "constitution_manifest.json")
+        )
+    )
+    if not is_const_repo:
+        return [], []
+
+    changed: set[str] = set()
+    if eff_base:
+        diff_out = _git(repo, ["diff", "--no-renames", "--name-only", eff_base]).stdout.splitlines()
+        changed.update(ln.strip() for ln in diff_out if ln.strip())
+    untracked = _git(repo, ["ls-files", "--others", "--exclude-standard"]).stdout.splitlines()
+    changed.update(ln.strip() for ln in untracked if ln.strip())
+
+    touched = sorted(rel for rel in changed if _is_const_path_local(rel))
+    # On main (eff_base == "HEAD"), committed drift yields an empty diff against HEAD;
+    # always verify the live manifest on disk whenever constitution_manifest.json or
+    # scripts/constitution_gate.py exists or is tracked at eff_base.
+    manifest_enrolled = (
+        (repo / "constitution_manifest.json").exists()
+        or (repo / "constitution_manifest.json").is_symlink()
+        or (repo / "scripts" / "constitution_gate.py").exists()
+        or (bool(eff_base) and _git_has_blob(repo, eff_base, "constitution_manifest.json"))
+    )
+    if not touched and not manifest_enrolled:
+        return [], []
+    label_touched = touched if touched else ["constitution_manifest.json (committed state check)"]
+
+    try:
+        import hashlib as _hl
+
+        mpath = repo / "constitution_manifest.json"
+        spath = repo / "constitution_manifest.json.sig"
+        if mpath.is_symlink() or not mpath.is_file():
+            raise PermissionError("Missing or symlinked constitution_manifest.json")
+        if spath.is_symlink() or not spath.is_file():
+            raise PermissionError("Missing or symlinked constitution_manifest.json.sig")
+        raw_manifest = mpath.read_bytes()
+        doc = json.loads(raw_manifest.decode("utf-8"))
+        files = doc.get("files") if isinstance(doc, dict) else None
+        if not isinstance(files, dict) or not files:
+            raise PermissionError("constitution_manifest.json missing non-empty 'files' map")
+        root_res = repo.resolve()
+        for rel, exp_sha in sorted(files.items()):
+            cand = repo / str(rel)
+            if cand.is_symlink() or not cand.is_file():
+                raise PermissionError(f"Protected constitutional file missing or symlinked: {rel}")
+            cand.resolve().relative_to(root_res)
+            if _hl.sha256(cand.read_bytes()).hexdigest() != str(exp_sha):
+                raise PermissionError(f"Protected constitutional file drifted from manifest: {rel}")
+        # Reject unmanifested new protected files or deleted core anchor files
+        for req_rel in ("rules/AGENTS.md", "scripts/constitution_gate.py"):
+            if not (repo / req_rel).is_file() or req_rel not in files:
+                raise PermissionError(f"Core constitutional anchor deleted or unmanifested: {req_rel}")
+        for sub in ("core", "scripts/gate_core"):
+            sdir = repo / sub
+            if sdir.is_dir() and not sdir.is_symlink():
+                for fp in sorted(sdir.rglob("*")):
+                    if fp.is_file() and "__pycache__" not in fp.parts and fp.suffix != ".pyc":
+                        rel_p = fp.relative_to(repo).as_posix()
+                        if rel_p not in files:
+                            raise PermissionError(f"Unmanifested protected file added: {rel_p}")
+        manifest_sha = _hl.sha256(raw_manifest).hexdigest()
+        _verify_const_sig_standalone(
+            repo,
+            eff_base,
+            manifest_sha,
+            spath,
+            constitution_verifier=constitution_verifier,
+        )
+        # Verify UBD ratification binding (ubd-resolve) whenever ratification dir exists, was touched, or targeting main
+        expected_ubd = str(doc.get("ratification_ubd") or "").strip()
+        ver = str(doc.get("constitution_version") or "").strip()
+        rat_dir = repo / "governance" / "ratification"
+        rat_touched = any(t.startswith("governance/ratification/") for t in touched)
+        if rat_touched or rat_dir.exists() or rat_dir.is_symlink() or targeting_main:
+            if not expected_ubd:
+                raise PermissionError("constitution_manifest.json missing required ratification_ubd")
+            if not ver:
+                raise PermissionError("constitution_manifest.json missing required constitution_version")
+            uj = rat_dir / f"{expected_ubd}.json"
+            us = rat_dir / f"{expected_ubd}.json.sig"
+            if rat_dir.is_symlink() or uj.is_symlink() or not uj.is_file() or us.is_symlink() or not us.is_file():
+                raise PermissionError(f"Missing or symlinked ratification evidence: governance/ratification/{expected_ubd}.json{{,.sig}}")
+            uj.resolve().relative_to(root_res)
+            us.resolve().relative_to(root_res)
+            urec = json.loads(uj.read_text(encoding="utf-8"))
+            if not isinstance(urec, dict) or str(urec.get("id") or "").strip() != expected_ubd:
+                raise PermissionError(f"Ratification docket mismatch: expected {expected_ubd!r}")
+            anchors = {str(a).strip() for a in (urec.get("non_llm_anchors") or [])} if isinstance(urec.get("non_llm_anchors"), list) else set()
+            if f"constitution_manifest_sha256:{manifest_sha}" not in anchors:
+                raise PermissionError("Ratification UBD signed non_llm_anchors missing exact constitution_manifest_sha256")
+            if f"constitution_version:{ver}" not in anchors:
+                raise PermissionError("Ratification UBD signed non_llm_anchors missing exact constitution_version")
+            core = {f: urec.get(f) for f in _UBD_CORE_FIELDS if f in urec}
+            ubd_sha = _hl.sha256(json.dumps(core, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
+            _verify_const_sig_standalone(
+                repo,
+                eff_base,
+                ubd_sha,
+                us,
+                namespace="ubd-resolve",
+                scope_id=expected_ubd,
+                action="OPT1",
+                constitution_verifier=constitution_verifier,
+            )
+        return [], []
+    except Exception as exc:
+        msg = (
+            f"[CONSTITUTION-UNSIGNED] Protected constitutional path(s) modified ({label_touched}) "
+            f"without valid PI-signed constitution_manifest.json.sig: {exc}"
+        )
+        if allow_unsigned_constitution and not targeting_main:
+            return [], [f"[STAGED-RC] {msg}"]
+        return [msg], []
+
+
 def evaluate_repository(
     repo_path: Path,
     *,
@@ -349,6 +623,8 @@ def evaluate_repository(
     target_branch: str = "",
     canonical_branch: str = "main",
     pr_labels: set[str] | None = None,
+    allow_unsigned_constitution: bool = False,
+    constitution_verifier: Any | None = None,
 ) -> dict[str, Any]:
     repo = repo_path.resolve()
     labels = {x.strip() for x in (pr_labels or set()) if x.strip()}
@@ -431,11 +707,44 @@ def evaluate_repository(
             elif cur_loc > PYTHON_SRC_LOC_LIMIT and prev_loc is not None:
                 warnings.append(f"[LEGACY-PY-GRANDFATHERED] {rel} ({cur_loc} LOC <= baseline {prev_loc} LOC)")
 
-    # 4. Validate doc/reviews/*.json if present
-    reviews_dir = repo / "doc" / "reviews"
+    # 4. Validate doc/reviews/*.json & governance/reviews/*.json (binding candidate_commit on release_main PRs)
+    head_sha = _git(repo, ["rev-parse", "--verify", "HEAD^{commit}"]).stdout.strip()
+    base_resolved = _git(repo, ["rev-parse", "--verify", f"{eff_base}^{{commit}}"]).stdout.strip() if eff_base else ""
+    valid_candidate_shas: set[str] = set()
+    if head_sha:
+        valid_candidate_shas.add(head_sha)
+        cur_c = head_sha
+        # Allow up to 2 trailing attestation-only commits (review receipts and/or detached PI .sig only)
+        for _ in range(2):
+            par_c = _git(repo, ["rev-parse", "--verify", f"{cur_c}~1^{{commit}}"]).stdout.strip()
+            if not par_c:
+                break
+            cfiles = [
+                ln.strip()
+                for ln in _git(repo, ["diff", "--no-renames", "--name-only", f"{par_c}..{cur_c}"]).stdout.splitlines()
+                if ln.strip()
+            ]
+            is_attest_only = bool(cfiles) and all(
+                f.startswith(("doc/reviews/", "governance/reviews/"))
+                or f == "constitution_manifest.json.sig"
+                or (f.startswith("governance/ratification/") and f.endswith(".json.sig"))
+                for f in cfiles
+            )
+            if not is_attest_only:
+                break
+            valid_candidate_shas.add(par_c)
+            cur_c = par_c
+    has_commits_ahead = bool(head_sha and base_resolved and head_sha != base_resolved)
+    has_wt_code_edits = any(
+        ln.strip() and not ln[3:].strip().startswith(("doc/reviews/", "governance/reviews/"))
+        for ln in _git(repo, ["status", "--porcelain"]).stdout.splitlines()
+    )
+
     valid_w5_approvals: list[str] = []
     cross_vendor_w5_approvals: list[str] = []
-    if reviews_dir.is_dir():
+    for reviews_dir in (repo / "doc" / "reviews", repo / "governance" / "reviews"):
+        if not reviews_dir.is_dir():
+            continue
         for rfile in sorted(reviews_dir.glob("*.json")):
             rel_r = rfile.relative_to(repo).as_posix()
             try:
@@ -449,7 +758,14 @@ def evaluate_repository(
                         valid_w5_approvals.append(rel_r)
                         raw_a = str(rdata.get("author_lineage") or rdata.get("producer_lineage") or "")
                         raw_r = str(rdata.get("reviewer_lineage") or "")
-                        if raw_a and raw_r and _lineage_family(raw_a) != _lineage_family(raw_r):
+                        cand_c = str(rdata.get("candidate_commit") or "").strip()
+                        r_scope = str(rdata.get("review_scope") or "").strip().lower()
+                        # Unbound empty candidate_commit is tolerated ONLY for uncommitted local working-tree fixtures without release_main scope
+                        allow_unbound_wt = (not cand_c) and (not has_commits_ahead) and has_wt_code_edits and r_scope != "release_main"
+                        commit_bound = allow_unbound_wt or (
+                            bool(cand_c) and (not valid_candidate_shas or cand_c in valid_candidate_shas)
+                        )
+                        if raw_a and raw_r and _lineage_family(raw_a) != _lineage_family(raw_r) and commit_bound:
                             cross_vendor_w5_approvals.append(rel_r)
             except Exception as exc:
                 errors.append(f"[REVIEW-RECORD-INVALID] {exc}")
@@ -468,6 +784,17 @@ def evaluate_repository(
                     f"[MAIN-GATE-W5-REQUIRED] PR targeting '{canonical_branch}' ({sci_diff_lines} scientific diff lines) "
                     f"requires >= 1 valid cross-vendor W5_red_team JSON record in doc/reviews/ with approving verdict."
                 )
+
+    # 6. Layer 2 Constitutional protection guard (when running on project-governance)
+    const_errs, const_warns = _check_constitutional_modifications(
+        repo,
+        eff_base,
+        targeting_main=targeting_main,
+        allow_unsigned_constitution=allow_unsigned_constitution,
+        constitution_verifier=constitution_verifier,
+    )
+    errors.extend(const_errs)
+    warnings.extend(const_warns)
 
     return {
         "ok": len(errors) == 0,
@@ -490,6 +817,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--target-branch", default=os.environ.get("GITHUB_BASE_REF", ""), help="Target PR base branch (e.g. main)")
     ap.add_argument("--canonical-branch", default="main", help="Canonical protected branch name (default: main)")
     ap.add_argument("--pr-labels", default=os.environ.get("GITHUB_PR_LABELS", ""), help="Comma-separated GitHub PR labels")
+    ap.add_argument("--allow-unsigned-constitution", action="store_true", help="Downgrade unsigned staged RC edits to warning on non-main branches")
     ap.add_argument("--json", action="store_true", help="Emit structured JSON report")
     args = ap.parse_args(argv)
 
@@ -500,6 +828,7 @@ def main(argv: list[str] | None = None) -> int:
         target_branch=args.target_branch,
         canonical_branch=args.canonical_branch,
         pr_labels=labels,
+        allow_unsigned_constitution=bool(args.allow_unsigned_constitution),
     )
     if args.json:
         print(json.dumps(report, indent=2, sort_keys=True))
