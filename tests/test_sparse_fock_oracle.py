@@ -51,11 +51,24 @@ def test_symbolic_cas_matches_66_state_sparse_oracle_to_machine_precision() -> N
 
 
 def test_finite_soc_intermediate_state_approaches_soc_projector_mode() -> None:
-    """Check finite_soc_full66 vs explicit soc_projector_charge_denom and reject ambiguous lam_soc=0.0."""
+    """Check finite_soc_full66 vs explicit soc_projector_charge_denom and reject ambiguous/non-finite lam_soc."""
     with pytest.raises(ValueError, match="soc_projector_charge_denom"):
         compute_fock_soc_finite_exchange(
             "z", U=4.0, J_H=0.6, t2=0.25, lam_soc=0.0, t1=0.05, t3=-0.15, t4=0.02
         )
+    for bad_lam in (float("nan"), float("inf"), float("-inf")):
+        with pytest.raises(ValueError, match="finite"):
+            compute_fock_soc_finite_exchange(
+                "z",
+                U=4.0,
+                J_H=0.6,
+                t2=0.25,
+                soc_mode="finite_soc_full66",
+                lam_soc=bad_lam,
+                t1=0.05,
+                t3=-0.15,
+                t4=0.02,
+            )
 
     res_proj = compute_fock_soc_finite_exchange(
         "z",

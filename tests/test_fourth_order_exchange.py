@@ -52,7 +52,7 @@ def test_fourth_order_exchange_matches_richardson_bdl_both_soc_modes() -> None:
 
 
 def test_fourth_order_rejects_ambiguous_zero_lambda_sentinel() -> None:
-    """Issue #4: lam_soc=0.0 must raise ValueError unless soc_mode='soc_projector_charge_denom' is explicit."""
+    """Issue #4 / W5-04: Reject lam_soc=0.0 without explicit soc_mode and reject NaN/inf lam_soc."""
     with pytest.raises(ValueError, match="soc_projector_charge_denom"):
         compute_fourth_order_fock_exchange("z", U=3.0, J_H=0.48, t2=0.16, lam_soc=0.0)
     with pytest.raises(ValueError, match="strictly positive"):
@@ -68,6 +68,20 @@ def test_fourth_order_rejects_ambiguous_zero_lambda_sentinel() -> None:
             soc_mode="soc_projector_charge_denom",
             lam_soc=0.15,
         )
+    for bad_lam in (float("nan"), float("inf"), float("-inf")):
+        with pytest.raises(ValueError, match="finite"):
+            compute_fourth_order_fock_exchange(
+                "z", U=3.0, J_H=0.48, t2=0.16, soc_mode="finite_soc_full66", lam_soc=bad_lam
+            )
+        with pytest.raises(ValueError, match="finite"):
+            compute_fourth_order_fock_exchange(
+                "z",
+                U=3.0,
+                J_H=0.48,
+                t2=0.16,
+                soc_mode="soc_projector_charge_denom",
+                lam_soc=bad_lam,
+            )
 
 
 def test_fourth_order_exact_analytical_hubbard_limit() -> None:
@@ -128,7 +142,9 @@ def test_fourth_order_exchange_c3_bond_covariance() -> None:
 
 def test_six_site_hexagon_ring_exchange_matches_bdl_peierls_oracle() -> None:
     res = compute_hexagon_ring_exchange(u_eff=3.0, t_iso=0.18, t_kitaev=0.09)
-    # 924x924 IEEE float64 eigh conditioning floor at O(s^6 ~ 1e-7) gives < 2e-7 abs (< 2e-3 rel)
+    # At default probe scale bdl_scale=0.08, the ~1e-7..5.19e-7 residual is dominated by finite-step
+    # Richardson extrapolation error (halving bdl_scale 0.08 -> 0.04 reduces the RuCl3-scale residual
+    # from 5.19e-7 to 9.83e-9), not a float64 conditioning floor.
     assert res.resolvent_vs_bdl_max_diff < 2e-7
     assert res.ring_frobenius_norm > 0.0
     assert np.isfinite(res.k_ring_wp)

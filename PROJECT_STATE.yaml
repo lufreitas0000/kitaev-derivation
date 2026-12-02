@@ -66,7 +66,7 @@ verified_invariants:
     status: verified_symbolic_and_fock_oracle
   - id: KD-003
     name: "Fourth-Order BDL/Takahashi Small-eps Coefficients & Explicit SOC Modes"
-    equation: "max|Heff^(4) - BDL_Richardson_3pt| <= 7.80e-10 (soc_projector_charge_denom 34-state & finite_soc_full66 66-state); O(t^4 / U^2 lam_SOC) neutral j=3/2 chain vanishes in soc_projector_charge_denom and reaches -0.00180 in J4 for RuCl3 (lam=0.15); physical-hopping g=1 error tracked separately in Issue #7"
+    equation: "max|Heff^(4) - BDL_Richardson_3pt| <= 7.80e-10 (7.7974e-10 on RuCl3 finSOC 0.15; soc_projector_charge_denom 34-state omits O(t^4/(Delta_ch^2 Delta_SOC)) neutral j=3/2 paths); for RuCl3 (lam=0.15), J4=-1.79679e-3 splits into -1.88565e-3 (neutral j=3/2 chain) + 8.88617e-5 (folded renorm); physical-hopping g=1 error tracked separately in Issue #7"
     status: verified_bdl_richardson_oracle
   - id: KD-004
     name: "Segregated 924-State Phenomenological Kramers Hexagon Winding Exchange (v2, W_p=yzxyzx) & Lean 4 Bridge"
