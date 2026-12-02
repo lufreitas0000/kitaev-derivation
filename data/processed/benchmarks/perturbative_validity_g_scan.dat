@@ -1,0 +1,83 @@
+# generator_script: scripts/export_perturbative_validity.py
+# git_sha: f121beca5ab1128c6ca9492d9350f32edcd14423
+# git_clean: true
+# git_dirty: false
+# config_sha256: 4eef34cb45ac798c8f0c13700cb7d653878e94d4018e25a7c8849af401d01b43
+# timestamp: 2026-12-02T17:09:00.870367+00:00
+# rng_seed: null (deterministic_exact)
+# conventions_tag: conventions-v3.0
+# parameters: {"bond_cases":[["alpha_RuCl3_soc_proj_ref","soc_projector_charge_denom",3.0,0.48,null,0.05,0.16,-0.19,-0.02,0.0],["alpha_RuCl3_finSOC_0p15_ref","finite_soc_full66",3.0,0.48,0.15,0.05,0.16,-0.19,-0.02,0.0],["Na2IrO3_soc_proj_ref","soc_projector_charge_denom",2.0,0.3,null,0.05,0.25,-0.2,-0.01,0.0],["Na2IrO3_finSOC_0p40_ref","finite_soc_full66",2.0,0.3,0.4,0.05,0.25,-0.2,-0.01,0.0],["alpha_RuCl3_biased_d0p30_soc_proj","soc_projector_charge_denom",2.6,0.3,null,0.013,0.16,-0.033,-0.02,0.3]],"conventions_tag":"conventions-v3.0","g_grid":[0.0,0.025,0.05,0.1,0.2,0.35,0.5,0.75,1.0],"hubbard_dimer_control":{"U":4.0,"g":1.0,"t":0.2},"small_soc_counterexample":{"J_H":0.48,"U":3.0,"lam_soc":0.02,"t1":0.05,"t2":0.16,"t3":-0.19,"t4":-0.02},"triangle_cases":[{"J_H":0.4,"U":2.4,"eps_j":0.0,"eps_k":0.0,"eps_l":0.0,"lam_soc":null,"regime":"tri_pe2020_soc_proj","soc_mode":"soc_projector_charge_denom","t1":0.0,"t2":0.16,"t2_prime":0.06,"t3":0.0,"t4":0.0},{"J_H":0.3,"U":2.6,"eps_j":0.0,"eps_k":0.0,"eps_l":0.0,"lam_soc":null,"regime":"tri_freitas2024_soc_proj","soc_mode":"soc_projector_charge_denom","t1":0.013,"t2":0.16,"t2_prime":-0.06,"t3":-0.033,"t4":0.0},{"J_H":0.3,"U":2.6,"eps_j":0.1,"eps_k":-0.05,"eps_l":-0.05,"lam_soc":null,"regime":"tri_RuCl3_t4_biased_soc_proj","soc_mode":"soc_projector_charge_denom","t1":0.013,"t2":0.16,"t2_prime":-0.06,"t3":-0.033,"t4":-0.02},{"J_H":0.3,"U":2.6,"eps_j":0.0,"eps_k":0.0,"eps_l":0.0,"lam_soc":0.15,"regime":"tri_freitas2024_finSOC_0p15","soc_mode":"finite_soc_full66","t1":0.013,"t2":0.16,"t2_prime":-0.06,"t3":-0.033,"t4":0.0}]}
+# METRICS: centered spectral-norm errors relative to exact BDL direct rotation in same SW gauge; R_BDL = Delta / (16 ||V||_2) (BDL Lemma 3.4 conservative sufficient bound); bond couplings in spin_12 meV (Pauli = spin_12 / 4); triangle odd_rel_err_3 isolates odd-in-t2' connected channel from O(t_NN^4) isolated-wedge background.
+regime kind soc_mode g r_bdl gap_next sigma_min_p0 h_rel_err_2 h_rel_err_high dn_rel_err_pert dn_odd_rel_err_3 J_24_meV J_ex_meV K_24_meV K_ex_meV valid
+alpha_RuCl3_soc_proj_ref bond_66 soc_projector_charge_denom 0.025 0.384204 1.560019 0.999992 3.637878e-05 1.534603e-09 0.000000e+00 NA -0.001535 -0.001535 -0.001221 -0.001221 1
+alpha_RuCl3_soc_proj_ref bond_66 soc_projector_charge_denom 0.050 0.384204 1.560075 0.999969 1.455126e-04 2.455311e-08 0.000000e+00 NA -0.006140 -0.006140 -0.004883 -0.004883 1
+alpha_RuCl3_soc_proj_ref bond_66 soc_projector_charge_denom 0.100 0.384204 1.560301 0.999877 5.820098e-04 3.928062e-07 0.000000e+00 NA -0.024549 -0.024549 -0.019522 -0.019522 1
+alpha_RuCl3_soc_proj_ref bond_66 soc_projector_charge_denom 0.200 0.384204 1.561204 0.999509 2.327392e-03 6.282121e-06 0.000000e+00 NA -0.098014 -0.098014 -0.077913 -0.077914 1
+alpha_RuCl3_soc_proj_ref bond_66 soc_projector_charge_denom 0.350 0.384204 1.563682 0.998505 7.122218e-03 5.884820e-05 0.000000e+00 NA -0.298628 -0.298644 -0.237153 -0.237175 1
+alpha_RuCl3_soc_proj_ref bond_66 soc_projector_charge_denom 0.500 0.384204 1.567500 0.996976 1.451821e-02 2.446454e-04 0.000000e+00 NA -0.604590 -0.604731 -0.479391 -0.479577 1
+alpha_RuCl3_soc_proj_ref bond_66 soc_projector_charge_denom 0.750 0.384204 1.576794 0.993333 3.257460e-02 1.233022e-03 0.000000e+00 NA -1.333558 -1.335132 -1.053291 -1.055351 1
+alpha_RuCl3_soc_proj_ref bond_66 soc_projector_charge_denom 1.000 0.384204 1.589657 0.988472 5.769080e-02 3.873560e-03 0.000000e+00 NA -2.304144 -2.312756 -1.809452 -1.820621 1
+alpha_RuCl3_finSOC_0p15_ref bond_66 finite_soc_full66 0.025 0.033168 0.224961 0.999994 1.611485e-04 1.032042e-08 0.000000e+00 NA -0.001062 -0.001062 -0.000992 -0.000992 1
+alpha_RuCl3_finSOC_0p15_ref bond_66 finite_soc_full66 0.050 0.033168 0.224846 0.999976 6.443569e-04 1.650475e-07 0.000000e+00 NA -0.004258 -0.004258 -0.003964 -0.003964 1
+alpha_RuCl3_finSOC_0p15_ref bond_66 finite_soc_full66 0.100 0.033168 0.224383 0.999905 2.573644e-03 2.635705e-06 0.000000e+00 NA -0.017167 -0.017167 -0.015784 -0.015784 1
+alpha_RuCl3_finSOC_0p15_ref bond_66 finite_soc_full66 0.200 0.033168 0.222538 0.999612 1.023449e-02 4.184932e-05 0.000000e+00 NA -0.070825 -0.070834 -0.061970 -0.061950 1
+alpha_RuCl3_finSOC_0p15_ref bond_66 finite_soc_full66 0.350 0.033168 0.217511 0.998735 3.084815e-02 3.843168e-04 0.000000e+00 NA -0.235060 -0.235311 -0.179963 -0.179391 1
+alpha_RuCl3_finSOC_0p15_ref bond_66 finite_soc_full66 0.500 0.033168 0.209874 0.997180 6.145668e-02 1.549343e-03 0.000000e+00 NA -0.536987 -0.539073 -0.336295 -0.331433 1
+alpha_RuCl3_finSOC_0p15_ref bond_66 finite_soc_full66 0.750 0.033168 0.191823 0.992349 1.306702e-01 7.238679e-03 0.000000e+00 NA -1.524063 -1.546507 -0.585842 -0.530734 1
+alpha_RuCl3_finSOC_0p15_ref bond_66 finite_soc_full66 1.000 0.033168 0.168089 0.983265 2.157581e-01 2.040195e-02 0.000000e+00 NA -3.495539 -3.609836 -0.616339 -0.312413 1
+Na2IrO3_soc_proj_ref bond_66 soc_projector_charge_denom 0.025 0.202012 1.100050 0.999971 1.366275e-04 2.165176e-08 0.000000e+00 NA -0.001700 -0.001700 -0.011113 -0.011113 1
+Na2IrO3_soc_proj_ref bond_66 soc_projector_charge_denom 0.050 0.202012 1.100202 0.999885 5.464742e-04 3.463926e-07 0.000000e+00 NA -0.006799 -0.006799 -0.044432 -0.044432 1
+Na2IrO3_soc_proj_ref bond_66 soc_projector_charge_denom 0.100 0.202012 1.100806 0.999541 2.185325e-03 5.540006e-06 0.000000e+00 NA -0.027143 -0.027143 -0.177439 -0.177440 1
+Na2IrO3_soc_proj_ref bond_66 soc_projector_charge_denom 0.200 0.202012 1.103220 0.998177 8.732213e-03 8.849550e-05 0.000000e+00 NA -0.107748 -0.107758 -0.705128 -0.705191 1
+Na2IrO3_soc_proj_ref bond_66 soc_projector_charge_denom 0.350 0.202012 1.109814 0.994531 2.666737e-02 8.263424e-04 0.000000e+00 NA -0.323047 -0.323316 -2.120463 -2.122217 1
+Na2IrO3_soc_proj_ref bond_66 soc_projector_charge_denom 0.500 0.202012 1.119884 0.989173 5.419498e-02 3.419094e-03 0.000000e+00 NA -0.637415 -0.639636 -4.204495 -4.218916 1
+Na2IrO3_soc_proj_ref bond_66 soc_projector_charge_denom 0.750 0.202012 1.143976 0.977287 1.207674e-01 1.705053e-02 0.000000e+00 NA -1.313604 -1.337333 -8.781915 -8.934019 1
+Na2IrO3_soc_proj_ref bond_66 soc_projector_charge_denom 1.000 0.202012 1.176429 0.963048 2.120961e-01 5.287874e-02 0.000000e+00 NA -2.035190 -2.157835 -13.924331 -14.699182 1
+Na2IrO3_finSOC_0p40_ref bond_66 finite_soc_full66 0.025 0.062417 0.599867 0.999988 1.367263e-04 9.250784e-09 0.000000e+00 NA +0.000087 +0.000087 -0.005439 -0.005439 1
+Na2IrO3_finSOC_0p40_ref bond_66 finite_soc_full66 0.050 0.062417 0.599468 0.999952 5.466893e-04 1.479855e-07 0.000000e+00 NA +0.000338 +0.000338 -0.021757 -0.021757 1
+Na2IrO3_finSOC_0p40_ref bond_66 finite_soc_full66 0.100 0.062417 0.597877 0.999807 2.183310e-03 2.366032e-06 0.000000e+00 NA +0.001219 +0.001219 -0.087055 -0.087055 1
+Na2IrO3_finSOC_0p40_ref bond_66 finite_soc_full66 0.200 0.062417 0.591613 0.999223 8.678473e-03 3.774600e-05 0.000000e+00 NA +0.002730 +0.002739 -0.348635 -0.348625 1
+Na2IrO3_finSOC_0p40_ref bond_66 finite_soc_full66 0.350 0.062417 0.575125 0.997579 2.612598e-02 3.512100e-04 0.000000e+00 NA -0.009698 -0.009436 -1.071182 -1.070891 1
+Na2IrO3_finSOC_0p40_ref bond_66 finite_soc_full66 0.500 0.062417 0.551475 0.994937 5.194630e-02 1.445214e-03 0.000000e+00 NA -0.076750 -0.074497 -2.197080 -2.194614 1
+Na2IrO3_finSOC_0p40_ref bond_66 finite_soc_full66 0.750 0.062417 0.500819 0.987986 1.098723e-01 7.110989e-03 0.000000e+00 NA -0.486793 -0.460393 -5.004059 -4.976278 1
+Na2IrO3_finSOC_0p40_ref bond_66 finite_soc_full66 1.000 0.062417 0.442220 0.977320 1.799309e-01 2.165290e-02 0.000000e+00 NA -1.647187 -1.493824 -9.047004 -8.894225 1
+alpha_RuCl3_biased_d0p30_soc_proj bond_66 soc_projector_charge_denom 0.025 0.460130 1.400011 0.999996 2.090990e-05 5.056109e-10 3.279860e-05 NA -0.000113 -0.000113 -0.003365 -0.003365 1
+alpha_RuCl3_biased_d0p30_soc_proj bond_66 soc_projector_charge_denom 0.050 0.460130 1.400045 0.999983 8.363877e-05 8.089704e-09 1.311951e-04 NA -0.000450 -0.000450 -0.013458 -0.013458 1
+alpha_RuCl3_biased_d0p30_soc_proj bond_66 soc_projector_charge_denom 0.100 0.460130 1.400180 0.999934 3.345420e-04 1.294274e-07 5.247906e-04 NA -0.001801 -0.001801 -0.053817 -0.053817 1
+alpha_RuCl3_biased_d0p30_soc_proj bond_66 soc_projector_charge_denom 0.200 0.460130 1.400719 0.999735 1.337958e-03 2.070339e-06 2.099328e-03 NA -0.007197 -0.007197 -0.215057 -0.215057 1
+alpha_RuCl3_biased_d0p30_soc_proj bond_66 soc_projector_charge_denom 0.350 0.460130 1.402200 0.999192 4.095735e-03 1.940465e-05 6.430587e-03 NA -0.021985 -0.021985 -0.656838 -0.656850 1
+alpha_RuCl3_biased_d0p30_soc_proj bond_66 soc_projector_charge_denom 0.500 0.460130 1.404485 0.998359 8.353115e-03 8.073675e-05 1.312805e-02 NA -0.044688 -0.044691 -1.334893 -1.334995 1
+alpha_RuCl3_biased_d0p30_soc_proj bond_66 soc_projector_charge_denom 0.750 0.460130 1.410062 0.996350 1.876437e-02 4.077216e-04 2.956247e-02 NA -0.099560 -0.099594 -2.972663 -2.973807 1
+alpha_RuCl3_biased_d0p30_soc_proj bond_66 soc_projector_charge_denom 1.000 0.460130 1.417817 0.993613 3.328530e-02 1.284235e-03 5.261633e-02 NA -0.174539 -0.174727 -5.207960 -5.214282 1
+tri_pe2020_soc_proj triangle_816 soc_projector_charge_denom 0.025 0.135826 1.192537 0.999987 1.224490e-03 3.826635e-05 5.828344e-02 2.276678e-04 NA NA NA NA 1
+tri_pe2020_soc_proj triangle_816 soc_projector_charge_denom 0.050 0.135826 1.185119 0.999947 2.409299e-03 1.533089e-04 1.144234e-01 9.105843e-04 NA NA NA NA 1
+tri_pe2020_soc_proj triangle_816 soc_projector_charge_denom 0.100 0.135826 1.170417 0.999786 4.664071e-03 6.151986e-04 2.207510e-01 3.640952e-03 NA NA NA NA 1
+tri_pe2020_soc_proj triangle_816 soc_projector_charge_denom 0.200 0.135826 1.141552 0.999139 8.750676e-03 2.476746e-03 4.124542e-01 1.454169e-02 NA NA NA NA 1
+tri_pe2020_soc_proj triangle_816 soc_projector_charge_denom 0.350 0.135826 1.099621 0.997346 1.404365e-02 7.660149e-03 6.572368e-01 4.434907e-02 NA NA NA NA 1
+tri_pe2020_soc_proj triangle_816 soc_projector_charge_denom 0.500 0.135826 1.059354 0.994557 1.887542e-02 1.579043e-02 8.619044e-01 8.993344e-02 NA NA NA NA 1
+tri_pe2020_soc_proj triangle_816 soc_projector_charge_denom 0.750 0.135826 0.996006 0.987697 2.853381e-02 3.613628e-02 1.136603e+00 1.992746e-01 NA NA NA NA 1
+tri_pe2020_soc_proj triangle_816 soc_projector_charge_denom 1.000 0.135826 0.937433 0.978129 4.460587e-02 6.534716e-02 1.315315e+00 3.470092e-01 NA NA NA NA 1
+tri_freitas2024_soc_proj triangle_816 soc_projector_charge_denom 0.025 0.190133 1.692355 0.999993 1.038223e-03 2.155686e-05 7.176952e-02 1.863030e-04 NA NA NA NA 1
+tri_freitas2024_soc_proj triangle_816 soc_projector_charge_denom 0.050 0.190133 1.684754 0.999971 2.097710e-03 8.609434e-05 1.350584e-01 7.451183e-04 NA NA NA NA 1
+tri_freitas2024_soc_proj triangle_816 soc_projector_charge_denom 0.100 0.190133 1.669687 0.999883 4.281712e-03 3.433380e-04 2.413297e-01 2.978993e-03 NA NA NA NA 1
+tri_freitas2024_soc_proj triangle_816 soc_projector_charge_denom 0.200 0.190133 1.640088 0.999533 8.918628e-03 1.365439e-03 3.966721e-01 1.189233e-02 NA NA NA NA 1
+tri_freitas2024_soc_proj triangle_816 soc_projector_charge_denom 0.350 0.190133 1.597017 0.998582 1.658593e-02 4.148301e-03 5.451096e-01 3.622241e-02 NA NA NA NA 1
+tri_freitas2024_soc_proj triangle_816 soc_projector_charge_denom 0.500 0.190133 1.555519 0.997131 2.517740e-02 8.404893e-03 6.386529e-01 7.330620e-02 NA NA NA NA 1
+tri_freitas2024_soc_proj triangle_816 soc_projector_charge_denom 0.750 0.190133 1.489793 0.993646 4.179452e-02 1.871530e-02 7.336444e-01 1.616123e-01 NA NA NA NA 1
+tri_freitas2024_soc_proj triangle_816 soc_projector_charge_denom 1.000 0.190133 1.428263 0.988903 6.243682e-02 3.299132e-02 7.900719e-01 2.793256e-01 NA NA NA NA 1
+tri_RuCl3_t4_biased_soc_proj triangle_816 soc_projector_charge_denom 0.025 0.170341 1.543751 0.999992 1.056866e-03 2.088885e-05 3.827707e-05 6.300843e-05 NA NA NA NA 1
+tri_RuCl3_t4_biased_soc_proj triangle_816 soc_projector_charge_denom 0.050 0.170341 1.537453 0.999969 2.136168e-03 8.343286e-05 1.528346e-04 2.520352e-04 NA NA NA NA 1
+tri_RuCl3_t4_biased_soc_proj triangle_816 soc_projector_charge_denom 0.100 0.170341 1.524739 0.999878 4.363668e-03 3.327721e-04 6.090702e-04 1.008171e-03 NA NA NA NA 1
+tri_RuCl3_t4_biased_soc_proj triangle_816 soc_projector_charge_denom 0.200 0.170341 1.499027 0.999513 9.105204e-03 1.323882e-03 2.416882e-03 4.033159e-03 NA NA NA NA 1
+tri_RuCl3_t4_biased_soc_proj triangle_816 soc_projector_charge_denom 0.350 0.170341 1.460311 0.998521 1.698055e-02 4.029606e-03 7.303131e-03 1.235519e-02 NA NA NA NA 1
+tri_RuCl3_t4_biased_soc_proj triangle_816 soc_projector_charge_denom 0.500 0.170341 1.421986 0.997008 2.584661e-02 8.178831e-03 1.468035e-02 2.522409e-02 NA NA NA NA 1
+tri_RuCl3_t4_biased_soc_proj triangle_816 soc_projector_charge_denom 0.750 0.170341 1.359887 0.993374 4.305404e-02 1.825981e-02 3.207844e-02 5.678256e-02 NA NA NA NA 1
+tri_RuCl3_t4_biased_soc_proj triangle_816 soc_projector_charge_denom 1.000 0.170341 1.300639 0.988426 6.362019e-02 3.225771e-02 5.509109e-02 1.009168e-01 NA NA NA NA 1
+tri_freitas2024_finSOC_0p15 triangle_816 finite_soc_full66 0.025 0.020550 0.224979 0.999994 8.636695e-04 9.823218e-05 1.334647e-01 8.766909e-04 NA NA NA NA 1
+tri_freitas2024_finSOC_0p15 triangle_816 finite_soc_full66 0.050 0.020550 0.224915 0.999977 1.586016e-03 3.927732e-04 2.406957e-01 3.516066e-03 NA NA NA NA 1
+tri_freitas2024_finSOC_0p15 triangle_816 finite_soc_full66 0.100 0.020550 0.224659 0.999908 2.695537e-03 1.568830e-03 4.016431e-01 1.421502e-02 NA NA NA NA 1
+tri_freitas2024_finSOC_0p15 triangle_816 finite_soc_full66 0.200 0.020550 0.223644 0.999628 4.791578e-03 6.241056e-03 6.017131e-01 5.638542e-02 NA NA NA NA 1
+tri_freitas2024_finSOC_0p15 triangle_816 finite_soc_full66 0.350 0.020550 0.220878 0.998830 1.297056e-02 1.883542e-02 7.646742e-01 1.676470e-01 NA NA NA NA 1
+tri_freitas2024_finSOC_0p15 triangle_816 finite_soc_full66 0.500 0.020550 0.216664 0.997516 2.796622e-02 3.759562e-02 8.589682e-01 3.262703e-01 NA NA NA NA 1
+tri_freitas2024_finSOC_0p15 triangle_816 finite_soc_full66 0.750 0.020550 0.206589 0.993863 6.499133e-02 8.021517e-02 9.514250e-01 6.504275e-01 NA NA NA NA 1
+tri_freitas2024_finSOC_0p15 triangle_816 finite_soc_full66 1.000 0.020550 0.193038 0.987730 1.133943e-01 1.327012e-01 1.001920e+00 9.603617e-01 NA NA NA NA 1
