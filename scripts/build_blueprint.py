@@ -23,6 +23,12 @@ def main() -> int:
         if exp_file.is_file()
         else "Run scripts/generate_benchmarks.py first."
     )
+    hex_file = ROOT / "data" / "exports" / "phenomenological_kramers_hexagon_ring_v2.dat"
+    hex_preview = (
+        html.escape(hex_file.read_text(encoding="utf-8"))
+        if hex_file.is_file()
+        else "Run scripts/generate_benchmarks.py first."
+    )
     mermaid_code = "\n".join(
         [
             "flowchart LR",
@@ -89,6 +95,8 @@ def main() -> int:
 <h2>ACID Benchmark Tables</h2>
 <pre>{dat_preview}</pre>
 <pre>{exp_preview}</pre>
+<h3>Segregated Phenomenological Kramers Hexagon Winding Exchange (v2, W_p = yzxyzx)</h3>
+<pre>{hex_preview}</pre>
 </body>
 </html>
 """

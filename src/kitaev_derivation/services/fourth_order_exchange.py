@@ -20,6 +20,42 @@ from kitaev_derivation.services.sparse_fock_oracle import (
 ComplexArray = NDArray[np.complex128]
 FloatArray = NDArray[np.float64]
 
+# 6 honeycomb plaquette edges (0-1, 1-2, 2-3, 3-4, 4-5, 5-0) carry Kitaev bond axes (x, y, z, x, y, z).
+# Therefore the outward (missing) bond axes defining the commuting Kitaev flux operator
+# W_p = sigma_0^y sigma_1^z sigma_2^x sigma_3^y sigma_4^z sigma_5^x are (y, z, x, y, z, x).
+HEXAGON_BOND_AXES: tuple[int, ...] = (0, 1, 2, 0, 1, 2)
+HEXAGON_WP_OUTWARD_AXES: tuple[int, ...] = (1, 2, 0, 1, 2, 0)
+HEXAGON_WP_AXIS_LABEL: str = "yzxyzx"
+_PAULI_LABELS: str = "IXYZ"
+_PAULI_4: tuple[ComplexArray, ...] = (
+    np.array([[1.0, 0.0], [0.0, 1.0]], dtype=np.complex128),
+    np.array([[0.0, 1.0], [1.0, 0.0]], dtype=np.complex128),
+    np.array([[0.0, -1.0j], [1.0j, 0.0]], dtype=np.complex128),
+    np.array([[1.0, 0.0], [0.0, -1.0]], dtype=np.complex128),
+)
+
+
+@dataclass(frozen=True)
+class PauliDecomposition6Q:
+    """Exact 4^6 = 4096-string Pauli expansion of a 64x64 Hermitian 6-qubit operator."""
+
+    coeffs: FloatArray
+    parseval_residual: float
+    scalar_identity_coeff: float
+    nonzero_count: int
+    weight6_frobenius_fraction: float
+    top_terms: tuple[tuple[str, float], ...]
+
+    def coeff(self, pauli_string: str) -> float:
+        """Return exact real coefficient c_P = Tr(P H) / 64 for a 6-character Pauli string in 'IXYZ'."""
+        norm_s = pauli_string.upper()
+        if len(norm_s) != 6 or any(ch not in _PAULI_LABELS for ch in norm_s):
+            raise ValueError(
+                f"Expected 6-character Pauli string over 'IXYZ', got {pauli_string!r}."
+            )
+        idx = tuple(_PAULI_LABELS.index(ch) for ch in norm_s)
+        return float(self.coeffs[idx])
+
 
 @dataclass(frozen=True)
 class FourthOrderExchangeResult:
@@ -48,15 +84,24 @@ class FourthOrderExchangeResult:
 
 @dataclass(frozen=True)
 class HexagonRingExchangeResult:
-    """Exact 6-site half-filled Kramers hexagon 6th-order Peierls ring exchange."""
+    """Exact 6-site half-filled phenomenological 2-mode Kramers hexagon 6th-order Peierls winding exchange."""
 
     u_eff: float
     t_iso: float
     t_kitaev: float
     k_ring_wp: float
+    wp_axes: str
+    wp_frobenius_fraction: float
+    wp_residual_frobenius_norm: float
+    scalar_identity_coeff: float
+    nonzero_pauli_count: int
+    weight6_frobenius_fraction: float
+    parseval_residual: float
+    top_pauli_terms: tuple[tuple[str, float], ...]
     ring_frobenius_norm: float
     resolvent_vs_bdl_max_diff: float
     heff_ring: ComplexArray
+    bits_map: NDArray[np.int64]
 
 
 def compute_nonperturbative_bdl_heff(
@@ -301,8 +346,8 @@ def _build_hexagon_hopping(
         np.array([[0, -1j], [1j, 0]], dtype=np.complex128),
         np.array([[1, 0], [0, -1]], dtype=np.complex128),
     )
-    # 6 honeycomb plaquette edges in Kitaev bond cycle (x, y, z, x, y, z)
-    bond_paulis = (0, 1, 2, 0, 1, 2)
+    # 6 honeycomb plaquette edges (0-1, 1-2, 2-3, 3-4, 4-5, 5-0) in Kitaev bond cycle (x, y, z, x, y, z)
+    bond_paulis = HEXAGON_BOND_AXES
     i2 = np.eye(2, dtype=np.complex128)
 
     for b_idx in range(6):
@@ -325,6 +370,110 @@ def _build_hexagon_hopping(
     return 0.5 * (mat + mat.conj().T)
 
 
+def _kron6_pauli(pauli_indices: tuple[int, ...]) -> ComplexArray:
+    """Construct 64x64 6-qubit Pauli operator from 6 indices in {0: I, 1: X, 2: Y, 3: Z}."""
+    op = np.array([[1.0 + 0.0j]], dtype=np.complex128)
+    for g in pauli_indices:
+        op = np.asarray(np.kron(op, _PAULI_4[g]), dtype=np.complex128)
+    return op
+
+
+def build_hexagon_plaquette_operators(
+    bits_map: NDArray[np.int64] | None = None,
+    *,
+    wp_axes: tuple[int, ...] = HEXAGON_WP_OUTWARD_AXES,
+) -> tuple[ComplexArray, tuple[ComplexArray, ...]]:
+    """Build 64x64 Kitaev flux operator W_p and the 6 hexagon Kitaev bond operators B_e.
+
+    Edges (0,1)..(5,0) carry bond axes HEXAGON_BOND_AXES = (x,y,z,x,y,z), so the unique
+    outward missing-bond axes defining the commuting Kitaev flux operator are
+    HEXAGON_WP_OUTWARD_AXES = (1, 2, 0, 1, 2, 0) -> (y, z, x, y, z, x), satisfying
+    [W_p, B_e] = 0 on all 6 bonds, W_p^2 = I_64, and Tr(W_p^2) = 64.
+    """
+    if len(wp_axes) != 6 or any(g not in (0, 1, 2) for g in wp_axes):
+        raise ValueError(f"Expected 6 Pauli axis indices in (0, 1, 2), got {wp_axes!r}.")
+    wp_tensor = _kron6_pauli(tuple(g + 1 for g in wp_axes))
+    bond_tensors: list[ComplexArray] = []
+    for b_idx, axis in enumerate(HEXAGON_BOND_AXES):
+        pauli_idx = [0, 0, 0, 0, 0, 0]
+        pauli_idx[b_idx] = axis + 1
+        pauli_idx[(b_idx + 1) % 6] = axis + 1
+        bond_tensors.append(_kron6_pauli(tuple(pauli_idx)))
+
+    if bits_map is not None:
+        wp_op = np.asarray(wp_tensor[np.ix_(bits_map, bits_map)], dtype=np.complex128)
+        bond_ops = tuple(
+            np.asarray(bt[np.ix_(bits_map, bits_map)], dtype=np.complex128) for bt in bond_tensors
+        )
+        return wp_op, bond_ops
+    return wp_tensor, tuple(bond_tensors)
+
+
+def decompose_6qubit_pauli_operator(
+    op_64: ComplexArray,
+    bits_map: NDArray[np.int64] | None = None,
+    *,
+    zero_tol: float = 1e-14,
+    top_k: int = 8,
+) -> PauliDecomposition6Q:
+    """Decompose a 64x64 Hermitian 6-qubit operator over all 4^6 = 4096 Pauli strings.
+
+    Returns exact real coefficients c_P = Tr(P H) / 64 indexed on shape (4,4,4,4,4,4)
+    in 'IXYZ' order, together with the Parseval completeness residual | ||H||_F^2 - 64 sum c_P^2 |.
+    """
+    if op_64.shape != (64, 64):
+        raise ValueError(f"Expected (64, 64) operator, got shape {op_64.shape}.")
+    if bits_map is not None:
+        inv_map = np.argsort(bits_map)
+        h_qubit = np.asarray(op_64[np.ix_(inv_map, inv_map)], dtype=np.complex128)
+    else:
+        h_qubit = np.asarray(op_64, dtype=np.complex128)
+
+    # Single-qubit Pauli transform M[p, 2*r + c] = (1/2) * (sigma^p)_{c, r} = Tr(sigma^p E_{rc}) / 2
+    m_single = np.zeros((4, 4), dtype=np.complex128)
+    for p in range(4):
+        for r in range(2):
+            for c in range(2):
+                m_single[p, 2 * r + c] = 0.5 * _PAULI_4[p][c, r]
+
+    tensor = (
+        h_qubit.reshape((2,) * 12).transpose(0, 6, 1, 7, 2, 8, 3, 9, 4, 10, 5, 11).reshape((4,) * 6)
+    )
+    for ax in range(6):
+        tensor = np.tensordot(m_single, tensor, axes=([1], [ax]))
+        tensor = np.moveaxis(tensor, 0, ax)
+
+    coeffs = np.asarray(np.real(tensor), dtype=np.float64)
+    frob2 = float(np.sum(np.abs(h_qubit) ** 2))
+    parseval_residual = float(abs(frob2 - 64.0 * float(np.sum(coeffs**2))))
+    scalar_id = float(coeffs[0, 0, 0, 0, 0, 0])
+    nonzero_count = int(np.sum(np.abs(coeffs) > zero_tol))
+
+    wt6_mask = np.ones((4,) * 6, dtype=bool)
+    for ax in range(6):
+        sl: list[int | slice] = [slice(None)] * 6
+        sl[ax] = 0
+        wt6_mask[tuple(sl)] = False
+    wt6_frac = float(64.0 * float(np.sum(coeffs[wt6_mask] ** 2)) / frob2) if frob2 > 0.0 else 0.0
+
+    flat = coeffs.ravel()
+    top_idx = np.argsort(np.abs(flat))[::-1][:top_k]
+    top_terms: list[tuple[str, float]] = []
+    for idx in top_idx:
+        tup = np.unravel_index(int(idx), (4,) * 6)
+        label = "".join(_PAULI_LABELS[i] for i in tup)
+        top_terms.append((label, float(coeffs[tup])))
+
+    return PauliDecomposition6Q(
+        coeffs=coeffs,
+        parseval_residual=parseval_residual,
+        scalar_identity_coeff=scalar_id,
+        nonzero_count=nonzero_count,
+        weight6_frobenius_fraction=wt6_frac,
+        top_terms=tuple(top_terms),
+    )
+
+
 def compute_hexagon_ring_exchange(
     u_eff: float,
     t_iso: float,
@@ -332,7 +481,12 @@ def compute_hexagon_ring_exchange(
     t_kitaev: float = 0.0,
     bdl_scale: float = 0.08,
 ) -> HexagonRingExchangeResult:
-    """Compute exact 6th-order 6-site hexagon ring exchange on 924-state Kramers Fock space."""
+    """Compute exact 6th-order Peierls winding exchange on the phenomenological 924-state Kramers hexagon.
+
+    Note: This is an auxiliary 2-mode Kramers Hubbard model with assumed hopping
+    T_gamma = t_iso I + i t_K sigma^gamma on a 6-site ring (924 states), NOT a complete
+    microscopic multiorbital t2g sixth-order derivation (which spans C(36, 6) = 1,947,792 states).
+    """
     states, state_to_idx, p_idx, q_idx, diag_u_unit = _hexagon_fock_basis()
     n_tot = len(states)
     h0 = np.diag(u_eff * diag_u_unit).astype(np.complex128)
@@ -385,15 +539,7 @@ def compute_hexagon_ring_exchange(
         d6_rich += weight * fs[j]
     diff_bdl = float(np.max(np.abs(heff_ring_resolvent - d6_rich)))
 
-    # Project onto 6-spin Kitaev hexagon flux W_p = sigma_0^x sigma_1^y sigma_2^z sigma_3^x sigma_4^y sigma_5^z
-    # Note: ordering inside p_idx matches single-hole mode occupation: (up=0, dn=1) at each site 0..5.
-    # For each singly-occupied state, extract 6-bit spin configuration in site order 0..5.
-    paulis = (
-        np.array([[0, 1], [1, 0]], dtype=np.complex128),
-        np.array([[0, -1j], [1j, 0]], dtype=np.complex128),
-        np.array([[1, 0], [0, -1]], dtype=np.complex128),
-    )
-    # Construct permutation/diagonal isomorphism from p_idx ordering into tensor product of 6 qubits
+    # Map singly-occupied p_idx ordering into canonical 6-qubit tensor order (site 0..5, up=0, dn=1)
     bits_map = np.zeros(64, dtype=np.int64)
     for k, fock_idx in enumerate(p_idx):
         st = states[fock_idx]
@@ -403,18 +549,32 @@ def compute_hexagon_ring_exchange(
             code = (code << 1) | spin
         bits_map[k] = code
 
-    wp_tensor = np.array([[1.0 + 0.0j]], dtype=np.complex128)
-    for g in (0, 1, 2, 0, 1, 2):
-        wp_tensor = np.asarray(np.kron(wp_tensor, paulis[g]), dtype=np.complex128)
-    wp_in_p = wp_tensor[np.ix_(bits_map, bits_map)]
-
+    # Project onto the commuting 6-spin Kitaev hexagon flux W_p = sigma_0^y sigma_1^z sigma_2^x sigma_3^y sigma_4^z sigma_5^x
+    # (outward missing-bond axes (1, 2, 0, 1, 2, 0) for edge bond cycle (x, y, z, x, y, z))
+    wp_in_p, _ = build_hexagon_plaquette_operators(bits_map, wp_axes=HEXAGON_WP_OUTWARD_AXES)
     k_ring_wp = float(np.real(np.trace(wp_in_p @ heff_ring_resolvent)) / 64.0)
+
+    decomp = decompose_6qubit_pauli_operator(heff_ring_resolvent, bits_map)
+    ring_frob_norm = float(np.linalg.norm(heff_ring_resolvent))
+    ring_frob2 = ring_frob_norm**2
+    wp_frob_frac = (64.0 * (k_ring_wp**2) / ring_frob2) if ring_frob2 > 0.0 else 0.0
+    wp_residual_norm = float(np.linalg.norm(heff_ring_resolvent - k_ring_wp * wp_in_p))
+
     return HexagonRingExchangeResult(
         u_eff=u_eff,
         t_iso=t_iso,
         t_kitaev=t_kitaev,
         k_ring_wp=k_ring_wp,
-        ring_frobenius_norm=float(np.linalg.norm(heff_ring_resolvent)),
+        wp_axes=HEXAGON_WP_AXIS_LABEL,
+        wp_frobenius_fraction=wp_frob_frac,
+        wp_residual_frobenius_norm=wp_residual_norm,
+        scalar_identity_coeff=decomp.scalar_identity_coeff,
+        nonzero_pauli_count=decomp.nonzero_count,
+        weight6_frobenius_fraction=decomp.weight6_frobenius_fraction,
+        parseval_residual=decomp.parseval_residual,
+        top_pauli_terms=decomp.top_terms,
+        ring_frobenius_norm=ring_frob_norm,
         resolvent_vs_bdl_max_diff=diff_bdl,
         heff_ring=heff_ring_resolvent,
+        bits_map=bits_map,
     )

@@ -79,12 +79,12 @@ three-point Richardson elimination against non-perturbative BDL direct rotation 
 \begin{table}[htbp]
   \centering
   \scriptsize
-  \caption{Idealized Hubbard--Kanamori--SOC second- plus fourth-order couplings and 6-site hexagon ring-exchange benchmarks (from \texttt{extended\_kitaev\_material\_couplings.dat}).}
+  \caption{Idealized multiorbital $t_{2g}$ Hubbard--Kanamori--SOC second- plus fourth-order isolated-bond couplings (from \texttt{extended\_kitaev\_material\_couplings.dat}).}
   \label{tab:benchmark-m22}
   \pgfplotstabletypeset[
     col sep=space,
     comment chars={\#},
-    columns={material_ref,lam_soc,J2,K2,J4,K4,J_tot,K_tot,k_ring_wp},
+    columns={material_ref,lam_soc,J2,K2,J4,K4,J_tot,K_tot,bdl_diff4},
     columns/material_ref/.style={string type,column name={Model Ref},string replace*={_}{\_}},
     columns/lam_soc/.style={column name={$\lambda_{\mathrm{SOC}}$},fixed,precision=2},
     columns/J2/.style={column name={$J_2$},fixed,precision=5},
@@ -93,10 +93,32 @@ three-point Richardson elimination against non-perturbative BDL direct rotation 
     columns/K4/.style={column name={$K_4$},fixed,precision=5},
     columns/J_tot/.style={column name={$J_{\mathrm{tot}}$},fixed,precision=5},
     columns/K_tot/.style={column name={$K_{\mathrm{tot}}$},fixed,precision=5},
-    columns/k_ring_wp/.style={column name={$K_{\mathrm{ring}}(W_p)$},sci,precision=2},
+    columns/bdl_diff4/.style={column name={$\Delta_{\mathrm{BDL}}^{(4)}$},sci,precision=1},
     every head row/.style={before row=\toprule,after row=\midrule},
     every last row/.style={after row=\bottomrule},
   ]{../../data/exports/extended_kitaev_material_couplings.dat}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption{Segregated phenomenological $924$-state $2$-mode Kramers hexagon Peierls winding exchange (\texttt{phenomenological\_kramers\_hexagon\_ring\_v2.dat}, corrected $W_p=\mathrm{yzxyzx}$; see \texttt{ERRATUM\_20261202\_k\_ring\_wp\_v2.md}).}
+  \label{tab:benchmark-hex-v2}
+  \pgfplotstabletypeset[
+    col sep=space,
+    comment chars={\#},
+    columns={model_ref,hex_u_eff,hex_t_iso,hex_t_k,k_ring_wp,wp_frob_frac,ring_frob_norm,ring_bdl_diff},
+    columns/model_ref/.style={string type,column name={Phenom.\ Model},string replace*={_}{\_}},
+    columns/hex_u_eff/.style={column name={$U_{\mathrm{eff}}$},fixed,precision=1},
+    columns/hex_t_iso/.style={column name={$t_{\mathrm{iso}}$},fixed,precision=2},
+    columns/hex_t_k/.style={column name={$t_K$},fixed,precision=2},
+    columns/k_ring_wp/.style={column name={$c(W_p)$},sci,precision=3},
+    columns/wp_frob_frac/.style={column name={$f_{W_p}$},sci,precision=2},
+    columns/ring_frob_norm/.style={column name={$\|H\|_F$},sci,precision=2},
+    columns/ring_bdl_diff/.style={column name={$\Delta_{\mathrm{BDL}}^{(6)}$},sci,precision=1},
+    every head row/.style={before row=\toprule,after row=\midrule},
+    every last row/.style={after row=\bottomrule},
+  ]{../../data/exports/phenomenological_kramers_hexagon_ring_v2.dat}
 \end{table}
 
 \begin{thebibliography}{9}

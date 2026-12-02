@@ -1,0 +1,173 @@
+{
+  "schema_version": 2,
+  "dataset": "phenomenological_kramers_hexagon_ring_v2",
+  "source_repo": "kitaev-derivation",
+  "git_sha": "1154603159891e9eb64060ff42b514c8241c4b5f",
+  "sha256": "ffbb51dac3bc46d343862d4ef172f30bb36432151ff58b535a5977a481dd3c0a",
+  "config_sha256": "110c7e280242710529cccda7722076cced74062c872f739a431b6c4158c96d1b",
+  "unit_convention": "Pauli operator W_p = sigma_0^y sigma_1^z sigma_2^x sigma_3^y sigma_4^z sigma_5^x (Tr(W_p^2)=64); phenomenological 2-mode Kramers Hubbard T_gamma = t_iso I + i t_K sigma^gamma",
+  "geometry": "6-site 924-state phenomenological Kramers hexagon (edges 0-1..5-0 carry xyzxyz)",
+  "model_scope": "phenomenological_reduced_2mode_kramers_not_microscopic_t2g",
+  "supersedes": {
+    "dataset": "extended_kitaev_material_couplings.dat (k_ring_wp column)",
+    "git_sha": "92f5b600fd21dea6a6b331bea236d3f9acd346e4",
+    "sha256": "063db9a3ca3b61d4f1a05dcb234cc735b8293d7fba55f6ee4555ac2c6c74e457",
+    "erratum": "doc/errata/ERRATUM_20261202_k_ring_wp_v2.md"
+  },
+  "parameters": {
+    "cases": [
+      {
+        "model_ref": "phenom_RuCl3_scale_kramers_hex",
+        "hex_u_eff": 2.0,
+        "hex_t_iso": 0.1,
+        "hex_t_kitaev": 0.16,
+        "wp_axes": "yzxyzx",
+        "k_ring_wp": -3.3569235000000005e-06,
+        "wp_frobenius_fraction": 0.00012299200019038912,
+        "wp_residual_frobenius_norm": 0.002421398617534224,
+        "scalar_identity_coeff": -1.5985350000000184e-07,
+        "nonzero_pauli_count": 2080,
+        "weight6_frobenius_fraction": 0.9796727713799507,
+        "parseval_residual": 8.470329472543003e-22,
+        "ring_frobenius_norm": 0.002421547537600962,
+        "ring_bdl_diff": 5.186979925778788e-07,
+        "top_pauli_terms": [
+          {
+            "pauli": "XZZYXY",
+            "coeff": -2.129932350000001e-05
+          },
+          {
+            "pauli": "YZZYXX",
+            "coeff": 2.129932350000001e-05
+          },
+          {
+            "pauli": "XXZXXZ",
+            "coeff": 2.129932350000001e-05
+          },
+          {
+            "pauli": "ZZXYYX",
+            "coeff": 2.129932350000001e-05
+          },
+          {
+            "pauli": "ZYZYXX",
+            "coeff": -2.129932350000001e-05
+          }
+        ]
+      },
+      {
+        "model_ref": "phenom_Na2IrO3_scale_kramers_hex",
+        "hex_u_eff": 2.5,
+        "hex_t_iso": 0.15,
+        "hex_t_kitaev": 0.2,
+        "wp_axes": "yzxyzx",
+        "k_ring_wp": -2.3612400000000023e-06,
+        "wp_frobenius_fraction": 1.9357498456556976e-05,
+        "wp_residual_frobenius_norm": 0.0042933994719381195,
+        "scalar_identity_coeff": -1.124399999999763e-07,
+        "nonzero_pauli_count": 2080,
+        "weight6_frobenius_fraction": 0.9796931528544472,
+        "parseval_residual": 3.3881317890172014e-21,
+        "ring_frobenius_norm": 0.004293441027278251,
+        "ring_bdl_diff": 7.307941470760099e-07,
+        "top_pauli_terms": [
+          {
+            "pauli": "ZYXXZY",
+            "coeff": -3.864924000000002e-05
+          },
+          {
+            "pauli": "XXZXZX",
+            "coeff": -3.864924000000002e-05
+          },
+          {
+            "pauli": "XXZXXZ",
+            "coeff": 3.864924000000002e-05
+          },
+          {
+            "pauli": "XXXYXY",
+            "coeff": -3.864924000000002e-05
+          },
+          {
+            "pauli": "ZXZZZX",
+            "coeff": -3.864924000000002e-05
+          }
+        ]
+      },
+      {
+        "model_ref": "phenom_pure_t_iso_control",
+        "hex_u_eff": 2.0,
+        "hex_t_iso": 0.1,
+        "hex_t_kitaev": 0.0,
+        "wp_axes": "yzxyzx",
+        "k_ring_wp": -4.921875000000002e-07,
+        "wp_frobenius_fraction": 0.00534778812572759,
+        "wp_residual_frobenius_norm": 5.369935841097176e-05,
+        "scalar_identity_coeff": -2.3437499999999878e-08,
+        "nonzero_pauli_count": 544,
+        "weight6_frobenius_fraction": 0.978645227008149,
+        "parseval_residual": 0.0,
+        "ring_frobenius_norm": 5.3843523287392726e-05,
+        "ring_bdl_diff": 2.3096676376715416e-08,
+        "top_pauli_terms": [
+          {
+            "pauli": "ZZZZZZ",
+            "coeff": 4.921875000000005e-07
+          },
+          {
+            "pauli": "ZXXXZX",
+            "coeff": -4.921875000000003e-07
+          },
+          {
+            "pauli": "ZXXXXZ",
+            "coeff": 4.921875000000003e-07
+          },
+          {
+            "pauli": "ZZZXZX",
+            "coeff": -4.921875000000003e-07
+          },
+          {
+            "pauli": "ZXXYZY",
+            "coeff": -4.921875000000003e-07
+          }
+        ]
+      },
+      {
+        "model_ref": "phenom_pure_t_kitaev_control",
+        "hex_u_eff": 2.0,
+        "hex_t_iso": 0.0,
+        "hex_t_kitaev": 0.16,
+        "wp_axes": "yzxyzx",
+        "k_ring_wp": -8.257536000000002e-06,
+        "wp_frobenius_fraction": 0.005347788125727591,
+        "wp_residual_frobenius_norm": 0.0009009257351222894,
+        "scalar_identity_coeff": -3.9321599999999446e-07,
+        "nonzero_pauli_count": 544,
+        "weight6_frobenius_fraction": 0.9786452270081492,
+        "parseval_residual": 2.117582368135751e-22,
+        "ring_frobenius_norm": 0.0009033444203936176,
+        "ring_bdl_diff": 3.8749790262626864e-07,
+        "top_pauli_terms": [
+          {
+            "pauli": "ZZZXXZ",
+            "coeff": -8.257536000000004e-06
+          },
+          {
+            "pauli": "ZZZYYZ",
+            "coeff": 8.257536000000004e-06
+          },
+          {
+            "pauli": "ZZZZYY",
+            "coeff": -8.257536000000002e-06
+          },
+          {
+            "pauli": "ZZZZXX",
+            "coeff": 8.257536000000002e-06
+          },
+          {
+            "pauli": "ZXYYXZ",
+            "coeff": -8.257536000000002e-06
+          }
+        ]
+      }
+    ]
+  }
+}
