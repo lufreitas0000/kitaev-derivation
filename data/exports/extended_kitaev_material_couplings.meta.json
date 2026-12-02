@@ -2,12 +2,20 @@
   "schema_version": 2,
   "dataset": "extended_kitaev_material_couplings",
   "source_repo": "kitaev-derivation",
-  "git_sha": "85db73c189c0bb9c9b2feadf95bafae6f4181f41",
-  "sha256": "d682bfba2816ba387eeb472b87c890cc02329ed846d8531c8d9fe999cd13677b",
-  "config_sha256": "1b4f75e4571d9c8130620a2556a232feaeeb79736f65d197d794bc88028a3435",
+  "git_sha": "790e864f3c98cf3be264b65ac544b7144e9246d2",
+  "git_clean": true,
+  "git_dirty": false,
+  "sha256": "1d0605c91c984a249607f7c4f798cea92cfd7964604ca7801b80020038768ed8",
+  "config_sha256": "4b3cb9fa4fcd301cb056afb088606d596bfde9d0905838e3e207aaa199954f84",
+  "rng_seed": null,
+  "determinism": "deterministic_exact",
   "unit_convention": "spin_12 for J2..Gp_tot (Pauli = spin_12 / 4); idealized multiorbital t2g Hubbard-Kanamori-SOC isolated-bond model",
   "geometry": "two-site z-bond t2g 66-state Fock 2nd+4th order BDL",
   "erratum_note": "Phenomenological 924-state Kramers hexagon columns removed and segregated into data/exports/phenomenological_kramers_hexagon_ring_v2.dat per doc/errata/ERRATUM_20261202_k_ring_wp_v2.md (Issue #8).",
+  "invariants_verified": {
+    "max_richardson_bdl_diff": 7.797412208097876e-10,
+    "bdl_tol": 1e-08
+  },
   "parameters": {
     "cases": [
       {

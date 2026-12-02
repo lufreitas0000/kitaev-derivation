@@ -1,8 +1,11 @@
 # generator_script: scripts/generate_benchmarks.py
-# git_sha: 85db73c189c0bb9c9b2feadf95bafae6f4181f41
+# git_sha: 790e864f3c98cf3be264b65ac544b7144e9246d2
+# git_clean: true
 # git_dirty: false
-# config_sha256: 1b4f75e4571d9c8130620a2556a232feaeeb79736f65d197d794bc88028a3435
-# timestamp: 2026-12-02T12:42:58.312613+00:00
+# config_sha256: 4b3cb9fa4fcd301cb056afb088606d596bfde9d0905838e3e207aaa199954f84
+# timestamp: 2026-12-02T13:07:31.273953+00:00
+# rng_seed: null (deterministic_exact)
+# parameters: {"bdl_scale":0.042,"bond":"z","cases":[["alpha_RuCl3_soc_proj_ref","soc_projector_charge_denom",3.0,0.48,null,0.05,0.16,-0.19,-0.02],["alpha_RuCl3_finSOC_0p15_ref","finite_soc_full66",3.0,0.48,0.15,0.05,0.16,-0.19,-0.02],["Na2IrO3_soc_proj_ref","soc_projector_charge_denom",2.0,0.3,null,0.05,0.25,-0.2,-0.01],["Na2IrO3_finSOC_0p40_ref","finite_soc_full66",2.0,0.3,0.4,0.05,0.25,-0.2,-0.01]],"convention":"spin_12"}
 # model_scope: multiorbital_t2g_isolated_bond_66state_and_34state
 # soc_modes: soc_projector_charge_denom (34-state charge-denom approx, lam_soc=NA) vs finite_soc_full66 (66-state, lam_soc > 0)
 # CONVENTION: idealized Hubbard-Kanamori-SOC model parameters (not trigonal crystal-field DFT); J2..Gp_tot in spin_12 on z-bond (Pauli = spin_12 / 4); phenomenological Kramers hexagon ring columns segregated into data/exports/phenomenological_kramers_hexagon_ring_v2.dat per doc/errata/ERRATUM_20261202_k_ring_wp_v2.md

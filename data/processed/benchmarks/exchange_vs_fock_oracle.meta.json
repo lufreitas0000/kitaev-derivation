@@ -1,11 +1,20 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "dataset": "exchange_vs_fock_oracle",
   "source_repo": "kitaev-derivation",
-  "git_sha": "85db73c189c0bb9c9b2feadf95bafae6f4181f41",
-  "sha256": "51be109b283db189bec9860b2ae3dfc60f031cafd75da33129c1491183d9d0cd",
+  "git_sha": "790e864f3c98cf3be264b65ac544b7144e9246d2",
+  "git_clean": true,
+  "git_dirty": false,
+  "sha256": "928d7df90bfd13da1e18abf2626df7604d295e4a0191ac7c180ed40b3cf2a553",
+  "config_sha256": "2542f72b77b2245d35c2848ba6ffc2048633bd620ae01614539abc2908b8154d",
+  "rng_seed": null,
+  "determinism": "deterministic_exact",
   "unit_convention": "spin_12 (Pauli = spin_12 / 4 per qsl_conventions.json)",
   "geometry": "two-site z-bond t2g edge-sharing octahedra",
+  "invariants_verified": {
+    "max_sympy_vs_fock_parity": 1.214306433183765e-17,
+    "parity_tol": 1e-13
+  },
   "parameters": {
     "cases": [
       {

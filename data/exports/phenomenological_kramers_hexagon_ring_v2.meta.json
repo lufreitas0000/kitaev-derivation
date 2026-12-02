@@ -2,16 +2,50 @@
   "schema_version": 2,
   "dataset": "phenomenological_kramers_hexagon_ring_v2",
   "source_repo": "kitaev-derivation",
-  "git_sha": "85db73c189c0bb9c9b2feadf95bafae6f4181f41",
-  "sha256": "531a13ccae963e915df7caa1f4b12575f3e201a296372e149eb9daf45ab5e1f0",
-  "config_sha256": "110c7e280242710529cccda7722076cced74062c872f739a431b6c4158c96d1b",
+  "git_sha": "790e864f3c98cf3be264b65ac544b7144e9246d2",
+  "git_clean": true,
+  "git_dirty": false,
+  "sha256": "8eb0a8508d4c34b44881bda43770f1b5055f191d02e29009b37fed1521cfc3a5",
+  "config_sha256": "778061820d8a04b3ab7f421608ce85e12e07a3f57fd0074b07fd87b41e550895",
+  "rng_seed": null,
+  "determinism": "deterministic_exact",
   "unit_convention": "Pauli operator W_p = sigma_0^y sigma_1^z sigma_2^x sigma_3^y sigma_4^z sigma_5^x (Tr(W_p^2)=64); phenomenological 2-mode Kramers Hubbard T_gamma = t_iso I + i t_K sigma^gamma",
   "geometry": "6-site 924-state phenomenological Kramers hexagon (edges 0-1..5-0 carry xyzxyz)",
   "model_scope": "phenomenological_reduced_2mode_kramers_not_microscopic_t2g",
+  "invariants_verified": {
+    "max_parseval_residual": 3.3881317890172014e-21,
+    "parseval_tol": 1e-18,
+    "max_bond_commutator_frob": 0.0,
+    "comm_tol": 1e-14
+  },
   "supersedes": {
     "dataset": "extended_kitaev_material_couplings.dat (k_ring_wp column)",
-    "git_sha": "92f5b600fd21dea6a6b331bea236d3f9acd346e4",
-    "sha256": "063db9a3ca3b61d4f1a05dcb234cc735b8293d7fba55f6ee4555ac2c6c74e457",
+    "generator_git_sha": "92f5b600fd21dea6a6b331bea236d3f9acd346e4",
+    "affected_revisions": [
+      {
+        "repo": "kitaev-derivation",
+        "git_sha": "92f5b600fd21dea6a6b331bea236d3f9acd346e4",
+        "header_git_sha": "98d813a7ac0a202776c4b7b645df38e0974ce593",
+        "path": "data/exports/extended_kitaev_material_couplings.dat",
+        "sha256": "50a6611c6f4eae12b6c78e93ff2df96939afa6ae86df48342ad503047a85bea2"
+      },
+      {
+        "repo": "kitaev-derivation",
+        "git_sha": "b8d2aa7652b433f2cb4c4f6b802a122d6ceb3a27",
+        "header_git_sha": "92f5b600fd21dea6a6b331bea236d3f9acd346e4",
+        "path": "data/exports/extended_kitaev_material_couplings.dat",
+        "sha256": "063db9a3ca3b61d4f1a05dcb234cc735b8293d7fba55f6ee4555ac2c6c74e457",
+        "note": "Identical blob on release base main @ 1154603159891e9eb64060ff42b514c8241c4b5f; legacy header stamped GIT_SHA 92f5b600."
+      },
+      {
+        "repo": "kitaev-mf",
+        "git_sha": "b6b7b023521df9fce22fcd7d15adf953ddc032e0",
+        "header_git_sha": "92f5b600fd21dea6a6b331bea236d3f9acd346e4",
+        "path": "data/external/kitaev_derivation/extended_kitaev_material_couplings.dat",
+        "sha256": "063db9a3ca3b61d4f1a05dcb234cc735b8293d7fba55f6ee4555ac2c6c74e457",
+        "note": "Downstream import from kitaev-derivation b8d2aa7; legacy k_ring_wp column quarantined."
+      }
+    ],
     "erratum": "doc/errata/ERRATUM_20261202_k_ring_wp_v2.md"
   },
   "parameters": {
