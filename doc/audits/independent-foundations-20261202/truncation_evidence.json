@@ -1,0 +1,948 @@
+{
+  "candidate_sha": "1db307092d45232a9af513d74aa453049e0ce841",
+  "reference": "lowest-four spectral projector, independent positive-Gram polar alignment",
+  "unit_convention": "spin_12 couplings in eV; hopping g dimensionless",
+  "numpy_version": "2.5.5",
+  "analytic_Hubbard_dimer_control": {
+    "U_eV": 4.0,
+    "scalar_hopping_eV": 0.2,
+    "exact_J_eV": 0.03960780543711406,
+    "independent_direct_rotation_J_eV": 0.03960780543711396,
+    "J2_eV": 0.04000000000000003,
+    "J4_eV": -0.00040000000000000056
+  },
+  "cases": [
+    {
+      "material_ref": "alpha_RuCl3_soc_proj_ref",
+      "parameters": {
+        "U": 3.0,
+        "J_H": 0.48,
+        "t1": 0.05,
+        "t2": 0.16,
+        "t3": -0.19,
+        "t4": -0.02,
+        "soc_mode": "soc_projector_charge_denom",
+        "lam_soc": null
+      },
+      "active_dimension": 34,
+      "unperturbed_Q_gap_eV": 1.5600000000000018,
+      "unperturbed_charge_gap_eV": 1.560000000000002,
+      "neutral_SOC_gap_eV": null,
+      "hopping_operator_norm_eV": 0.25377155080899055,
+      "BDL_sufficient_radius_degenerate_P0": 0.3842038230415618,
+      "coefficient_Richardson_max_abs_eV": 3.097296507824524e-11,
+      "order4_small_g_power_diagnostics": [
+        {
+          "g_low": 0.05,
+          "g_high": 0.1,
+          "observed_power": 5.999286149148402
+        },
+        {
+          "g_low": 0.1,
+          "g_high": 0.2,
+          "observed_power": 5.996828035783625
+        }
+      ],
+      "scan": [
+        {
+          "g": 0.0,
+          "gap_fourth_to_fifth_eV": 1.5600000000000014,
+          "min_parent_overlap_singular_value": 1.0000000000000007,
+          "min_previous_step_subspace_overlap": 1.0000000000000007
+        },
+        {
+          "g": 0.025,
+          "gap_fourth_to_fifth_eV": 1.5600188235830386,
+          "min_parent_overlap_singular_value": 0.9999923112775478,
+          "min_previous_step_subspace_overlap": 0.9999923112775472,
+          "order2_centered_op_error_eV": 1.2189470373230223e-10,
+          "order2_centered_op_relative_error": 3.637944123054517e-05,
+          "order2_centered_spectrum_max_error_eV": 1.2189457672209418e-10,
+          "order4_centered_op_error_eV": 4.197432711395219e-15,
+          "order4_centered_op_relative_error": 1.2527226529769602e-09,
+          "order4_centered_spectrum_max_error_eV": 3.6660759097798066e-15,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 3.1613088933844427e-15,
+          "exact_spin_couplings_eV": {
+            "J": -1.5352108016231103e-06,
+            "K": -1.220944906926702e-06,
+            "Gamma": 5.290820599272698e-06,
+            "Gamma_prime": -3.255882762494741e-07
+          }
+        },
+        {
+          "g": 0.05,
+          "gap_fourth_to_fifth_eV": 1.5600752921028853,
+          "min_parent_overlap_singular_value": 0.9999692490175583,
+          "min_previous_step_subspace_overlap": 0.9999923131720719,
+          "order2_centered_op_error_eV": 1.950033055934996e-09,
+          "order2_centered_op_relative_error": 0.00014551258694639948,
+          "order2_centered_spectrum_max_error_eV": 1.950032449502754e-09,
+          "order4_centered_op_error_eV": 3.290260275667276e-13,
+          "order4_centered_op_relative_error": 2.4552111205610183e-08,
+          "order4_centered_spectrum_max_error_eV": 3.29407169401795e-13,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 3.552713678800501e-15,
+          "exact_spin_couplings_eV": {
+            "J": -6.140129481769022e-06,
+            "K": -4.883104136132674e-06,
+            "Gamma": 2.116106648352513e-05,
+            "Gamma_prime": -1.302208530330067e-06
+          }
+        },
+        {
+          "g": 0.1,
+          "gap_fourth_to_fifth_eV": 1.5603011327541711,
+          "min_parent_overlap_singular_value": 0.9998770585429224,
+          "min_previous_step_subspace_overlap": 0.9999692793054764,
+          "order2_centered_op_error_eV": 3.11847468900604e-08,
+          "order2_centered_op_relative_error": 0.0005820098301556122,
+          "order2_centered_spectrum_max_error_eV": 3.118474720599127e-08,
+          "order4_centered_op_error_eV": 2.1047248930585584e-11,
+          "order4_centered_op_relative_error": 3.9281081287972203e-07,
+          "order4_centered_spectrum_max_error_eV": 2.104693292749333e-11,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 3.9968028886505635e-15,
+          "exact_spin_couplings_eV": {
+            "J": -2.454910487911799e-05,
+            "K": -1.9521616686751786e-05,
+            "Gamma": 8.460883317511e-05,
+            "Gamma_prime": -5.20652249215353e-06
+          }
+        },
+        {
+          "g": 0.2,
+          "gap_fourth_to_fifth_eV": 1.5612039611916055,
+          "min_parent_overlap_singular_value": 0.9995092308468237,
+          "min_previous_step_subspace_overlap": 0.9998775415873695,
+          "order2_centered_op_error_eV": 4.979486424140613e-07,
+          "order2_centered_op_relative_error": 0.0023273921590403804,
+          "order2_centered_spectrum_max_error_eV": 4.979486424109007e-07,
+          "order4_centered_op_error_eV": 1.3440655668610194e-09,
+          "order4_centered_op_relative_error": 6.282109027113929e-06,
+          "order4_centered_spectrum_max_error_eV": 1.3440655699417485e-09,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 5.3313665515814495e-15,
+          "exact_spin_couplings_eV": {
+            "J": -9.801422130474927e-05,
+            "K": -7.791421259349327e-05,
+            "Gamma": 0.00033786981019452256,
+            "Gamma_prime": -2.0789201139473438e-05
+          }
+        },
+        {
+          "g": 0.35,
+          "gap_fourth_to_fifth_eV": 1.5636823495723207,
+          "min_parent_overlap_singular_value": 0.9985053410915582,
+          "min_previous_step_subspace_overlap": 0.9997273854096158,
+          "order2_centered_op_error_eV": 4.644444203682149e-06,
+          "order2_centered_op_relative_error": 0.0071222177001813965,
+          "order2_centered_spectrum_max_error_eV": 4.6444442037316775e-06,
+          "order4_centered_op_error_eV": 3.8375294618380425e-08,
+          "order4_centered_op_relative_error": 5.884820456321062e-05,
+          "order4_centered_spectrum_max_error_eV": 3.8375294346762456e-08,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 6.2212127565616885e-15,
+          "exact_spin_couplings_eV": {
+            "J": -0.00029864439697441236,
+            "K": -0.00023717516730442645,
+            "Gamma": 0.0010299986442086463,
+            "Gamma_prime": -6.335869057698924e-05
+          }
+        },
+        {
+          "g": 0.5,
+          "gap_fourth_to_fifth_eV": 1.5675000196423836,
+          "min_parent_overlap_singular_value": 0.9969755048553266,
+          "min_previous_step_subspace_overlap": 0.9997328971321425,
+          "order2_centered_op_error_eV": 1.918041356799057e-05,
+          "order2_centered_op_relative_error": 0.014518214667857814,
+          "order2_centered_spectrum_max_error_eV": 1.9180413568174433e-05,
+          "order4_centered_op_error_eV": 3.232078330070219e-07,
+          "order4_centered_op_relative_error": 0.00024464543922869556,
+          "order4_centered_spectrum_max_error_eV": 3.2320783282320693e-07,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 2.6645352591003757e-15,
+          "exact_spin_couplings_eV": {
+            "J": -0.000604730899264716,
+            "K": -0.0004795767341265744,
+            "Gamma": 0.0020873303135778877,
+            "Gamma_prime": -0.0001283453523866695
+          }
+        },
+        {
+          "g": 0.75,
+          "gap_fourth_to_fifth_eV": 1.5767935857693556,
+          "min_parent_overlap_singular_value": 0.9933327036559598,
+          "min_previous_step_subspace_overlap": 0.9992877458038001,
+          "order2_centered_op_error_eV": 9.513597317911184e-05,
+          "order2_centered_op_relative_error": 0.032574599296958065,
+          "order2_centered_spectrum_max_error_eV": 9.51359731790188e-05,
+          "order4_centered_op_error_eV": 3.6011101631086805e-06,
+          "order4_centered_op_relative_error": 0.0012330217126871638,
+          "order4_centered_spectrum_max_error_eV": 3.601110163200822e-06,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 1.7798229048217483e-15,
+          "exact_spin_couplings_eV": {
+            "J": -0.0013351316644599764,
+            "K": -0.0010553507936091888,
+            "Gamma": 0.004617648150119897,
+            "Gamma_prime": -0.0002836499471852538
+          }
+        },
+        {
+          "g": 1.0,
+          "gap_fourth_to_fifth_eV": 1.589657230652404,
+          "min_parent_overlap_singular_value": 0.9884717326155034,
+          "min_previous_step_subspace_overlap": 0.9993357609923711,
+          "order2_centered_op_error_eV": 0.0002924236097121638,
+          "order2_centered_op_relative_error": 0.05769080078158717,
+          "order2_centered_spectrum_max_error_eV": 0.00029242360971210284,
+          "order4_centered_op_error_eV": 1.9634332702259628e-05,
+          "order4_centered_op_relative_error": 0.0038735599273957842,
+          "order4_centered_spectrum_max_error_eV": 1.9634332702542744e-05,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 3.552713678800501e-15,
+          "exact_spin_couplings_eV": {
+            "J": -0.00231275570342937,
+            "K": -0.001820620852155952,
+            "Gamma": 0.008021959052598915,
+            "Gamma_prime": -0.0004921289952372265
+          },
+          "order2_spin_couplings_eV": {
+            "J": -0.002456432456432449,
+            "K": -0.0019536019536023977,
+            "Gamma": 0.00846560846560845,
+            "Gamma_prime": -0.0005209605209605208
+          },
+          "order4_spin_couplings_eV": {
+            "J": -0.0023041441365206205,
+            "K": -0.0018094522308102646,
+            "Gamma": 0.007992781214917451,
+            "Gamma_prime": -0.0004901116722863465
+          },
+          "order2_coupling_absolute_errors_eV": {
+            "J": 0.00014367675300307886,
+            "K": 0.00013298110144644576,
+            "Gamma": 0.0004436494130095354,
+            "Gamma_prime": 2.883152572329432e-05
+          },
+          "order2_coupling_relative_errors": {
+            "J": 0.06212361849979831,
+            "K": 0.07304162274587349,
+            "Gamma": 0.05530437267263338,
+            "Gamma_prime": 0.05858530182599043
+          },
+          "order4_coupling_absolute_errors_eV": {
+            "J": 8.611566908749493e-06,
+            "K": 1.1168621345687343e-05,
+            "Gamma": 2.9177837681464147e-05,
+            "Gamma_prime": 2.017322950880005e-06
+          },
+          "order4_coupling_relative_errors": {
+            "J": 0.0037235091004122066,
+            "K": 0.00613451248372863,
+            "Gamma": 0.0036372459009263148,
+            "Gamma_prime": 0.0040991751561144495
+          },
+          "exact_ground_parent_weight": 0.9770763661798951,
+          "order2_dressed_ground_fidelity": 0.9999999999999982,
+          "order2_bare_ground_fidelity": 0.9770763661798954,
+          "order4_dressed_ground_fidelity": 0.999999999999998,
+          "order4_bare_ground_fidelity": 0.9770763661798947
+        }
+      ]
+    },
+    {
+      "material_ref": "alpha_RuCl3_finSOC_0p15_ref",
+      "parameters": {
+        "U": 3.0,
+        "J_H": 0.48,
+        "t1": 0.05,
+        "t2": 0.16,
+        "t3": -0.19,
+        "t4": -0.02,
+        "soc_mode": "finite_soc_full66",
+        "lam_soc": 0.15
+      },
+      "active_dimension": 66,
+      "unperturbed_Q_gap_eV": 0.22500000000000037,
+      "unperturbed_charge_gap_eV": 1.6924734045289462,
+      "neutral_SOC_gap_eV": 0.22499999999999998,
+      "hopping_operator_norm_eV": 0.42398019753448307,
+      "BDL_sufficient_radius_degenerate_P0": 0.03316782265251031,
+      "coefficient_Richardson_max_abs_eV": 7.797412208097876e-10,
+      "order4_small_g_power_diagnostics": [
+        {
+          "g_low": 0.05,
+          "g_high": 0.1,
+          "observed_power": 5.997615246510286
+        },
+        {
+          "g_low": 0.1,
+          "g_high": 0.2,
+          "observed_power": 5.998349997744412
+        }
+      ],
+      "scan": [
+        {
+          "g": 0.0,
+          "gap_fourth_to_fifth_eV": 0.22499999999999698,
+          "min_parent_overlap_singular_value": 1.0,
+          "min_previous_step_subspace_overlap": 1.0
+        },
+        {
+          "g": 0.025,
+          "gap_fourth_to_fifth_eV": 0.22496140747269022,
+          "min_parent_overlap_singular_value": 0.9999941206229536,
+          "min_previous_step_subspace_overlap": 0.9999941206229536,
+          "order2_centered_op_error_eV": 4.3150722886595064e-10,
+          "order2_centered_op_relative_error": 0.00016114840685938682,
+          "order2_centered_spectrum_max_error_eV": 4.315069667887631e-10,
+          "order4_centered_op_error_eV": 2.708047504360372e-14,
+          "order4_centered_op_relative_error": 1.0113330944051944e-08,
+          "order4_centered_spectrum_max_error_eV": 2.7445725814323977e-14,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 2.2315206618374916e-15,
+          "exact_spin_couplings_eV": {
+            "J": -1.0624225423776973e-06,
+            "K": -9.921998174262175e-07,
+            "Gamma": 4.301751837888787e-06,
+            "Gamma_prime": -2.6469758358648683e-07
+          }
+        },
+        {
+          "g": 0.05,
+          "gap_fourth_to_fifth_eV": 0.22484565344529805,
+          "min_parent_overlap_singular_value": 0.9999764471849597,
+          "min_previous_step_subspace_overlap": 0.999994098387024,
+          "order2_centered_op_error_eV": 6.904428163845688e-09,
+          "order2_centered_op_relative_error": 0.0006443571338270143,
+          "order2_centered_spectrum_max_error_eV": 6.904428133598547e-09,
+          "order4_centered_op_error_eV": 1.7710172144155656e-12,
+          "order4_centered_op_relative_error": 1.6528053434094954e-07,
+          "order4_centered_spectrum_max_error_eV": 1.771207852877666e-12,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 2.220446049250313e-15,
+          "exact_spin_couplings_eV": {
+            "J": -4.258114642152726e-06,
+            "K": -3.964239446996338e-06,
+            "Gamma": 1.7213895623677455e-05,
+            "Gamma_prime": -1.058906753535193e-06
+          }
+        },
+        {
+          "g": 0.1,
+          "gap_fourth_to_fifth_eV": 0.22438299053356037,
+          "min_parent_overlap_singular_value": 0.9999052238383683,
+          "min_previous_step_subspace_overlap": 0.9999760913811544,
+          "order2_centered_op_error_eV": 1.1049042019896431e-07,
+          "order2_centered_op_relative_error": 0.0025736442171957604,
+          "order2_centered_spectrum_max_error_eV": 1.1049042026748328e-07,
+          "order4_centered_op_error_eV": 1.1315789871626872e-10,
+          "order4_centered_op_relative_error": 2.6357775736278573e-06,
+          "order4_centered_spectrum_max_error_eV": 1.1315774439188642e-10,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 6.2212127565616885e-15,
+          "exact_spin_couplings_eV": {
+            "J": -1.7167347383312142e-05,
+            "K": -1.5783782174055977e-05,
+            "Gamma": 6.896579562712283e-05,
+            "Gamma_prime": -4.237478892040142e-06
+          }
+        },
+        {
+          "g": 0.2,
+          "gap_fourth_to_fifth_eV": 0.22253798245412337,
+          "min_parent_overlap_singular_value": 0.9996118578008407,
+          "min_previous_step_subspace_overlap": 0.9998995293567108,
+          "order2_centered_op_error_eV": 1.7690732839542018e-06,
+          "order2_centered_op_relative_error": 0.010234490323492329,
+          "order2_centered_spectrum_max_error_eV": 1.7690732837709951e-06,
+          "order4_centered_op_error_eV": 7.233827496899306e-09,
+          "order4_centered_op_relative_error": 4.184933331498172e-05,
+          "order4_centered_spectrum_max_error_eV": 7.233827756258866e-09,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 3.9968028886505635e-15,
+          "exact_spin_couplings_eV": {
+            "J": -7.083380803077324e-05,
+            "K": -6.195031961628326e-05,
+            "Gamma": 0.00027762659272671027,
+            "Gamma_prime": -1.6978845616939487e-05
+          }
+        },
+        {
+          "g": 0.35,
+          "gap_fourth_to_fifth_eV": 0.21751057669132878,
+          "min_parent_overlap_singular_value": 0.9987352499674197,
+          "min_previous_step_subspace_overlap": 0.9997397658418169,
+          "order2_centered_op_error_eV": 1.6621385764973265e-05,
+          "order2_centered_op_relative_error": 0.030848149499195215,
+          "order2_centered_spectrum_max_error_eV": 1.6621385764757244e-05,
+          "order4_centered_op_error_eV": 2.0707493172015068e-07,
+          "order4_centered_op_relative_error": 0.000384316839857012,
+          "order4_centered_spectrum_max_error_eV": 2.070749317260867e-07,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 3.314481847771171e-15,
+          "exact_spin_couplings_eV": {
+            "J": -0.0002353107511858676,
+            "K": -0.00017939060687967138,
+            "Gamma": 0.0008650789430363008,
+            "Gamma_prime": -5.222347749623574e-05
+          }
+        },
+        {
+          "g": 0.5,
+          "gap_fourth_to_fifth_eV": 0.20987357349229852,
+          "min_parent_overlap_singular_value": 0.9971795693468233,
+          "min_previous_step_subspace_overlap": 0.9996724565787873,
+          "order2_centered_op_error_eV": 6.938916332462666e-05,
+          "order2_centered_op_relative_error": 0.061456679708821516,
+          "order2_centered_spectrum_max_error_eV": 6.938916332449281e-05,
+          "order4_centered_op_error_eV": 1.7493234287559883e-06,
+          "order4_centered_op_relative_error": 0.0015493429307575912,
+          "order4_centered_spectrum_max_error_eV": 1.7493234283983208e-06,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 3.4993864181280012e-15,
+          "exact_spin_couplings_eV": {
+            "J": -0.0005390734010176612,
+            "K": -0.00033143301632099556,
+            "Gamma": 0.001812230322474575,
+            "Gamma_prime": -0.00010718316694096829
+          }
+        },
+        {
+          "g": 0.75,
+          "gap_fourth_to_fifth_eV": 0.19182323264679013,
+          "min_parent_overlap_singular_value": 0.9923489948265312,
+          "min_previous_step_subspace_overlap": 0.9987191899626222,
+          "order2_centered_op_error_eV": 0.0003525721319231372,
+          "order2_centered_op_relative_error": 0.13067020176113694,
+          "order2_centered_spectrum_max_error_eV": 0.0003525721319229515,
+          "order4_centered_op_error_eV": 1.9531281949096997e-05,
+          "order4_centered_op_relative_error": 0.007238679186075155,
+          "order4_centered_spectrum_max_error_eV": 1.9531281949355505e-05,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 2.6737711109153337e-15,
+          "exact_spin_couplings_eV": {
+            "J": -0.0015465072503049934,
+            "K": -0.0005307340504484917,
+            "Gamma": 0.004333544590736825,
+            "Gamma_prime": -0.00024321393206047138
+          }
+        },
+        {
+          "g": 1.0,
+          "gap_fourth_to_fifth_eV": 0.16808948695772985,
+          "min_parent_overlap_singular_value": 0.983265007783034,
+          "min_previous_step_subspace_overlap": 0.9980873293296281,
+          "order2_centered_op_error_eV": 0.0011143833615325151,
+          "order2_centered_op_relative_error": 0.21575812790232307,
+          "order2_centered_spectrum_max_error_eV": 0.001114383361532861,
+          "order4_centered_op_error_eV": 0.00010537535482228889,
+          "order4_centered_op_relative_error": 0.020401946106081297,
+          "order4_centered_spectrum_max_error_eV": 0.0001053753548217488,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 4.446439748506845e-15,
+          "exact_spin_couplings_eV": {
+            "J": -0.003609835534163754,
+            "K": -0.00031241310794157635,
+            "Gamma": 0.008325829977916574,
+            "Gamma_prime": -0.0004319121542927545
+          },
+          "order2_spin_couplings_eV": {
+            "J": -0.0016987530235368867,
+            "K": -0.0015881271936921178,
+            "Gamma": 0.006881884505999173,
+            "Gamma_prime": -0.00042350058498456485
+          },
+          "order4_spin_couplings_eV": {
+            "J": -0.0034955387765368173,
+            "K": -0.0006163393328803379,
+            "Gamma": 0.008351378528537552,
+            "Gamma_prime": -0.00044838589307090497
+          },
+          "order2_coupling_absolute_errors_eV": {
+            "J": 0.0019110825106268673,
+            "K": 0.0012757140857505415,
+            "Gamma": 0.0014439454719174013,
+            "Gamma_prime": 8.411569308189673e-06
+          },
+          "order2_coupling_relative_errors": {
+            "J": 0.529409856083536,
+            "K": 4.0834204881989455,
+            "Gamma": 0.1734296131133258,
+            "Gamma_prime": 0.01947518546210724
+          },
+          "order4_coupling_absolute_errors_eV": {
+            "J": 0.00011429675762693672,
+            "K": 0.00030392622493876156,
+            "Gamma": 2.554855062097787e-05,
+            "Gamma_prime": 1.6473738778150448e-05
+          },
+          "order4_coupling_relative_errors": {
+            "J": 0.031662594194451145,
+            "K": 0.9728344208771103,
+            "Gamma": 0.003068589040220954,
+            "Gamma_prime": 0.038141410503082014
+          },
+          "exact_ground_parent_weight": 0.9668100755305704,
+          "order2_dressed_ground_fidelity": 1.0000000000000027,
+          "order2_bare_ground_fidelity": 0.9668100755305711,
+          "order4_dressed_ground_fidelity": 1.0000000000000009,
+          "order4_bare_ground_fidelity": 0.9668100755305692
+        }
+      ]
+    },
+    {
+      "material_ref": "Na2IrO3_soc_proj_ref",
+      "parameters": {
+        "U": 2.0,
+        "J_H": 0.3,
+        "t1": 0.05,
+        "t2": 0.25,
+        "t3": -0.2,
+        "t4": -0.01,
+        "soc_mode": "soc_projector_charge_denom",
+        "lam_soc": null
+      },
+      "active_dimension": 34,
+      "unperturbed_Q_gap_eV": 1.1,
+      "unperturbed_charge_gap_eV": 1.1000000000000005,
+      "neutral_SOC_gap_eV": null,
+      "hopping_operator_norm_eV": 0.3403266404826726,
+      "BDL_sufficient_radius_degenerate_P0": 0.20201180813378125,
+      "coefficient_Richardson_max_abs_eV": 3.145709743038183e-10,
+      "order4_small_g_power_diagnostics": [
+        {
+          "g_low": 0.05,
+          "g_high": 0.1,
+          "observed_power": 5.996955210992241
+        },
+        {
+          "g_low": 0.1,
+          "g_high": 0.2,
+          "observed_power": 5.988248826020398
+        }
+      ],
+      "scan": [
+        {
+          "g": 0.0,
+          "gap_fourth_to_fifth_eV": 1.1000000000000003,
+          "min_parent_overlap_singular_value": 1.0000000000000007,
+          "min_previous_step_subspace_overlap": 1.0000000000000007
+        },
+        {
+          "g": 0.025,
+          "gap_fourth_to_fifth_eV": 1.1000504305171657,
+          "min_parent_overlap_singular_value": 0.999971239633375,
+          "min_previous_step_subspace_overlap": 0.9999712396333745,
+          "order2_centered_op_error_eV": 1.2016620638251646e-09,
+          "order2_centered_op_relative_error": 0.00013662729926780762,
+          "order2_centered_spectrum_max_error_eV": 1.2016619461164006e-09,
+          "order4_centered_op_error_eV": 1.9217696548904012e-13,
+          "order4_centered_op_relative_error": 2.185025271803073e-08,
+          "order4_centered_spectrum_max_error_eV": 1.922943683625722e-13,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 4.446439748506845e-15,
+          "exact_spin_couplings_eV": {
+            "J": -1.7004496687955672e-06,
+            "K": -1.1112575134364366e-05,
+            "Gamma": 1.116604441057839e-05,
+            "Gamma_prime": -4.4557239073532314e-07
+          }
+        },
+        {
+          "g": 0.05,
+          "gap_fourth_to_fifth_eV": 1.100201699744455,
+          "min_parent_overlap_singular_value": 0.9998850130940189,
+          "min_previous_step_subspace_overlap": 0.9999712660841943,
+          "order2_centered_op_error_eV": 1.9217486596151326e-08,
+          "order2_centered_op_relative_error": 0.0005464741985506409,
+          "order2_centered_spectrum_max_error_eV": 1.921748653804366e-08,
+          "order4_centered_op_error_eV": 1.2182138391961086e-11,
+          "order4_centered_op_relative_error": 3.464149321021598e-07,
+          "order4_centered_spectrum_max_error_eV": 1.218219648150675e-11,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 3.9968028886505635e-15,
+          "exact_spin_couplings_eV": {
+            "J": -6.79858543711255e-06,
+            "K": -4.443222964062819e-05,
+            "Gamma": 4.4646026987588324e-05,
+            "Gamma_prime": -1.7815651323218678e-06
+          }
+        },
+        {
+          "g": 0.1,
+          "gap_fourth_to_fifth_eV": 1.1008064421949295,
+          "min_parent_overlap_singular_value": 0.9995409229890914,
+          "min_previous_step_subspace_overlap": 0.9998854350331525,
+          "order2_centered_op_error_eV": 3.0689668772425714e-07,
+          "order2_centered_op_relative_error": 0.0021853251208167547,
+          "order2_centered_spectrum_max_error_eV": 3.0689668768888335e-07,
+          "order4_centered_op_error_eV": 7.780131366249392e-10,
+          "order4_centered_op_relative_error": 5.540013039565734e-06,
+          "order4_centered_spectrum_max_error_eV": 7.780131719805402e-10,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 1.9920891454802453e-15,
+          "exact_spin_couplings_eV": {
+            "J": -2.714303535300555e-05,
+            "K": -0.000177440475619961,
+            "Gamma": 0.00017829439129500948,
+            "Gamma_prime": -7.114697338975296e-06
+          }
+        },
+        {
+          "g": 0.2,
+          "gap_fourth_to_fifth_eV": 1.1032200859835999,
+          "min_parent_overlap_singular_value": 0.9981774728244551,
+          "min_previous_step_subspace_overlap": 0.9995475935264796,
+          "order2_centered_op_error_eV": 4.873406304345736e-06,
+          "order2_centered_op_relative_error": 0.008732213332796522,
+          "order2_centered_spectrum_max_error_eV": 4.873406304446975e-06,
+          "order4_centered_op_error_eV": 4.938891075856209e-08,
+          "order4_centered_op_relative_error": 8.849549536504588e-05,
+          "order4_centered_spectrum_max_error_eV": 4.938891065759711e-08,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 2.540999830491574e-15,
+          "exact_spin_couplings_eV": {
+            "J": -0.00010775791970127346,
+            "K": -0.000705190569950026,
+            "Gamma": 0.0007085860276344095,
+            "Gamma_prime": -2.8275531951368137e-05
+          }
+        },
+        {
+          "g": 0.35,
+          "gap_fourth_to_fifth_eV": 1.1098142919680414,
+          "min_parent_overlap_singular_value": 0.9945309416957937,
+          "min_previous_step_subspace_overlap": 0.9990211410285114,
+          "order2_centered_op_error_eV": 4.47827509322825e-05,
+          "order2_centered_op_relative_error": 0.026667374399804853,
+          "order2_centered_spectrum_max_error_eV": 4.478275093221804e-05,
+          "order4_centered_op_error_eV": 1.3876838778887975e-06,
+          "order4_centered_op_relative_error": 0.0008263423918774325,
+          "order4_centered_spectrum_max_error_eV": 1.3876838778422058e-06,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 3.1086244689504383e-15,
+          "exact_spin_couplings_eV": {
+            "J": -0.0003233156954755012,
+            "K": -0.0021222170691913567,
+            "Gamma": 0.002132449785067654,
+            "Gamma_prime": -8.509333708469149e-05
+          }
+        },
+        {
+          "g": 0.5,
+          "gap_fourth_to_fifth_eV": 1.119883858848862,
+          "min_parent_overlap_singular_value": 0.989173351527219,
+          "min_previous_step_subspace_overlap": 0.9990906051120051,
+          "order2_centered_op_error_eV": 0.0001808848839859652,
+          "order2_centered_op_relative_error": 0.054194975818012546,
+          "order2_centered_spectrum_max_error_eV": 0.0001808848839858915,
+          "order4_centered_op_error_eV": 1.141180410296653e-05,
+          "order4_centered_op_relative_error": 0.003419094143036041,
+          "order4_centered_spectrum_max_error_eV": 1.1411804102929007e-05,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 1.9985941820837785e-15,
+          "exact_spin_couplings_eV": {
+            "J": -0.0006396364908551333,
+            "K": -0.004218916373151915,
+            "Gamma": 0.0042393001500128195,
+            "Gamma_prime": -0.00016916433046347483
+          }
+        },
+        {
+          "g": 0.75,
+          "gap_fourth_to_fifth_eV": 1.1439762329734413,
+          "min_parent_overlap_singular_value": 0.9772869302714383,
+          "min_previous_step_subspace_overlap": 0.9978058810249159,
+          "order2_centered_op_error_eV": 0.0008530624280068172,
+          "order2_centered_op_relative_error": 0.12076736228829144,
+          "order2_centered_spectrum_max_error_eV": 0.0008530624280066873,
+          "order4_centered_op_error_eV": 0.00012043955544347683,
+          "order4_centered_op_relative_error": 0.01705053106144641,
+          "order4_centered_spectrum_max_error_eV": 0.00012043955544371616,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 1.535362579956271e-15,
+          "exact_spin_couplings_eV": {
+            "J": -0.0013373332097018076,
+            "K": -0.008934018997335202,
+            "Gamma": 0.008977373288458218,
+            "Gamma_prime": -0.00035822784571544957
+          }
+        },
+        {
+          "g": 1.0,
+          "gap_fourth_to_fifth_eV": 1.1764286845239398,
+          "min_parent_overlap_singular_value": 0.9630478445039063,
+          "min_previous_step_subspace_overlap": 0.9982506717822137,
+          "order2_centered_op_error_eV": 0.0024627472505973635,
+          "order2_centered_op_relative_error": 0.21209611875615914,
+          "order2_centered_spectrum_max_error_eV": 0.002462747250597235,
+          "order4_centered_op_error_eV": 0.0006139997588258796,
+          "order4_centered_op_relative_error": 0.05287873765064563,
+          "order4_centered_spectrum_max_error_eV": 0.0006139997588258984,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 1.5543122344752192e-15,
+          "exact_spin_couplings_eV": {
+            "J": -0.0021578349834882604,
+            "K": -0.014699182217705886,
+            "Gamma": 0.014770869761710211,
+            "Gamma_prime": -0.0005894010395880054
+          },
+          "order2_spin_couplings_eV": {
+            "J": -0.002721148132912826,
+            "K": -0.017782531194296042,
+            "Gamma": 0.017868092691622095,
+            "Gamma_prime": -0.0007130124777183599
+          },
+          "order4_spin_couplings_eV": {
+            "J": -0.0020351895047029467,
+            "K": -0.01392433080572341,
+            "Gamma": 0.013992859986148154,
+            "Gamma_prime": -0.0005583438158374279
+          },
+          "order2_coupling_absolute_errors_eV": {
+            "J": 0.0005633131494245658,
+            "K": 0.0030833489765901556,
+            "Gamma": 0.0030972229299118838,
+            "Gamma_prime": 0.0001236114381303545
+          },
+          "order2_coupling_relative_errors": {
+            "J": 0.26105478580847674,
+            "K": 0.20976330049682018,
+            "Gamma": 0.20968453313024668,
+            "Gamma_prime": 0.20972382101117362
+          },
+          "order4_coupling_absolute_errors_eV": {
+            "J": 0.0001226454787853137,
+            "K": 0.0007748514119824759,
+            "Gamma": 0.0007780097755620569,
+            "Gamma_prime": 3.105722375057755e-05
+          },
+          "order4_coupling_relative_errors": {
+            "J": 0.056837283538266885,
+            "K": 0.0527139129583093,
+            "Gamma": 0.052671900037928224,
+            "Gamma_prime": 0.05269285539823059
+          },
+          "exact_ground_parent_weight": 0.9274611508036203,
+          "order2_dressed_ground_fidelity": 1.0000000000000009,
+          "order2_bare_ground_fidelity": 0.9274611508036206,
+          "order4_dressed_ground_fidelity": 1.0000000000000004,
+          "order4_bare_ground_fidelity": 0.9274611508036201
+        }
+      ]
+    },
+    {
+      "material_ref": "Na2IrO3_finSOC_0p40_ref",
+      "parameters": {
+        "U": 2.0,
+        "J_H": 0.3,
+        "t1": 0.05,
+        "t2": 0.25,
+        "t3": -0.2,
+        "t4": -0.01,
+        "soc_mode": "finite_soc_full66",
+        "lam_soc": 0.4
+      },
+      "active_dimension": 66,
+      "unperturbed_Q_gap_eV": 0.6000000000000004,
+      "unperturbed_charge_gap_eV": 1.3443327806252028,
+      "neutral_SOC_gap_eV": 0.6000000000000001,
+      "hopping_operator_norm_eV": 0.6007993610219571,
+      "BDL_sufficient_radius_degenerate_P0": 0.062416844012970804,
+      "coefficient_Richardson_max_abs_eV": 9.142937190290625e-11,
+      "order4_small_g_power_diagnostics": [
+        {
+          "g_low": 0.05,
+          "g_high": 0.1,
+          "observed_power": 5.999899228881246
+        },
+        {
+          "g_low": 0.1,
+          "g_high": 0.2,
+          "observed_power": 6.000415425134456
+        }
+      ],
+      "scan": [
+        {
+          "g": 0.0,
+          "gap_fourth_to_fifth_eV": 0.5999999999999976,
+          "min_parent_overlap_singular_value": 0.9999999999999998,
+          "min_previous_step_subspace_overlap": 0.9999999999999997
+        },
+        {
+          "g": 0.025,
+          "gap_fourth_to_fifth_eV": 0.5998668085585044,
+          "min_parent_overlap_singular_value": 0.9999879549576318,
+          "min_previous_step_subspace_overlap": 0.9999879549576314,
+          "order2_centered_op_error_eV": 5.571583621918176e-10,
+          "order2_centered_op_relative_error": 0.00013672626380627627,
+          "order2_centered_spectrum_max_error_eV": 5.571584190414533e-10,
+          "order4_centered_op_error_eV": 3.6144491197041453e-14,
+          "order4_centered_op_relative_error": 8.869832302452153e-09,
+          "order4_centered_spectrum_max_error_eV": 3.6332176382833283e-14,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 2.2315206618374916e-15,
+          "exact_spin_couplings_eV": {
+            "J": 8.663330334696297e-08,
+            "K": -5.438940785012227e-06,
+            "Gamma": 5.465112974208094e-06,
+            "Gamma_prime": -2.1808107468834454e-07
+          }
+        },
+        {
+          "g": 0.05,
+          "gap_fourth_to_fifth_eV": 0.5994676522668503,
+          "min_parent_overlap_singular_value": 0.9999518006460502,
+          "min_previous_step_subspace_overlap": 0.9999879428924382,
+          "order2_centered_op_error_eV": 8.912834650556345e-09,
+          "order2_centered_op_relative_error": 0.0005466893148497495,
+          "order2_centered_spectrum_max_error_eV": 8.912834660692265e-09,
+          "order4_centered_op_error_eV": 2.413036960785063e-12,
+          "order4_centered_op_relative_error": 1.4800919960030492e-07,
+          "order4_centered_spectrum_max_error_eV": 2.413274536260633e-12,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 2.7012892057857034e-15,
+          "exact_spin_couplings_eV": {
+            "J": 3.3815908775419234e-07,
+            "K": -2.175737756795509e-05,
+            "Gamma": 2.1862103817661003e-05,
+            "Gamma_prime": -8.723896266705985e-07
+          }
+        },
+        {
+          "g": 0.1,
+          "gap_fourth_to_fifth_eV": 0.5978772574351079,
+          "min_parent_overlap_singular_value": 0.9998068961013951,
+          "min_previous_step_subspace_overlap": 0.9999516078786922,
+          "order2_centered_op_error_eV": 1.424964661504827e-07,
+          "order2_centered_op_relative_error": 0.0021833103674366847,
+          "order2_centered_spectrum_max_error_eV": 1.4249646598147412e-07,
+          "order4_centered_op_error_eV": 1.5442357874748758e-10,
+          "order4_centered_op_relative_error": 2.3660558718699344e-06,
+          "order4_centered_spectrum_max_error_eV": 1.5442346373525408e-10,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 1.7151929379038392e-15,
+          "exact_spin_couplings_eV": {
+            "J": 1.218749438299036e-06,
+            "K": -8.705523004208382e-05,
+            "Gamma": 8.747473431436676e-05,
+            "Gamma_prime": -3.4905992868949515e-06
+          }
+        },
+        {
+          "g": 0.2,
+          "gap_fourth_to_fifth_eV": 0.5916129143404185,
+          "min_parent_overlap_singular_value": 0.9992227107460928,
+          "min_previous_step_subspace_overlap": 0.9998038295224827,
+          "order2_centered_op_error_eV": 2.2729557572025836e-06,
+          "order2_centered_op_relative_error": 0.008678473113973033,
+          "order2_centered_spectrum_max_error_eV": 2.272955757117161e-06,
+          "order4_centered_op_error_eV": 9.885955298376612e-09,
+          "order4_centered_op_relative_error": 3.7746004070264864e-05,
+          "order4_centered_spectrum_max_error_eV": 9.885955221057476e-09,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 3.116544544127953e-15,
+          "exact_spin_couplings_eV": {
+            "J": 2.739164400244401e-06,
+            "K": -0.0003486252996772182,
+            "Gamma": 0.0003503128965785462,
+            "Gamma_prime": -1.3978763924774695e-05
+          }
+        },
+        {
+          "g": 0.35,
+          "gap_fourth_to_fifth_eV": 0.5751253404479422,
+          "min_parent_overlap_singular_value": 0.9975792704026235,
+          "min_previous_step_subspace_overlap": 0.9995406184527226,
+          "order2_centered_op_error_eV": 2.1136171292761312e-05,
+          "order2_centered_op_relative_error": 0.026125981339301645,
+          "order2_centered_spectrum_max_error_eV": 1.255792853185726e-05,
+          "order4_centered_op_error_eV": 2.841322438817851e-07,
+          "order4_centered_op_relative_error": 0.00035120995182754414,
+          "order4_centered_spectrum_max_error_eV": 2.841322440270619e-07,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 2.2315206618374916e-15,
+          "exact_spin_couplings_eV": {
+            "J": -9.436368917874291e-06,
+            "K": -0.0010708907777256483,
+            "Gamma": 0.0010761394953062461,
+            "Gamma_prime": -4.294060546060136e-05
+          }
+        },
+        {
+          "g": 0.5,
+          "gap_fourth_to_fifth_eV": 0.551475388162042,
+          "min_parent_overlap_singular_value": 0.9949372323895148,
+          "min_previous_step_subspace_overlap": 0.9995067260368383,
+          "order2_centered_op_error_eV": 8.684513262189398e-05,
+          "order2_centered_op_relative_error": 0.05194629908370723,
+          "order2_centered_spectrum_max_error_eV": 4.667880536032647e-05,
+          "order4_centered_op_error_eV": 2.4161447368314256e-06,
+          "order4_centered_op_relative_error": 0.001445213719408022,
+          "order4_centered_spectrum_max_error_eV": 2.416144736902895e-06,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 2.6645352591003757e-15,
+          "exact_spin_couplings_eV": {
+            "J": -7.449723816308961e-05,
+            "K": -0.0021946137125460514,
+            "Gamma": 0.0022055776127419633,
+            "Gamma_prime": -8.800382650533809e-05
+          }
+        },
+        {
+          "g": 0.75,
+          "gap_fourth_to_fifth_eV": 0.5008186316418379,
+          "min_parent_overlap_singular_value": 0.9879864160528518,
+          "min_previous_step_subspace_overlap": 0.9984603240172242,
+          "order2_centered_op_error_eV": 0.0004245812078722672,
+          "order2_centered_op_relative_error": 0.10987233106438939,
+          "order2_centered_spectrum_max_error_eV": 0.0003342069715336323,
+          "order4_centered_op_error_eV": 2.7479096537991623e-05,
+          "order4_centered_op_relative_error": 0.007110989219948798,
+          "order4_centered_spectrum_max_error_eV": 2.7479096538296412e-05,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 3.1086244689504383e-15,
+          "exact_spin_couplings_eV": {
+            "J": -0.0004603925223760073,
+            "K": -0.0049762782815936935,
+            "Gamma": 0.005002316475614776,
+            "Gamma_prime": -0.00019957189514411771
+          }
+        },
+        {
+          "g": 1.0,
+          "gap_fourth_to_fifth_eV": 0.44222008713928296,
+          "min_parent_overlap_singular_value": 0.9773196417372906,
+          "min_previous_step_subspace_overlap": 0.998217198197271,
+          "order2_centered_op_error_eV": 0.0012731992820761951,
+          "order2_centered_op_relative_error": 0.1799309316942469,
+          "order2_centered_spectrum_max_error_eV": 0.0011125339730297342,
+          "order4_centered_op_error_eV": 0.00015321689834738315,
+          "order4_centered_op_relative_error": 0.021652901991895346,
+          "order4_centered_spectrum_max_error_eV": 0.00015321689834722632,
+          "candidate_selector_vs_lowest_four_max_abs_eV": 3.1086244689504383e-15,
+          "exact_spin_couplings_eV": {
+            "J": -0.0014938239539192683,
+            "K": -0.008894224852738844,
+            "Gamma": 0.00894380559800054,
+            "Gamma_prime": -0.00035676060901490764
+          },
+          "order2_spin_couplings_eV": {
+            "J": 0.00013973004906232302,
+            "K": -0.008702089733378835,
+            "Gamma": 0.008743960253346976,
+            "Gamma_prime": -0.00034892099973451556
+          },
+          "order4_spin_couplings_eV": {
+            "J": -0.001647186715507723,
+            "K": -0.009047004161363012,
+            "Gamma": 0.009096867198533396,
+            "Gamma_prime": -0.0003628774271979211
+          },
+          "order2_coupling_absolute_errors_eV": {
+            "J": 0.0016335540029815913,
+            "K": 0.00019213511936000925,
+            "Gamma": 0.00019984534465356495,
+            "Gamma_prime": 7.83960928039208e-06
+          },
+          "order2_coupling_relative_errors": {
+            "J": 1.093538498091238,
+            "K": 0.021602233195267613,
+            "Gamma": 0.022344553720872688,
+            "Gamma_prime": 0.02197442509709499
+          },
+          "order4_coupling_absolute_errors_eV": {
+            "J": 0.00015336276158845483,
+            "K": 0.00015277930862416834,
+            "Gamma": 0.00015306160053285556,
+            "Gamma_prime": 6.11681818301344e-06
+          },
+          "order4_coupling_relative_errors": {
+            "J": 0.10266454838007177,
+            "K": 0.017177360720436727,
+            "Gamma": 0.017113699404096364,
+            "Gamma_prime": 0.017145441588698043
+          },
+          "exact_ground_parent_weight": 0.9551536821255067,
+          "order2_dressed_ground_fidelity": 0.9999999999999976,
+          "order2_bare_ground_fidelity": 0.9551536821255062,
+          "order4_dressed_ground_fidelity": 0.9999999999999982,
+          "order4_bare_ground_fidelity": 0.9551536821255071
+        }
+      ]
+    }
+  ]
+}
