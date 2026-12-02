@@ -1,8 +1,8 @@
 # generator_script: scripts/generate_benchmarks.py
-# git_sha: 1154603159891e9eb64060ff42b514c8241c4b5f
+# git_sha: 85db73c189c0bb9c9b2feadf95bafae6f4181f41
 # git_dirty: false
 # config_sha256: 110c7e280242710529cccda7722076cced74062c872f739a431b6c4158c96d1b
-# timestamp: 2026-12-02T12:35:53.447436+00:00
+# timestamp: 2026-12-02T12:42:58.312613+00:00
 # model_scope: phenomenological_2mode_kramers_hexagon_924_state (NOT microscopic multiorbital t2g C(36,6)=1947792-state)
 # wp_convention: W_p = sigma_0^y sigma_1^z sigma_2^x sigma_3^y sigma_4^z sigma_5^x (outward axes yzxyzx commuting with edge bonds xyzxyz; ||[W_p, B_e]||_F == 0)
 # supersedes: extended_kitaev_material_couplings.dat @ 92f5b600 (quarantined buggy xyzxyz k_ring_wp; see doc/errata/ERRATUM_20261202_k_ring_wp_v2.md)

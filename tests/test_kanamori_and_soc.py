@@ -16,7 +16,11 @@ from kitaev_derivation.domain.kanamori_soc import (
     kanamori_eigenvalues,
     single_site_soc_matrix,
 )
-from kitaev_derivation.services.sparse_fock_oracle import compute_fock_kanamori_spectrum
+from kitaev_derivation.services.kinetic_hopping import directional_hopping_matrix
+from kitaev_derivation.services.sparse_fock_oracle import (
+    compute_fock_kanamori_spectrum,
+    compute_fock_schrieffer_wolff_exchange,
+)
 
 
 def test_kanamori_d4_basis_dimensions_and_orthonormality() -> None:
@@ -87,3 +91,25 @@ def test_t2g_soc_and_kramers_effective_spin_algebra() -> None:
         ) + sp.kronecker_product(sp.eye(2), l_mats[axis])
         proj = (basis.H * j_eff * basis).applyfunc(simplify)
         assert (proj - Rational(1, 2) * paulis[axis]).is_zero_matrix
+
+
+def test_kramers_projected_one_particle_hopping_is_scalar_across_bonds() -> None:
+    """Issue #4: Verify B^dag (I_2 tensor T_gamma) B == ((2 t1 + t3) / 3) I_2 across x, y, z bonds."""
+    t1, t2, t3, t4 = sp.symbols("t1 t2 t3 t4", real=True)
+    plus, minus = kramers_doublet_vectors()
+    b_mat = Matrix.hstack(plus, minus)
+    expected = ((2 * t1 + t3) / sp.Integer(3)) * sp.eye(2)
+
+    for bond in ("x", "y", "z"):
+        t_gamma = directional_hopping_matrix(bond, t1=t1, t2=t2, t3=t3, t4=t4)
+        proj = (b_mat.H * sp.kronecker_product(sp.eye(2), t_gamma) * b_mat).applyfunc(simplify)
+        assert (proj - expected).applyfunc(simplify).is_zero_matrix
+
+        # Pure t2 (t1 = t3 = t4 = 0) projects to identically zero one-particle Kramers hopping,
+        # yet produces nonzero Kitaev exchange K != 0 via virtual d4-d6 charge excursions.
+        proj_pure_t2 = proj.subs({t1: 0, t3: 0, t4: 0}).applyfunc(simplify)
+        assert proj_pure_t2.is_zero_matrix
+
+    oracle_pure_t2 = compute_fock_schrieffer_wolff_exchange("z", U=4.0, J_H=0.6, t2=0.25)
+    assert abs(oracle_pure_t2.K) > 1e-3
+    assert abs(oracle_pure_t2.J) < 1e-14

@@ -21,11 +21,14 @@ from kitaev_derivation.domain.algebra import (
 )
 from kitaev_derivation.domain.conventions import (
     ORBITALS,
+    SOC_MODES,
     SPINS,
+    SocMode,
     kramers_doublet_kets,
     orbital_angular_momentum_matrices,
     pauli_matrices,
     spin12_to_pauli_coupling,
+    validate_soc_mode,
 )
 from kitaev_derivation.domain.kanamori_soc import (
     d4_multiplet_basis,
@@ -38,6 +41,12 @@ from kitaev_derivation.services.exchange_extraction import (
     evaluate_pauli_trace,
     extract_exchange_tensors,
     project_to_pseudospin,
+)
+from kitaev_derivation.services.fourth_order_exchange import (
+    build_hexagon_plaquette_operators,
+    compute_fourth_order_fock_exchange,
+    compute_hexagon_ring_exchange,
+    decompose_6qubit_pauli_operator,
 )
 from kitaev_derivation.services.kinetic_hopping import (
     build_t1_operator,
@@ -65,12 +74,15 @@ __all__ = [
     "OperatorString",
     "OperatorSum",
     "ParticleProjector",
+    "SOC_MODES",
     "SPINS",
     "ScaledOperator",
+    "SocMode",
     "SpinComposite",
     "ZeroOp",
     "anticommutator",
     "apply_resolvent",
+    "build_hexagon_plaquette_operators",
     "build_t1_operator",
     "build_tm1_operator",
     "collect_terms",
@@ -79,9 +91,12 @@ __all__ = [
     "compute_fock_kanamori_spectrum",
     "compute_fock_schrieffer_wolff_exchange",
     "compute_fock_soc_finite_exchange",
+    "compute_fourth_order_fock_exchange",
+    "compute_hexagon_ring_exchange",
     "d4_multiplet_basis",
     "d4_multiplet_projectors",
     "dagger",
+    "decompose_6qubit_pauli_operator",
     "derive_bond_exchange_symbolic",
     "directional_hopping_matrix",
     "evaluate_pauli_trace",
@@ -94,4 +109,5 @@ __all__ = [
     "single_site_soc_matrix",
     "sort_normal_order",
     "spin12_to_pauli_coupling",
+    "validate_soc_mode",
 ]

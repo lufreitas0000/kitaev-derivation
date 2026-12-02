@@ -90,8 +90,8 @@ def main() -> int:
   <li><strong>Rau–Lee–Kee Symmetries:</strong> Exact <code>C2</code> isotropy (<code>J_xx = J_yy</code>), <code>C3</code> bond equivalence across <code>(x, y, z)</code>, and <code>Gamma = 16 J_H t2 (t1 - t3) / (9 (U - J_H)(U - 3 J_H))</code> at <code>t4 = 0</code>.</li>
   <li><strong>66-State Sparse Fock Oracle Parity:</strong> Symbolic <code>SymPy</code> and exact numerical 66-state Schrieffer–Wolff agree to <code>&lt; 1e-13</code> across randomized <code>(U, J_H, t1..t4)</code>.</li>
 </ul>
-<h2>3. Wave 3 Fourth-Order &amp; Ring Exchange (M2.2)</h2>
-<p>Exact BDL/Takahashi 4th-order expansion separates infinite-SOC charge renormalization from finite-SOC <code>j_eff = 3/2</code> intermediate processes, while Peierls <code>Phi = 0 - Phi = pi</code> subtraction on the 924-state Kramers hexagon extracts the pure 6-site hexagon ring interaction.</p>
+<h2>3. Wave 3 Fourth-Order &amp; Segregated Hexagon Winding Exchange (M2.2 + Issues #4/#8)</h2>
+<p>Exact BDL/Takahashi 4th-order expansion explicitly separates <code>soc_projector_charge_denom</code> (34-state charge-denominator approximation) from <code>finite_soc_full66</code> (full 66-state space with 32 neutral <code>j_eff = 3/2</code> intermediates). Separately, Peierls <code>Phi = 0 - Phi = pi</code> subtraction on the phenomenological 924-state 2-mode Kramers hexagon extracts odd-winding sixth-order terms projected onto the corrected outward Kitaev flux operator <code>W_p = yzxyzx</code> (see <code>doc/errata/ERRATUM_20261202_k_ring_wp_v2.md</code>).</p>
 <h2>ACID Benchmark Tables</h2>
 <pre>{dat_preview}</pre>
 <pre>{exp_preview}</pre>

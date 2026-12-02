@@ -24,12 +24,12 @@ Develop an algebraically exact (within the stated model and approximation) symbo
 
 The starting model is three-orbital low-spin $d^5$ ($t_{2g}$ only). Six spin-orbitals per site give $\binom{12}{2}=66$ states on an isolated two-hole bond, with 36 neutral states and four retained Kramers-product states. Hopping conserves isolated-cluster total hole number but changes local occupations; superexchange requires integrating out virtual excitations, not pre-projecting hopping. Full five-orbital $d$-shell/$e_g$ modeling is outside the active scope.
 
-M2.1 and M2.2 are completed within their tested scope. The legacy "infSOC" / zero-lambda selector denotes a SOC-projector / charge-denominator approximation, not literal infinite SOC at fixed charge parameters; physical finite SOC is treated numerically in the bond oracle. The fourth-order coefficient cross-check does not certify accuracy at physical hopping. The 924-state hexagon calculation is an auxiliary two-mode Kramers Hubbard model, not yet a microscopic multiorbital sixth-order result; flux axes and operator interpretation are under audit (#8).
+M2.1 and M2.2 are completed within their tested scope, with Issues `#4` and `#8` resolved (`soc_mode` explicitly separates `soc_projector_charge_denom` from `finite_soc_full66`, rejecting ambiguous `lam_soc=0.0` sentinels; phenomenological 924-state Kramers hexagon outputs use corrected commuting outward axes $W_p=\mathrm{yzxyzx}$ and are segregated in `data/exports/phenomenological_kramers_hexagon_ring_v2.dat` per [`doc/errata/ERRATUM_20261202_k_ring_wp_v2.md`](doc/errata/ERRATUM_20261202_k_ring_wp_v2.md)). Small-$\varepsilon$ fourth-order coefficient cross-checks do not certify accuracy at physical hopping $g=1$ (tracked in `#7`). See [`KNOWLEDGE_MAP.md`](KNOWLEDGE_MAP.md) for the complete `conventions-v3.0` overview and epistemic status table.
 
 Near-term goals (planned, not implemented):
-- Local electrostatic potentials: bias-dependent exchange and all DM components, including possible symmetry-protected zeros (#2).
-- Direct orbital NNN hopping $t_2'$ and three-site connected processes (#5).
-- Effective charge density including biased-bond and triangular terms, reproducing Pereira–Egger (2020) and Freitas et al. (2024) (#6).
-- Convention correction (#4), scale-aware convergence diagnostics (#7), and hexagon audit (#8).
+- Scale-aware convergence diagnostics at physical hopping (`#7`).
+- Local electrostatic potentials: bias-dependent exchange and all DM components, including possible symmetry-protected zeros (`#2`).
+- Direct orbital NNN hopping $t_2'$ and three-site connected processes (`#5`).
+- Effective charge density including biased-bond and triangular terms, reproducing Pereira–Egger (2020) and Freitas et al. (2024) (`#6`).
 
 See [HORIZON.md](HORIZON.md) for the ordered todo list and issue links; [BACKLOG.md](BACKLOG.md) for explicit symbolic finite SOC, trigonal distortions, all-orders bounds and complete microscopic multicluster extensions. Current sprint and completed milestone evidence remain in [PROJECT_STATE.yaml](PROJECT_STATE.yaml).

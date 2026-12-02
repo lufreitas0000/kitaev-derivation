@@ -6,12 +6,53 @@ so symbolic derivations never introduce floating-point truncation errors.
 
 from __future__ import annotations
 
+from typing import Literal
+
 import sympy as sp
 from sympy import Expr, I, Matrix, Rational, sqrt
 
 ORBITALS: tuple[str, str, str] = ("x", "y", "z")
 SPINS: tuple[str, str] = ("up", "dn")
 BONDS: tuple[str, str, str] = ("x", "y", "z")
+
+SocMode = Literal["soc_projector_charge_denom", "finite_soc_full66"]
+SOC_MODES: tuple[SocMode, SocMode] = (
+    "soc_projector_charge_denom",
+    "finite_soc_full66",
+)
+
+
+def validate_soc_mode(soc_mode: SocMode, lam_soc: float | None) -> float | None:
+    """Validate explicit SOC approximation mode and physical spin-orbit coupling lam_soc.
+
+    Modes (Issue #4):
+      - ``soc_projector_charge_denom``: projects external states onto the j_eff=1/2 Kramers
+        doublet (P0, dim 4) and retains only the 30 d4-d6 charge-transfer intermediates using
+        pure Hubbard-Kanamori denominators (34-state active space; regime
+        t^2/U << (3/2) lam_soc << U - 3 J_H). Omitting SOC in charge denominators is NOT the
+        literal lam_soc -> infinity limit at fixed (U, J_H).
+      - ``finite_soc_full66``: retains the full 66-state two-hole Fock space (15 + 36 + 15,
+        with neutral 36 = 4 + 16 + 16) with explicit +lam_soc (S . l_eff) in both charge and
+        neutral j_eff=3/2 intermediates; requires strictly positive lam_soc > 0.0 (physical
+        lam_soc = 0 has no isolated Kramers doublet gap).
+    """
+    if soc_mode == "soc_projector_charge_denom":
+        if lam_soc is not None and lam_soc != 0.0:
+            raise ValueError(
+                "soc_mode='soc_projector_charge_denom' omits SOC from intermediate charge "
+                f"denominators; expected lam_soc=None (or 0.0), got lam_soc={lam_soc!r}."
+            )
+        return None
+    if soc_mode == "finite_soc_full66":
+        if lam_soc is None or lam_soc <= 0.0:
+            raise ValueError(
+                "soc_mode='finite_soc_full66' requires strictly positive lam_soc > 0.0 "
+                f"(got {lam_soc!r}); physical lam_soc=0.0 has no isolated Kramers doublet gap. "
+                "Pass soc_mode='soc_projector_charge_denom' explicitly for the 34-state "
+                "SOC-projector / charge-denominator approximation."
+            )
+        return float(lam_soc)
+    raise ValueError(f"Unsupported soc_mode {soc_mode!r}; expected one of {SOC_MODES}.")
 
 
 def orbital_angular_momentum_matrices() -> dict[str, Matrix]:

@@ -2,19 +2,20 @@
   "schema_version": 2,
   "dataset": "extended_kitaev_material_couplings",
   "source_repo": "kitaev-derivation",
-  "git_sha": "1154603159891e9eb64060ff42b514c8241c4b5f",
-  "sha256": "7e23dd4d8c9ecfdf9566da4354d82749054337b60fd063daae87fe9235671bd0",
-  "config_sha256": "e56c26761830e51a4a256402a2e249619148f5c23afe723c5c1713384886d21c",
+  "git_sha": "85db73c189c0bb9c9b2feadf95bafae6f4181f41",
+  "sha256": "d682bfba2816ba387eeb472b87c890cc02329ed846d8531c8d9fe999cd13677b",
+  "config_sha256": "1b4f75e4571d9c8130620a2556a232feaeeb79736f65d197d794bc88028a3435",
   "unit_convention": "spin_12 for J2..Gp_tot (Pauli = spin_12 / 4); idealized multiorbital t2g Hubbard-Kanamori-SOC isolated-bond model",
   "geometry": "two-site z-bond t2g 66-state Fock 2nd+4th order BDL",
   "erratum_note": "Phenomenological 924-state Kramers hexagon columns removed and segregated into data/exports/phenomenological_kramers_hexagon_ring_v2.dat per doc/errata/ERRATUM_20261202_k_ring_wp_v2.md (Issue #8).",
   "parameters": {
     "cases": [
       {
-        "material_ref": "alpha_RuCl3_infSOC_ref",
+        "material_ref": "alpha_RuCl3_soc_proj_ref",
+        "soc_mode": "soc_projector_charge_denom",
         "U": 3.0,
         "J_H": 0.48,
-        "lam_soc": 0.0,
+        "lam_soc": null,
         "t1": 0.05,
         "t2": 0.16,
         "t3": -0.19,
@@ -35,6 +36,7 @@
       },
       {
         "material_ref": "alpha_RuCl3_finSOC_0p15_ref",
+        "soc_mode": "finite_soc_full66",
         "U": 3.0,
         "J_H": 0.48,
         "lam_soc": 0.15,
@@ -57,10 +59,11 @@
         "richardson_bdl_max_diff": 7.797412208097876e-10
       },
       {
-        "material_ref": "Na2IrO3_infSOC_ref",
+        "material_ref": "Na2IrO3_soc_proj_ref",
+        "soc_mode": "soc_projector_charge_denom",
         "U": 2.0,
         "J_H": 0.3,
-        "lam_soc": 0.0,
+        "lam_soc": null,
         "t1": 0.05,
         "t2": 0.25,
         "t3": -0.2,
@@ -81,6 +84,7 @@
       },
       {
         "material_ref": "Na2IrO3_finSOC_0p40_ref",
+        "soc_mode": "finite_soc_full66",
         "U": 2.0,
         "J_H": 0.3,
         "lam_soc": 0.4,

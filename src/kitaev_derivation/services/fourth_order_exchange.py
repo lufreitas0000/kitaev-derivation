@@ -8,6 +8,7 @@ from itertools import combinations
 import numpy as np
 from numpy.typing import NDArray
 
+from kitaev_derivation.domain.conventions import SocMode, validate_soc_mode
 from kitaev_derivation.services.sparse_fock_oracle import (
     _build_hopping_66,
     _build_kanamori_66,
@@ -80,6 +81,8 @@ class FourthOrderExchangeResult:
     chain_norm: float
     renorm_norm: float
     richardson_bdl_max_diff: float
+    soc_mode: SocMode = "finite_soc_full66"
+    lam_soc: float | None = None
 
 
 @dataclass(frozen=True)
@@ -175,18 +178,29 @@ def extract_richardson_fourth_order(
 def _active_pq_partition(
     U: float,
     J_H: float,
-    lam_soc: float,
+    *,
+    soc_mode: SocMode,
+    lam_soc: float | None = None,
 ) -> tuple[ComplexArray, ComplexArray, ComplexArray, ComplexArray, float]:
-    """Return `(h0, p_basis, q_basis, active_basis, e0)` for finite-SOC (66) or infinite-SOC (34)."""
+    """Return `(h0, p_basis, q_basis, active_basis, e0)` for explicit SOC approximation mode.
+
+    - ``soc_mode="finite_soc_full66"`` (requires ``lam_soc > 0``): full 66-state two-hole space
+      (4 Kramers P0 + 32 neutral j_eff=3/2 + 30 d4-d6 charge states).
+    - ``soc_mode="soc_projector_charge_denom"``: 34-state active space (4 Kramers P0 + 30 charge
+      states) using pure Kanamori charge denominators and omitting neutral j_eff=3/2 intermediates.
+      Valid asymptotically for t^2/U << (3/2) lam_soc << U - 3 J_H (NOT literal lam_soc -> inf).
+    """
+    validated_lam = validate_soc_mode(soc_mode, lam_soc)
     v_kan, n0, n1 = _build_kanamori_66(U, J_H)
     p_basis = _kramers_basis_66()
 
-    if lam_soc > 0.0:
+    if soc_mode == "finite_soc_full66":
+        assert validated_lam is not None
         _, _, _, h_so_unit6 = _single_site_operators()
         h_so_66 = (
             _build_site_bilinear(h_so_unit6, 0) + _build_site_bilinear(h_so_unit6, 1)
         ).toarray()
-        h0 = np.asarray(v_kan + lam_soc * h_so_66, dtype=np.complex128)
+        h0 = np.asarray(v_kan + validated_lam * h_so_66, dtype=np.complex128)
         e0 = float(np.real(p_basis[:, 0].conj().T @ h0 @ p_basis[:, 0]))
         comp_proj = np.eye(66, dtype=np.complex128) - p_basis @ p_basis.conj().T
         w, v = np.linalg.eigh(0.5 * (comp_proj + comp_proj.conj().T))
@@ -194,7 +208,7 @@ def _active_pq_partition(
         active_basis = np.eye(66, dtype=np.complex128)
         return h0, p_basis, q_basis, active_basis, e0
 
-    # Strict lambda_SOC -> infinity limit: j_eff=3/2 states are projected out (30 charge + 4 P0)
+    # SOC-projector / charge-denominator mode (34-state active space: 4 Kramers P0 + 30 d4-d6 charge states)
     n0_diag = np.real(np.diag(n0.toarray()))
     n1_diag = np.real(np.diag(n1.toarray()))
     q_idx = np.where(np.isclose(n0_diag, 2.0) | np.isclose(n1_diag, 2.0))[0]
@@ -209,17 +223,27 @@ def compute_fourth_order_fock_exchange(
     bond: str,
     U: float,
     J_H: float,
-    lam_soc: float,
     t2: float,
     *,
+    soc_mode: SocMode = "finite_soc_full66",
+    lam_soc: float | None = None,
     t1: float = 0.0,
     t3: float = 0.0,
     t4: float = 0.0,
     convention: str = "spin_12",
     bdl_scale: float = 0.042,
 ) -> FourthOrderExchangeResult:
-    """Compute exact 2nd and 4th order BDL/Takahashi exchange tensors and check Richardson BDL."""
-    h0, p_basis, q_basis, active_basis, e0 = _active_pq_partition(U, J_H, lam_soc)
+    """Compute exact 2nd and 4th order BDL/Takahashi exchange tensors and check Richardson BDL.
+
+    Requires explicit ``soc_mode`` selection:
+      - ``"soc_projector_charge_denom"`` (34-state charge-denominator approximation; ``lam_soc=None``)
+      - ``"finite_soc_full66"`` (full 66-state space with ``lam_soc > 0.0``; passing ``lam_soc=0.0``
+        without explicit ``soc_mode="soc_projector_charge_denom"`` raises ``ValueError``).
+    """
+    validated_lam = validate_soc_mode(soc_mode, lam_soc)
+    h0, p_basis, q_basis, active_basis, e0 = _active_pq_partition(
+        U, J_H, soc_mode=soc_mode, lam_soc=validated_lam
+    )
     v_hop = _build_hopping_66(bond, t1=t1, t2=t2, t3=t3, t4=t4)
 
     hq = q_basis.conj().T @ (h0 - e0 * np.eye(66, dtype=np.complex128)) @ q_basis
@@ -276,6 +300,8 @@ def compute_fourth_order_fock_exchange(
         chain_norm=float(np.linalg.norm(heff_4_chain)),
         renorm_norm=float(np.linalg.norm(heff_4_renorm)),
         richardson_bdl_max_diff=diff_bdl,
+        soc_mode=soc_mode,
+        lam_soc=validated_lam,
     )
 
 

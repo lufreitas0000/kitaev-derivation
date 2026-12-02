@@ -8,7 +8,7 @@ import numpy as np
 from numpy.typing import NDArray
 from scipy import sparse
 
-from kitaev_derivation.domain.conventions import ORBITALS, SPINS
+from kitaev_derivation.domain.conventions import ORBITALS, SPINS, SocMode, validate_soc_mode
 
 ComplexArray = NDArray[np.complex128]
 FloatArray = NDArray[np.float64]
@@ -30,6 +30,8 @@ class FockOracleResult:
     J_matrix: FloatArray
     e0_ground: float
     min_d4_gap: float
+    soc_mode: SocMode = "soc_projector_charge_denom"
+    lam_soc: float | None = None
 
 
 def _act_hop(state_idx: int, c_mode: int, a_mode: int) -> tuple[int, int] | None:
@@ -256,6 +258,8 @@ def compute_fock_schrieffer_wolff_exchange(
         J_matrix=j_mat,
         e0_ground=e0,
         min_d4_gap=min_gap,
+        soc_mode="soc_projector_charge_denom",
+        lam_soc=None,
     )
 
 
@@ -263,24 +267,40 @@ def compute_fock_soc_finite_exchange(
     bond: str,
     U: float,
     J_H: float,
-    lam_soc: float,
     t2: float,
     *,
+    soc_mode: SocMode = "finite_soc_full66",
+    lam_soc: float | None = None,
     t1: float = 0.0,
     t3: float = 0.0,
     t4: float = 0.0,
     convention: str = "spin_12",
 ) -> FockOracleResult:
-    """Evaluate 66-state Schrieffer-Wolff WITH finite single-site SOC in intermediate states.
+    """Evaluate 66-state second-order Schrieffer-Wolff under explicit SOC approximation mode.
 
-    Quantifies finite-lambda_SOC departures from the analytical strong-coupling limit
-    lambda_SOC / (U - 3J_H) -> 0 in d^4 intermediate denominators (while retaining
-    lambda_SOC >> t^2 / U so external states stay projected onto j_eff = 1/2).
+    - ``soc_mode="soc_projector_charge_denom"``: omits SOC in d4 charge denominators
+      (regime t^2/U << (3/2) lam_soc << U - 3 J_H) and matches the symbolic CAS oracle.
+    - ``soc_mode="finite_soc_full66"``: retains explicit +lam_soc (S . l_eff) in the 66-state
+      two-hole Hamiltonian; requires strictly positive ``lam_soc > 0.0``.
     """
+    validated_lam = validate_soc_mode(soc_mode, lam_soc)
+    if soc_mode == "soc_projector_charge_denom":
+        return compute_fock_schrieffer_wolff_exchange(
+            bond,
+            U,
+            J_H,
+            t2,
+            t1=t1,
+            t3=t3,
+            t4=t4,
+            convention=convention,
+        )
+
+    assert validated_lam is not None
     v_kan, n0, n1 = _build_kanamori_66(U, J_H)
     _, _, _, h_so_unit6 = _single_site_operators()
     h_so_66 = (_build_site_bilinear(h_so_unit6, 0) + _build_site_bilinear(h_so_unit6, 1)).toarray()
-    h0 = v_kan + lam_soc * h_so_66
+    h0 = v_kan + validated_lam * h_so_66
 
     n0_diag = np.real(np.diag(n0.toarray()))
     n1_diag = np.real(np.diag(n1.toarray()))
@@ -305,4 +325,6 @@ def compute_fock_soc_finite_exchange(
         J_matrix=j_mat,
         e0_ground=e0,
         min_d4_gap=min_gap,
+        soc_mode="finite_soc_full66",
+        lam_soc=validated_lam,
     )

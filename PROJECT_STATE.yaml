@@ -1,12 +1,12 @@
 schema_version: 1
 project_name: kitaev-derivation
-active_phase: "Phase 2 Wave 3: Fourth-Order Exchange & Hexagon Ring Exchange"
+active_phase: "Phase 2 Wave 3 Audited (Issues #8 & #4 Resolved); Wave 4 Electrically Responsive t2g Model Queued"
 current_milestone: M2.2
 milestone_history:
   - id: M2.1
     name: "Pure-Python SymPy Schrieffer-Wolff projector CAS and 66-state sparse Fock oracle"
     status: completed
-    acceptance: "Verified Appendix A commutators on 12-mode Fock spaces (N_tot=2,3) and matched SymPy (J,K,Gamma,Gamma') to <1e-13 against 66-state Fock oracle across x,y,z bonds."
+    acceptance: "Verified Appendix A commutators on 12-mode Fock spaces (N_tot=2,3) and matched SymPy (J,K,Gamma,Gamma') to <1e-13 against 66-state Fock oracle across x,y,z bonds in soc_projector_charge_denom mode."
     evidence:
       - tests/test_algebra_and_appendix_a.py
       - tests/test_exchange_and_symmetries.py
@@ -14,12 +14,12 @@ milestone_history:
       - data/processed/benchmarks/exchange_vs_fock_oracle.dat
 active_milestone:
   id: M2.2
-  description: "Wave 3 fourth-order BDL/Takahashi 66-state exchange, 924-state 6-site Kramers hexagon ring exchange, and finite-QMB Lean 4 bridge PR"
+  description: "Wave 3 fourth-order BDL/Takahashi 66-state isolated-bond exchange (explicit soc_mode), segregated phenomenological 924-state Kramers hexagon winding exchange (corrected W_p=yzxyzx), and finite-QMB Lean 4 bridge PR"
   status: completed
-  sprint_goal: "Derive and cross-verify O(t^4) channel-decomposed bond exchange and 6-site Peierls pi-flux ring exchange against Richardson non-perturbative BDL direct rotation, and open Lean 4 bridge PR in finite-QMB"
+  sprint_goal: "Close Issue #8 (correct hexagon W_p outward axes to yzxyzx, add 4^6 Pauli decomposition, segregate phenomenological exports, issue v2 erratum & KNOWLEDGE_MAP.md) and Issue #4 (replace misleading infSOC/lam_soc=0.0 sentinel with explicit soc_mode and Hilbert-space decomposition tests)"
   active_tasks:
     - id: T1
-      title: "Implement 66-state 4th-order BDL/Takahashi exchange (inf-SOC & finite-SOC j=3/2 channels) and 924-state hexagon ring exchange"
+      title: "Implement 66-state 4th-order BDL/Takahashi exchange and segregated 924-state phenomenological Kramers hexagon winding exchange"
       status: completed
       target_files:
         - src/kitaev_derivation/services/fourth_order_exchange.py
@@ -28,26 +28,47 @@ active_milestone:
       validation: "make verify && make benchmarks && make labbook && make manuscript && make blueprint"
       evidence:
         - data/exports/extended_kitaev_material_couplings.dat
+        - data/exports/phenomenological_kramers_hexagon_ring_v2.dat
         - doc/lean_handoff_finite_qmb.md
+    - id: T2
+      title: "KD-01 (#8) hexagon W_p outward-axis fix (yzxyzx), 4^6 Pauli decomposition, export segregation, v2 erratum, and root KNOWLEDGE_MAP.md"
+      status: completed
+      target_files:
+        - src/kitaev_derivation/services/fourth_order_exchange.py
+        - tests/test_fourth_order_exchange.py
+        - scripts/generate_benchmarks.py
+        - data/exports/phenomenological_kramers_hexagon_ring_v2.dat
+        - doc/errata/ERRATUM_20261202_k_ring_wp_v2.md
+        - KNOWLEDGE_MAP.md
+    - id: T3
+      title: "KD-02 (#4) explicit soc_mode ('soc_projector_charge_denom' vs 'finite_soc_full66'), zero-lambda guard, and 66=15+36+15 / 36=4+16+16 / scalar projected hopping tests"
+      status: completed
+      target_files:
+        - src/kitaev_derivation/domain/conventions.py
+        - src/kitaev_derivation/services/sparse_fock_oracle.py
+        - src/kitaev_derivation/services/fourth_order_exchange.py
+        - tests/test_sparse_fock_oracle.py
+        - tests/test_kanamori_and_soc.py
+        - tests/test_fourth_order_exchange.py
   next_action:
     authorized: true
-    description: "Ingest extended_kitaev_material_couplings.dat into downstream kitaev-mf/ksl-sc-bilayer Wave 2-3 parameter sweeps (PR finite-QMB#52 merged @ 7098b031)."
+    description: "Run cross-vendor W5-Release review and PI R3 merge of Issues #8/#4 PR; notify kitaev-mf to quarantine legacy 92f5b60 k_ring_wp copy (b6b7b02); proceed to Issue #7 physical-hopping convergence diagnostics and Wave 4 (#2, #5, #6)."
     authority: "CURRENT_SPRINT.md"
 open_blockers: []
 verified_invariants:
   - id: KD-001
-    name: "Jackeli-Khaliullin Pure-Bond Cancellation and Exact K Coefficient"
-    equation: "J(t1=t3=t4=0)=0; K = -8 J_H t2^2 / (3(U-3J_H)(U-J_H)) (spin-1/2); K(J_H=0)=0"
+    name: "Jackeli-Khaliullin Pure-Bond Cancellation, Exact K Coefficient & Scalar Kramers Projection"
+    equation: "J(t1=t3=t4=0)=0; K = -8 J_H t2^2 / (3(U-3J_H)(U-J_H)) (spin-1/2); B^dag (I_2 x T_gamma) B = ((2 t1 + t3)/3) I_2; 66 = 15 + 36 + 15, 36 = 4 + 16 + 16"
     status: verified_symbolic_and_fock_oracle
   - id: KD-002
     name: "Rau-Lee-Kee C2/C3 Symmetry and 66-State Fock Parity"
-    equation: "max_abs_diff(|SymPy - Fock_66|) < 1e-13 across (x,y,z) bonds and randomized (U, J_H, t1..t4)"
+    equation: "max_abs_diff(|SymPy - Fock_66|) < 1e-13 across (x,y,z) bonds and randomized (U, J_H, t1..t4) in soc_projector_charge_denom mode"
     status: verified_symbolic_and_fock_oracle
   - id: KD-003
-    name: "Fourth-Order BDL/Takahashi Exchange & Neutral j=3/2 Intermediate Channel"
-    equation: "max|Heff^(4) - BDL_Richardson_3pt| <= 7.41e-10 (34-state inf-SOC & 66-state finite-SOC); O(t^4 / U^2 lam_SOC) channel vanishes for lam_SOC -> inf and reaches -0.00180 in J4 for RuCl3 (lam=0.15)"
+    name: "Fourth-Order BDL/Takahashi Small-eps Coefficients & Explicit SOC Modes"
+    equation: "max|Heff^(4) - BDL_Richardson_3pt| <= 7.80e-10 (soc_projector_charge_denom 34-state & finite_soc_full66 66-state); O(t^4 / U^2 lam_SOC) neutral j=3/2 chain vanishes in soc_projector_charge_denom and reaches -0.00180 in J4 for RuCl3 (lam=0.15); physical-hopping g=1 error tracked separately in Issue #7"
     status: verified_bdl_richardson_oracle
   - id: KD-004
-    name: "6-Site 924-State Kramers Hexagon Peierls Ring Exchange & Lean 4 Bridge"
-    equation: "max|0.5*(H_loop^(6)(0)-H_loop^(6)(pi)) - BDL_Rich| <= 7.31e-7 (< 2e-3 rel) scaling as (t)^6; formal multiplet SW bridge merged in lufreitas0000/finite-QMB#52 (7098b031)"
-    status: verified_peierls_bdl_and_lean_pr
+    name: "Segregated 924-State Phenomenological Kramers Hexagon Winding Exchange (v2, W_p=yzxyzx) & Lean 4 Bridge"
+    equation: "||[W_p(yzxyzx), B_e]||_F = 0 (all 6 bonds); 4^6 Pauli Parseval <= 3.39e-21; RuCl3 c(yzxyzx)=-3.3569e-6 (0.0123% of ||H||_F^2, 2080 strings) & Na2IrO3 -2.3612e-6 (0.0019%), superseding quarantined 92f5b60 xyzxyz export; formal multiplet SW bridge merged in lufreitas0000/finite-QMB#52 (7098b031)"
+    status: verified_peierls_bdl_pauli_and_lean_pr
