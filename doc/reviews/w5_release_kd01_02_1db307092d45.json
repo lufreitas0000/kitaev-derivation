@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "review_kind": "W5_red_team",
+  "review_scope": "release_main",
+  "red_team_mode": "R-Audit",
+  "risk": "R2",
+  "uow_id": "KD-01-02-X01-FIX-REAUDIT",
+  "issue": "lufreitas0000/kitaev-derivation#8",
+  "candidate_commit": "1db307092d45232a9af513d74aa453049e0ce841",
+  "base_commit": "1154603159891e9eb64060ff42b514c8241c4b5f",
+  "branch": "fix/kd-08-ring-wp-and-04-soc-mode",
+  "author_agent": "blue-kitaev-derivation-s03",
+  "author_lineage": "gemini-4-neon-xhigh",
+  "reviewer_agent": "w5-release-kitaev-derivation-codex-r2",
+  "reviewer_lineage": "openai-gpt-6.2-sol",
+  "timestamp_utc": "2026-12-02T17:15:48Z",
+  "verdict": "APPROVE",
+  "prior_art_sources": [
+    "[Kitaev, Anyons in an exactly solved model and beyond, Annals of Physics 321, 2–111 (2006); authors, abstract and publication metadata verified](https://arxiv.org/abs/cond-mat/0506438)",
+    "[Jackeli and Khaliullin, Mott Insulators in the Strong Spin-Orbit Coupling Limit, Physical Review Letters 102, 017205 (2009); authors, abstract and publication metadata verified](https://arxiv.org/abs/0809.4658)",
+    "[Bravyi, DiVincenzo and Loss, Schrieffer-Wolff transformation for quantum many-body systems, Annals of Physics 326, 2793–2826 (2011); direct-rotation methodology and publication metadata verified](https://arxiv.org/abs/1105.0675)",
+    "[Rau, Lee and Kee, Generic spin model for the honeycomb iridates beyond the Kitaev limit, Physical Review Letters 112, 077204 (2014); authors, abstract and publication metadata verified](https://arxiv.org/abs/1310.7940)"
+  ],
+  "non_llm_oracles_checked": [
+    "Inspected the bd874c5..1db307092d45232a9af513d74aa453049e0ce841 correction diff, generator, both requested test files, erratum, export tables and sidecars, SOC conventions, and KNOWLEDGE_MAP.md.",
+    "The requested .venv/bin/python -B -m pytest -p no:cacheprovider tests/test_generate_benchmarks.py tests/test_fourth_order_exchange.py was attempted but aborted before collection because the read-only sandbox has no usable writable temporary directory.",
+    "Executed the same 12 tests using pytest with Python 3.12.3, bytecode and pytest caching disabled, sys capture, and an explicitly substituted in-memory tmp_path filesystem. All 12 passed in 118.90 seconds. Numerical calculations and test assertions executed; actual filesystem writes and os.replace publication were simulated in memory.",
+    "Failure-injection tests passed: excessive Parseval residual preserves all six pre-existing output sentinels; nonfinite k_ring_wp and incorrect plaquette-axis labels raise before publication. Successful simulated generation verifies headers, configuration digests and data SHA256 sidecars.",
+    "Verified all three committed data SHA256 values against their sidecars: extended_kitaev_material_couplings.dat = 1d0605c91c984a249607f7c4f798cea92cfd7964604ca7801b80020038768ed8; phenomenological_kramers_hexagon_ring_v2.dat = 8eb0a8508d4c34b44881bda43770f1b5055f191d02e29009b37fed1521cfc3a5; exchange_vs_fock_oracle.dat = 928d7df90bfd13da1e18abf2626df7604d295e4a0191ac7c180ed40b3cf2a553. All header parameter digests match header and sidecar configuration hashes.",
+    "Verified consistent generator provenance at 790e864f3c98cf3be264b65ac544b7144e9246d2, git_clean=true and git_dirty=false. This revision is an ancestor of the candidate; its diff to the candidate contains only the six generated data/metadata files, with generator and scientific code unchanged.",
+    "Independently hashed historical Git blobs: upstream 92f5b600 maps to 50a6611c6f4eae12b6c78e93ff2df96939afa6ae86df48342ad503047a85bea2; upstream b8d2aa7, release base 1154603 and downstream kitaev-mf b6b7b02 map to 063db9a3ca3b61d4f1a05dcb234cc735b8293d7fba55f6ee4555ac2c6c74e457. Historical header SHAs also match the quarantine metadata.",
+    "Targeted numerical tests passed for corrected YZXYZX commutation and normalization, legacy XYZXYZ anticommutation, complete 4096-string Parseval decomposition, both mixed-hopping regressions, pure-limit degeneracy, sixth-order hopping scaling, fourth-order Richardson agreement and bond covariance.",
+    "Independently reproduced the finite-SOC RuCl3 channel split: J4 = -0.00179678575299993, comprising chain -0.0018856474489133673 and folded renormalization +0.00008886169591343731; Richardson maximum difference = 7.797412208097876e-10.",
+    "Exact SymPy checks reproduced B†(I2⊗T_gamma)B = ((2t1+t3)/3)I2 on all three bonds. Checked 66=15+36+15 and C(36,6)=1947792; verified both public SOC APIs require keyword-only soc_mode/lam_soc and reject NaN and positive/negative infinity.",
+    "Final HEAD remained the requested candidate and git status --porcelain=v1 -uall remained empty. No files were edited."
+  ],
+  "findings": [],
+  "summary": "APPROVE for the focused correction re-audit. W5-01 clean-code provenance, W5-02 pre-publication invariant enforcement, and W5-03 exact quarantine mapping are supported by independent live checks. The SOC validation and documentation corrections preserve model boundaries and distinguish perturbative coefficient agreement from physical-hopping accuracy. All 12 targeted tests passed with temporary-file operations simulated in memory; ordinary filesystem publication remains untested in this sandbox because the requested command failed before collection. Agent vs. ⭐ PI: Agent review complete; ⭐ PI retains the merge choice.\n\n"
+}

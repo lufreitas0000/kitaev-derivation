@@ -51,13 +51,13 @@ For general $z$-bond hopping $T_z(t_1,t_2,t_3,t_4)$, right-to-left multiplet pro
   \pgfplotstabletypeset[
     col sep=space,
     comment chars={\#},
-    columns={regime,lam_soc,J_sym,K_sym,Gamma_sym,max_abs_diff_lam0,K_fock_soc},
+    columns={regime,lam_soc,J_sym,K_sym,Gamma_sym,max_abs_diff_proj,K_fock_soc},
     columns/regime/.style={string type,column name={Regime},string replace*={_}{\_}},
-    columns/lam_soc/.style={column name={$\lambda_{\mathrm{SOC}}$},fixed,precision=2},
+    columns/lam_soc/.style={string type,column name={$\lambda_{\mathrm{SOC}}$}},
     columns/J_sym/.style={column name={$J_{\mathrm{sym}}$},fixed,precision=5},
     columns/K_sym/.style={column name={$K_{\mathrm{sym}}$},fixed,precision=5},
     columns/Gamma_sym/.style={column name={$\Gamma_{\mathrm{sym}}$},fixed,precision=5},
-    columns/max_abs_diff_lam0/.style={column name={$\max|\Delta_{\lambda_0}|$},sci,precision=1},
+    columns/max_abs_diff_proj/.style={column name={$\max|\Delta_{\mathrm{proj}}|$},sci,precision=1},
     columns/K_fock_soc/.style={column name={$K_{\mathrm{Fock}}^{\mathrm{SOC}}$},fixed,precision=5},
     every head row/.style={before row=\toprule,after row=\midrule},
     every last row/.style={after row=\bottomrule},
@@ -69,34 +69,56 @@ For general $z$-bond hopping $T_z(t_1,t_2,t_3,t_4)$, right-to-left multiplet pro
 % SOURCE [EXECUTED]: src/kitaev_derivation/services/fourth_order_exchange.py, tests/test_fourth_order_exchange.py
 % CLAIM: Oracle-Verified (KD-003, KD-004)
 
-In the $66$-state two-hole Fock space, partitioning $Q_0 = I_{66} - P_0$ retains both the $30$ charge-transfer states and the $32$ neutral spin-orbit excited $j_{\mathrm{eff}}=3/2$ states when $\lambda_{\mathrm{SOC}} > 0$ (reducing cleanly to the $34$-state projected charge complement in the $\lambda_{\mathrm{SOC}} \to \infty$ limit). Under the Hermitian Bravyi--DiVincenzo--Loss / Takahashi fourth-order expansion
+In the $66$-state two-hole Fock space ($66 = 15 + 36 + 15$, with the $36$-state neutral sector splitting as $4 + 16 + 16$), partitioning $Q_0 = I_{66} - P_0$ retains both the $30$ charge-transfer states and the $32$ neutral spin-orbit excited $j_{\mathrm{eff}}=3/2$ states in \texttt{finite\_soc\_full66} mode ($\lambda_{\mathrm{SOC}} > 0$), whereas \texttt{soc\_projector\_charge\_denom} retains the $34$-state projected charge complement ($t^2/U \ll \frac{3}{2}\lambda_{\mathrm{SOC}} \ll U - 3J_H$, omitting SOC in charge denominators). Under the Hermitian Bravyi--DiVincenzo--Loss / Takahashi fourth-order expansion
 \begin{equation}
   H_{\mathrm{eff}}^{(4)} = -V_{PQ} R_Q V_{QQ} R_Q V_{QQ} R_Q V_{QP}
   + \frac{1}{2}\Big\{(V_{PQ} R_Q^2 V_{QP}),\; (V_{PQ} R_Q V_{QP})\Big\},
 \end{equation}
-three-point Richardson elimination against non-perturbative BDL direct rotation confirms $\max|H_{\mathrm{eff}}^{(4)} - H_{\mathrm{BDL}}^{(4)}| \le 7.41 \times 10^{-10}$ across representative idealized $\alpha$-RuCl$_3$ and Na$_2$IrO$_3$ model points (Table~\ref{tab:benchmark-m22}). Crucially, at finite $\lambda_{\mathrm{SOC}}=0.15$, the $j_{\mathrm{eff}}=3/2$ chain channel $-V_{PQ} R_Q V_{QQ} R_Q V_{QQ} R_Q V_{QP}$ enhances ferromagnetic $J_4 = -0.0017968$ while shifting $K_4 = +0.0009718$. On a $6$-site half-filled Kramers hexagon ($\binom{12}{6}=924$ states), subtracting Peierls fluxes $\frac{1}{2}(H_{\mathrm{eff}}^{(6)}(0) - H_{\mathrm{eff}}^{(6)}(\pi))$ cancels all disconnected two- and four-bond renormalization diagrams identically, matching $3$-point Richardson BDL direct rotation to $\le 7.31 \times 10^{-7}$.
+three-point Richardson elimination against non-perturbative BDL direct rotation confirms $\max|H_{\mathrm{eff}}^{(4)} - H_{\mathrm{BDL}}^{(4)}| \le 7.80 \times 10^{-10}$ ($7.7974\times 10^{-10}$ max) across representative idealized $\alpha$-RuCl$_3$ and Na$_2$IrO$_3$ model points (Table~\ref{tab:benchmark-m22}). Crucially, at finite $\lambda_{\mathrm{SOC}}=0.15$, total $J_4 = -1.79679\times 10^{-3}$ splits into the neutral $j_{\mathrm{eff}}=3/2$ chain contribution $-1.88565\times 10^{-3}$ plus the folded wavefunction-renormalization term $+8.88617\times 10^{-5}$ (and total $K_4 = +9.71788\times 10^{-4}$ splits into $+8.81130\times 10^{-4}$ chain plus $+9.06579\times 10^{-5}$ folded renormalization). Separately, on the phenomenological $6$-site half-filled $2$-mode Kramers hexagon ($\binom{12}{6}=924$ states, Table~\ref{tab:benchmark-hex-v2}), subtracting Peierls fluxes $\frac{1}{2}(H_{\mathrm{eff}}^{(6)}(0) - H_{\mathrm{eff}}^{(6)}(\pi))$ isolates odd-winding sixth-order terms ($\le 7.31 \times 10^{-7}$ vs non-perturbative BDL), with corrected Kitaev flux operator $W_p = \sigma_0^y \sigma_1^z \sigma_2^x \sigma_3^y \sigma_4^z \sigma_5^x$ ($\|[W_p, B_e]\|_F = 0$; see \texttt{ERRATUM\_20261202\_k\_ring\_wp\_v2.md}).
 
 \begin{table}[htbp]
   \centering
   \scriptsize
-  \caption{Idealized Hubbard--Kanamori--SOC second- plus fourth-order couplings and 6-site hexagon ring-exchange benchmarks (from \texttt{extended\_kitaev\_material\_couplings.dat}).}
+  \caption{Idealized multiorbital $t_{2g}$ Hubbard--Kanamori--SOC second- plus fourth-order isolated-bond couplings (from \texttt{extended\_kitaev\_material\_couplings.dat}).}
   \label{tab:benchmark-m22}
   \pgfplotstabletypeset[
     col sep=space,
     comment chars={\#},
-    columns={material_ref,lam_soc,J2,K2,J4,K4,J_tot,K_tot,k_ring_wp},
+    columns={material_ref,lam_soc,J2,K2,J4,K4,J_tot,K_tot,bdl_diff4},
     columns/material_ref/.style={string type,column name={Model Ref},string replace*={_}{\_}},
-    columns/lam_soc/.style={column name={$\lambda_{\mathrm{SOC}}$},fixed,precision=2},
+    columns/lam_soc/.style={string type,column name={$\lambda_{\mathrm{SOC}}$}},
     columns/J2/.style={column name={$J_2$},fixed,precision=5},
     columns/K2/.style={column name={$K_2$},fixed,precision=5},
     columns/J4/.style={column name={$J_4$},fixed,precision=5},
     columns/K4/.style={column name={$K_4$},fixed,precision=5},
     columns/J_tot/.style={column name={$J_{\mathrm{tot}}$},fixed,precision=5},
     columns/K_tot/.style={column name={$K_{\mathrm{tot}}$},fixed,precision=5},
-    columns/k_ring_wp/.style={column name={$K_{\mathrm{ring}}(W_p)$},sci,precision=2},
+    columns/bdl_diff4/.style={column name={$\Delta_{\mathrm{BDL}}^{(4)}$},sci,precision=1},
     every head row/.style={before row=\toprule,after row=\midrule},
     every last row/.style={after row=\bottomrule},
   ]{../../data/exports/extended_kitaev_material_couplings.dat}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption{Segregated phenomenological $924$-state $2$-mode Kramers hexagon Peierls winding exchange (\texttt{phenomenological\_kramers\_hexagon\_ring\_v2.dat}, corrected $W_p=\mathrm{yzxyzx}$; see \texttt{ERRATUM\_20261202\_k\_ring\_wp\_v2.md}).}
+  \label{tab:benchmark-hex-v2}
+  \pgfplotstabletypeset[
+    col sep=space,
+    comment chars={\#},
+    columns={model_ref,hex_u_eff,hex_t_iso,hex_t_k,k_ring_wp,wp_frob_frac,ring_frob_norm,ring_bdl_diff},
+    columns/model_ref/.style={string type,column name={Phenom.\ Model},string replace*={_}{\_}},
+    columns/hex_u_eff/.style={column name={$U_{\mathrm{eff}}$},fixed,precision=1},
+    columns/hex_t_iso/.style={column name={$t_{\mathrm{iso}}$},fixed,precision=2},
+    columns/hex_t_k/.style={column name={$t_K$},fixed,precision=2},
+    columns/k_ring_wp/.style={column name={$c(W_p)$},sci,precision=3},
+    columns/wp_frob_frac/.style={column name={$f_{W_p}$},sci,precision=2},
+    columns/ring_frob_norm/.style={column name={$\|H\|_F$},sci,precision=2},
+    columns/ring_bdl_diff/.style={column name={$\Delta_{\mathrm{BDL}}^{(6)}$},sci,precision=1},
+    every head row/.style={before row=\toprule,after row=\midrule},
+    every last row/.style={after row=\bottomrule},
+  ]{../../data/exports/phenomenological_kramers_hexagon_ring_v2.dat}
 \end{table}
 
 \begin{thebibliography}{9}

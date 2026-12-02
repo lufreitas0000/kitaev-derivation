@@ -1,0 +1,16 @@
+# generator_script: scripts/generate_benchmarks.py
+# git_sha: 790e864f3c98cf3be264b65ac544b7144e9246d2
+# git_clean: true
+# git_dirty: false
+# config_sha256: 778061820d8a04b3ab7f421608ce85e12e07a3f57fd0074b07fd87b41e550895
+# timestamp: 2026-12-02T13:07:31.273953+00:00
+# rng_seed: null (deterministic_exact)
+# parameters: {"bdl_scale":0.08,"cases":[["phenom_RuCl3_scale_kramers_hex",2.0,0.1,0.16],["phenom_Na2IrO3_scale_kramers_hex",2.5,0.15,0.2],["phenom_pure_t_iso_control",2.0,0.1,0.0],["phenom_pure_t_kitaev_control",2.0,0.0,0.16]],"wp_axes":"yzxyzx"}
+# model_scope: phenomenological_2mode_kramers_hexagon_924_state (NOT microscopic multiorbital t2g C(36,6)=1947792-state)
+# wp_convention: W_p = sigma_0^y sigma_1^z sigma_2^x sigma_3^y sigma_4^z sigma_5^x (outward axes yzxyzx commuting with edge bonds xyzxyz; ||[W_p, B_e]||_F == 0)
+# supersedes: extended_kitaev_material_couplings.dat (92f5b600 -> sha256=50a6611c...; b8d2aa7 / main 1154603 / kitaev-mf b6b7b02 -> sha256=063db9a3...; see doc/errata/ERRATUM_20261202_k_ring_wp_v2.md)
+model_ref hex_u_eff hex_t_iso hex_t_k wp_axes k_ring_wp wp_frob_frac wp_residual_norm scalar_id_coeff nonzero_paulis weight6_frac parseval_res ring_frob_norm ring_bdl_diff
+phenom_RuCl3_scale_kramers_hex 2.000 0.100 0.160 yzxyzx -3.35692350e-06 1.229920e-04 2.42139862e-03 -1.59853500e-07 2080 0.979673 8.470e-22 2.42154754e-03 5.187e-07
+phenom_Na2IrO3_scale_kramers_hex 2.500 0.150 0.200 yzxyzx -2.36124000e-06 1.935750e-05 4.29339947e-03 -1.12440000e-07 2080 0.979693 3.388e-21 4.29344103e-03 7.308e-07
+phenom_pure_t_iso_control 2.000 0.100 0.000 yzxyzx -4.92187500e-07 5.347788e-03 5.36993584e-05 -2.34375000e-08 544 0.978645 0.000e+00 5.38435233e-05 2.310e-08
+phenom_pure_t_kitaev_control 2.000 0.000 0.160 yzxyzx -8.25753600e-06 5.347788e-03 9.00925735e-04 -3.93216000e-07 544 0.978645 2.118e-22 9.03344420e-04 3.875e-07
