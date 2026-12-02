@@ -50,3 +50,10 @@ The communication correction is scientifically material: the right mental image 
 The axes, complete Pauli decomposition and the two mixed-hopping correction values are independently reproduced on the pinned candidate. The existing producer issue should receive this scoped verification receipt. The consumer requires its own actionable handoff issue. The broader SOC-mode changes, finite-step extrapolation convergence, full microscopic hexagon derivation, physical-hopping truncation and formal release gates remain outside this pass. No merge, approval review, district unpause or threshold change was performed. PI action: none for these recommendations; merge and physical-model choices remain owner-controlled.
 
 Final targeted verification: the candidate's `tests/test_fourth_order_exchange.py` and `tests/test_generate_benchmarks.py` completed in the namespace sandbox with **12 passed in 76.42 seconds**. No broader test-suite pass is claimed. Production `src/`, `tests/`, `scripts/` and `data/` remain byte-identical to the reviewed correction candidate on this audit branch.
+
+## Published handoff and continuation
+
+- Producer scoped correction receipt: [kitaev-derivation#8, independent re-audit comment](https://github.com/lufreitas0000/kitaev-derivation/issues/8#issuecomment-7351538505).
+- Outstanding consumer handoff: [kitaev-mf#39](https://github.com/lufreitas0000/kitaev-mf/issues/39).
+
+Both publications were read back and their unique audit markers verified. The producer pull request still pointed to the reviewed candidate when published. The next bounded pass will examine existing issue #7: perturbative coefficient fidelity near zero hopping versus actual low-energy accuracy at physical hopping. This audit remains active and does not certify completion of the full foundations program.
