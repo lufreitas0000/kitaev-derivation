@@ -1,7 +1,8 @@
 schema_version: 1
 project_name: kitaev-derivation
-active_phase: "Phase 2 Wave 3 Audited (Issues #8 & #4 Resolved); Wave 4 Electrically Responsive t2g Model Queued"
-current_milestone: M2.2
+conventions_tag: conventions-v3.0
+active_phase: "Phase 2 Wave 4 Track F2 Implemented (#2, #5a, #6, #7) + Layer-A conventions-v3.0 Synced"
+current_milestone: M2.3
 milestone_history:
   - id: M2.1
     name: "Pure-Python SymPy Schrieffer-Wolff projector CAS and 66-state sparse Fock oracle"
@@ -12,47 +13,91 @@ milestone_history:
       - tests/test_exchange_and_symmetries.py
       - tests/test_sparse_fock_oracle.py
       - data/processed/benchmarks/exchange_vs_fock_oracle.dat
+  - id: M2.2
+    name: "Wave 3 fourth-order BDL/Takahashi 66-state isolated-bond exchange (explicit soc_mode), segregated phenomenological 924-state Kramers hexagon winding exchange (W_p=yzxyzx), and finite-QMB Lean 4 bridge PR"
+    status: completed
+    acceptance: "Closed Issue #8 (corrected outward W_p=yzxyzx with ||[W_p,B_e]||_F=0, 4^6 Pauli Parseval <= 3.39e-21, segregated v2 export & erratum) and Issue #4 (explicit soc_mode rejecting ambiguous lam_soc=0.0, exact 66=15+36+15 / 36=4+16+16 checks)."
+    evidence:
+      - src/kitaev_derivation/services/fourth_order_exchange.py
+      - tests/test_fourth_order_exchange.py
+      - data/exports/extended_kitaev_material_couplings.dat
+      - data/exports/phenomenological_kramers_hexagon_ring_v2.dat
+      - doc/errata/ERRATUM_20261202_k_ring_wp_v2.md
 active_milestone:
-  id: M2.2
-  description: "Wave 3 fourth-order BDL/Takahashi 66-state isolated-bond exchange (explicit soc_mode), segregated phenomenological 924-state Kramers hexagon winding exchange (corrected W_p=yzxyzx), and finite-QMB Lean 4 bridge PR"
-  status: completed
-  sprint_goal: "Close Issue #8 (correct hexagon W_p outward axes to yzxyzx, add 4^6 Pauli decomposition, segregate phenomenological exports, issue v2 erratum & KNOWLEDGE_MAP.md) and Issue #4 (replace misleading infSOC/lam_soc=0.0 sentinel with explicit soc_mode and Hilbert-space decomposition tests)"
+  id: M2.3
+  description: "Wave 4 electrically responsive t2g model: scalar-biased exchange & Null-DM theorem (#2), 816-state 3-site NNN t2' triangle (#5a), dressed charge-density operator (#6), physical-hopping g in [0,1] perturbative validity & truncation benchmarks (#7), and Layer-A conventions-v3.0 sync (Track F1-06)"
+  status: in_review
+  sprint_goal: "Deliver KD-03 (#2), KD-04 (#5a), KD-05 (#6), KD-06 (#7), and Track F1-06 conventions-v3.0 synchronization on Draft PR #12 with clean-SHA ACID exports, zero-warning LaTeX labbook/manuscript builds, and full non-LLM oracle verification."
   active_tasks:
     - id: T1
-      title: "Implement 66-state 4th-order BDL/Takahashi exchange and segregated 924-state phenomenological Kramers hexagon winding exchange"
+      title: "KD-03 (#2) O(t^2) scalar-biased bond superexchange, universal bias enhancement, and SO(3)->D_2 Null-DM theorem"
       status: completed
       target_files:
-        - src/kitaev_derivation/services/fourth_order_exchange.py
-        - tests/test_fourth_order_exchange.py
-        - scripts/generate_benchmarks.py
-      validation: "make verify && make benchmarks && make labbook && make manuscript && make blueprint"
+        - src/kitaev_derivation/services/biased_bond_exchange.py
+        - tests/test_biased_bond_exchange.py
+      validation: "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/pytest -v tests/test_biased_bond_exchange.py"
       evidence:
-        - data/exports/extended_kitaev_material_couplings.dat
-        - data/exports/phenomenological_kramers_hexagon_ring_v2.dat
-        - doc/lean_handoff_finite_qmb.md
+        - tests/test_biased_bond_exchange.py
+        - doc/rnd/exploratory/charge_density_operator_derivation.md
     - id: T2
-      title: "KD-01 (#8) hexagon W_p outward-axis fix (yzxyzx), 4^6 Pauli decomposition, export segregation, v2 erratum, and root KNOWLEDGE_MAP.md"
+      title: "KD-04 (#5a) oriented 3-site NNN t2' cluster graph, 816-state sparse Fock oracle, and 12-path O(t_a t_b t2') H_eff^(3)"
       status: completed
       target_files:
-        - src/kitaev_derivation/services/fourth_order_exchange.py
-        - tests/test_fourth_order_exchange.py
-        - scripts/generate_benchmarks.py
-        - data/exports/phenomenological_kramers_hexagon_ring_v2.dat
-        - doc/errata/ERRATUM_20261202_k_ring_wp_v2.md
-        - KNOWLEDGE_MAP.md
+        - src/kitaev_derivation/domain/cluster_graph.py
+        - src/kitaev_derivation/services/three_site_paths.py
+        - src/kitaev_derivation/services/three_site_oracle.py
+        - tests/test_three_site_oracle.py
+      validation: "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/pytest -v tests/test_three_site_oracle.py"
+      evidence:
+        - tests/test_three_site_oracle.py
     - id: T3
-      title: "KD-02 (#4) explicit soc_mode ('soc_projector_charge_denom' vs 'finite_soc_full66'), zero-lambda guard, and 66=15+36+15 / 36=4+16+16 / scalar projected hopping tests"
+      title: "KD-05 (#6) O(t^2) and O(t_a t_b t2') dressed charge-density operator, gauge-connection commutator check, literature reconciliation, and ACID export"
       status: completed
       target_files:
-        - src/kitaev_derivation/domain/conventions.py
-        - src/kitaev_derivation/services/sparse_fock_oracle.py
-        - src/kitaev_derivation/services/fourth_order_exchange.py
-        - tests/test_sparse_fock_oracle.py
-        - tests/test_kanamori_and_soc.py
-        - tests/test_fourth_order_exchange.py
+        - src/kitaev_derivation/services/charge_density.py
+        - scripts/export_charge_density.py
+        - tests/test_charge_density.py
+        - data/exports/charge_density_operator_v1.dat
+        - data/exports/charge_density_operator_v1.meta.json
+      validation: "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/pytest -v tests/test_charge_density.py"
+      evidence:
+        - data/exports/charge_density_operator_v1.dat
+        - data/exports/charge_density_operator_v1.meta.json
+        - doc/rnd/exploratory/charge_density_operator_derivation.md
+    - id: T4
+      title: "KD-06 (#7) physical-hopping g in [0,1] adiabatic validity scan, fail-closed small-SOC guard, 816-state charge truncation benchmark, and ACID export"
+      status: completed
+      target_files:
+        - src/kitaev_derivation/services/validity_core.py
+        - src/kitaev_derivation/services/perturbative_validity.py
+        - scripts/export_perturbative_validity.py
+        - tests/test_perturbative_validity.py
+        - data/processed/benchmarks/perturbative_validity_g_scan.dat
+        - data/processed/benchmarks/perturbative_validity_g_scan.meta.json
+      validation: "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/pytest -v tests/test_perturbative_validity.py"
+      evidence:
+        - tests/test_perturbative_validity.py
+        - data/processed/benchmarks/perturbative_validity_g_scan.dat
+        - data/processed/benchmarks/perturbative_validity_g_scan.meta.json
+    - id: T5
+      title: "Track F1-06 Layer-A conventions-v3.0 synchronization across KNOWLEDGE_MAP, planning docs, labbook, and manuscript"
+      status: completed
+      target_files:
+        - KNOWLEDGE_MAP.md
+        - PROJECT_STATE.yaml
+        - CURRENT_SPRINT.md
+        - HORIZON.md
+        - LOG_DISCOVERY_AND_PIVOTS.md
+        - doc/labbook/labbook_kitaev_derivation.tex
+        - doc/manuscript/manuscript_kitaev_derivation.tex
+      validation: "latexmk -pdf -interaction=nonstopmode -halt-on-error (0 warnings, clean aux) && repo_governance_gate.py"
+      evidence:
+        - KNOWLEDGE_MAP.md
+        - doc/labbook/labbook_kitaev_derivation.tex
+        - doc/manuscript/manuscript_kitaev_derivation.tex
   next_action:
     authorized: true
-    description: "Run cross-vendor W5-Release review and PI R3 merge of Issues #8/#4 PR; notify kitaev-mf to quarantine legacy 92f5b60 k_ring_wp copy (b6b7b02); proceed to Issue #7 physical-hopping convergence diagnostics and Wave 4 (#2, #5, #6)."
+    description: "Run independent W4/W5 review on Draft PR #12 (feat/kd-02-05a-06-charge-density) after PR #11 merges, then seek PI R3 merge authorization; keep #5b (4th-order connected 3-site) and #9 (math foundations survey) queued."
     authority: "CURRENT_SPRINT.md"
 open_blockers: []
 verified_invariants:
@@ -66,9 +111,25 @@ verified_invariants:
     status: verified_symbolic_and_fock_oracle
   - id: KD-003
     name: "Fourth-Order BDL/Takahashi Small-eps Coefficients & Explicit SOC Modes"
-    equation: "max|Heff^(4) - BDL_Richardson_3pt| <= 7.80e-10 (7.7974e-10 on RuCl3 finSOC 0.15; soc_projector_charge_denom 34-state omits O(t^4/(Delta_ch^2 Delta_SOC)) neutral j=3/2 paths); for RuCl3 (lam=0.15), J4=-1.79679e-3 splits into -1.88565e-3 (neutral j=3/2 chain) + 8.88617e-5 (folded renorm); physical-hopping g=1 error tracked separately in Issue #7"
+    equation: "max|Heff^(4) - BDL_Richardson_3pt| <= 7.80e-10 (7.7974e-10 on RuCl3 finSOC 0.15; soc_projector_charge_denom 34-state omits O(t^4/(Delta_ch^2 Delta_SOC)) neutral j=3/2 paths); for RuCl3 (lam=0.15), J4=-1.79679e-3 splits into -1.88565e-3 (neutral j=3/2 chain) + 8.88617e-5 (folded renorm)"
     status: verified_bdl_richardson_oracle
   - id: KD-004
     name: "Segregated 924-State Phenomenological Kramers Hexagon Winding Exchange (v2, W_p=yzxyzx) & Lean 4 Bridge"
     equation: "||[W_p(yzxyzx), B_e]||_F = 0 (all 6 bonds); 4^6 Pauli Parseval <= 3.39e-21; RuCl3 c(yzxyzx)=-3.3569e-6 (0.0123% of ||H||_F^2, 2080 strings) & Na2IrO3 -2.3612e-6 (0.0019%), superseding quarantined 92f5b60 xyzxyz export; formal multiplet SW bridge merged in lufreitas0000/finite-QMB#52 (7098b031)"
     status: verified_peierls_bdl_pauli_and_lean_pr
+  - id: KD-005
+    name: "Scalar-Biased Bond Superexchange & Exact SO(3)->D_2 Null-DM Selection Rule (#2)"
+    equation: "K(delta)/K(0) = Gamma(delta)/Gamma(0) = Gamma'(delta)/Gamma'(0) = (1+xi_1 xi_2)/((1-xi_1^2)(1-xi_2^2)) for all t_1..t_4; D(delta)=0 identically for any real symmetric T_ij=T_ij^T (asymmetric-hopping falsification verified <1e-14 vs 66-state oracle)"
+    status: verified_symbolic_and_66state_oracle
+  - id: KD-006
+    name: "816-State 3-Site NNN t2' Cluster & Unified 12-Path O(t_a t_b t2') Effective Hamiltonian (#5a)"
+    equation: "C(18,3)=816=216+540+60; 12-path analytic vs 816-state oracle <1e-18 (BDL odd-Richardson <1e-12) across both chiral orientations and signed Pereira-Egger (+60 meV) vs Freitas et al. (-60 meV) t2' presets"
+    status: verified_12path_and_816state_oracle
+  - id: KD-007
+    name: "Dressed Charge-Density Operator delta bar_N_i^eff, Gauge-Connection Identity & Literature Parity (#6)"
+    equation: "sum_i delta bar_N_i^eff = 0 (<1e-14); dH_eff/dlambda = delta bar_N_i^eff + [A_lambda, H_eff] (<6e-11 on 816-state BDL with |[A,H]|~8.5e-6); exact zero-residual match to Pereira-Egger Eqs.(5-6,10) (electron=-hole) and Freitas et al. Eqs.(34-35) (ordered-pair -1/2 factor); trigonal t4 scalar III shift discovered"
+    status: verified_symbolic_816state_and_acid_export
+  - id: KD-008
+    name: "Physical-Hopping g in [0,1] Perturbative Validity, Fail-Closed Small-SOC Guard & 816-State Charge Truncation (#7)"
+    equation: "RuCl3 finSOC(0.15): err2=21.58%, err24=2.04%, K=-0.616 vs -0.312 meV (97.28% rel err), R_BDL=0.03317; Na2IrO3 finSOC(0.40): err2=17.99%, err24=2.17%, J flips +0.140 -> -1.647 vs -1.494 meV, R_BDL=0.06242; R2~g^4, R4~g^6; lam=0.02 intruder fails closed (ranks=(0,1,3,4), sigma_min~1.1e-14, 17.29 meV mismatch); 816-state triangle separates O(g^4) open-wedge error (79-132%) from odd-t2' O(g^5) error (27.9-34.7% SOC-proj, 96.0% finSOC, 5.51% biased)"
+    status: verified_adiabatic_bdl_and_acid_export
