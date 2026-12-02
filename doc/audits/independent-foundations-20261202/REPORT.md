@@ -57,3 +57,9 @@ Final targeted verification: the candidate's `tests/test_fourth_order_exchange.p
 - Outstanding consumer handoff: [kitaev-mf#39](https://github.com/lufreitas0000/kitaev-mf/issues/39).
 
 Both publications were read back and their unique audit markers verified. The producer pull request still pointed to the reviewed candidate when published. The next bounded pass will examine existing issue #7: perturbative coefficient fidelity near zero hopping versus actual low-energy accuracy at physical hopping. This audit remains active and does not certify completion of the full foundations program.
+
+## Continued physical-hopping audit
+
+The [physical-hopping report](TRUNCATION_REPORT.md), `truncation_oracle.py` / `truncation_evidence.json`, and `selector_probe.py` / `selector_evidence.json` now provide partial evidence for existing issue #7. The finite-SOC reference errors are reproduced (second order 21.6% / 18.0%, fourth order 2.04% / 2.17%), while the cancellation-sensitive RuCl3 K retains a 97.28% individual relative error at fourth order. A separate positive small-SOC example selects excited energy ranks and has a numerically singular overlap with the original quartet; it requires explicit low-energy-domain handling rather than a blind index-sort change.
+
+The [issue #7 evidence comment](https://github.com/lufreitas0000/kitaev-derivation/issues/7#issuecomment-7351796054) gives actionable recommendations and links pinned artifacts. This adds evidence without closing the broader symbolic, continuous-branch or lattice-validity tasks. Production science remains unchanged. The next foundations pass can check the independent numerical repository's energy/SDP and physical-spin benchmark contracts, then return to correction responses as they arrive. The advisory goal remains active.
