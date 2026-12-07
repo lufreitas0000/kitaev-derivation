@@ -1,12 +1,22 @@
-\documentclass[11pt,oneside]{memoir}
+\documentclass[11pt,a4paper,oneside]{memoir}
+\setlrmarginsandblock{2.0cm}{2.0cm}{*}
+\setulmarginsandblock{2.3cm}{2.3cm}{*}
+\checkandfixthelayout
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{amsmath,amssymb,bm}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,dsfont,bm}
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{pgfplotstable}
 \pgfplotsset{compat=1.18}
+\usepackage[hyphens]{url}
+\def\UrlBreaks{\do\/\do\_\do\-\do\.}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newcommand{\Id}{\mathds{1}}
+\newcommand{\code}[1]{\nolinkurl{#1}}
 
 \definecolor{parchment}{HTML}{FAF6EE}
 \definecolor{charcoal}{HTML}{2B2B2B}
@@ -15,38 +25,45 @@
 \color{charcoal}
 
 \title{\textbf{Living Lab Book: \texttt{kitaev-derivation}}\\
-\large Symbolic Schrieffer--Wolff Projector Algebra \& 66-State Fock-Space Verification}
+\large Symbolic Schrieffer--Wolff Projector Algebra, 66/816-State Fock Oracles,\\
+Dressed Charge Density, and Physical-Hopping Validity (\texttt{conventions-v3.0})}
 \author{Lu Freitas}
-\date{2026-11-19}
+\date{2026-12-02}
 
 \begin{document}
 \maketitle
 \tableofcontents*
 
-\chapter{Hubbard--Kanamori Multiplets, \texorpdfstring{$T$--$P$}{T-P} SOC, and CAR Algebra}
-% EDITORIAL QUESTION: How do exact CAR normal-ordering, Kanamori P_[L=0,1,2] projectors, and the 66-state Fock-space oracle eliminate dual-representation drift?
+\chapter{Hubbard--Kanamori Multiplets, \texorpdfstring{$T$--$P$}{T-P} SOC, and \texttt{conventions-v3.0}}
+% EDITORIAL QUESTION: How do exact CAR normal-ordering, Kanamori P_[L=0,1,2] projectors, and the 66/816-state Fock oracles align with QSL conventions-v3.0?
 % SOURCE [VERIFIED]: Jackeli2009, RauLeeKee2014
-% CLAIM: Theorem-And-Oracle-Verified (M2.1)
+% CLAIM: Theorem-And-Oracle-Verified (M2.1, Issue #4, Track F1-06)
 
-In the $t_{2g}$ edge-shared octahedral hole representation ($d^5$ single-hole ground state, $d^4$ two-hole virtual intermediates of dimension $\binom{6}{2}=15$), $T$--$P$ equivalence $\mathbf{L}_{t_{2g}} = -\mathbf{l}_{\mathrm{eff}}$ yields $H_{\mathrm{SOC}} = +\lambda \mathbf{S}\cdot\mathbf{l}_{\mathrm{eff}}$ with Kramers $j_{\mathrm{eff}}=1/2$ doublet eigenenergy $-\lambda$ and $j_{\mathrm{eff}}=3/2$ quartet at $+\lambda/2$~\cite{Jackeli2009}.
+In the $t_{2g}$ edge-shared octahedral hole representation ($d^5$ single-hole ground state, $d^4$ two-hole virtual intermediates of dimension $\binom{6}{2}=15$), $T$--$P$ equivalence $\mathbf{L}_{t_{2g}} = -\mathbf{l}_{\mathrm{eff}}$ yields $H_{\mathrm{SOC}} = +\lambda_{\mathrm{SOC}} \mathbf{S}\cdot\mathbf{l}_{\mathrm{eff}}$ with Kramers $j_{\mathrm{eff}}=1/2$ doublet eigenenergy $-\lambda_{\mathrm{SOC}}$ and $j_{\mathrm{eff}}=3/2$ quartet at $+\lambda_{\mathrm{SOC}}/2$ (neutral SOC gap $\Delta_{\mathrm{SOC}} = \frac{3}{2}\lambda_{\mathrm{SOC}}$)~\cite{Jackeli2009}.
 
 Under the spherically symmetric Hubbard--Kanamori Hamiltonian
 \begin{equation}
-  V = \sum_i \left[\frac{U-3J_H}{2}(\bar{N}_i - 1)^2 - 2J_H\mathbf{S}_i^2 - \frac{J_H}{2}\mathbf{L}_i^2\right],
+  V = \sum_i \left[\frac{U-3J_H}{2}(\bar{N}_i - \Id)^2 - 2J_H\mathbf{S}_i^2 - \frac{J_H}{2}\mathbf{L}_i^2\right],
 \end{equation}
-the $15$ two-hole intermediate states resolve into $\Delta E_{L=1} = U - 3J_H$ ($9$-fold $^3P$), $\Delta E_{L=2} = U - J_H$ ($5$-fold $^1D$), and $\Delta E_{L=0} = U + 2J_H$ ($1$-fold $^1S$).
+the $15$ two-hole intermediate states resolve into $\Delta_1 = U - 3J_H$ ($9$-fold $^3P$), $\Delta_2 = U - J_H$ ($5$-fold $^1D$), and $\Delta_0 = U + 2J_H$ ($1$-fold $^1S$). All exchange tensors standardize on \code{conventions-v3.0} (\code{research/qsl/contracts/qsl_conventions.json}): canonical spin-$1/2$ operators $S_i^a = \frac{1}{2}\sigma_i^a$ in $H_{\mathrm{bond}} = \mathbf{S}_i \cdot \mathbf{J}_\gamma \cdot \mathbf{S}_j$, converting to QSL Pauli units via $\mathbf{J}_\gamma^{\mathrm{Pauli}} = \mathbf{J}_\gamma / 4$. Hole imbalance $\delta\bar N_i^{\mathrm{eff}} = P_0 e^S (\bar N_i - \Id) e^{-S} P_0$ relates to electron imbalance via $\delta N_i^{\mathrm{elec,eff}} = -\delta\bar N_i^{\mathrm{eff}}$ and physical electric charge excess $\rho_i = +e\,\delta\bar N_i^{\mathrm{eff}}$ ($e>0$).
+
+Two explicit SOC approximation modes are enforced by API contract (\texttt{Issue \#4}):
+\begin{itemize}
+  \item \texttt{soc\_projector\_charge\_denom}: retains $P_0$ plus virtual charge-transfer sectors ($34$ states on a bond, $608$ on a $3$-site cluster), omitting SOC in charge denominators and omitting neutral $j_{\mathrm{eff}}=3/2$ intermediates ($t^2/U \ll \frac{3}{2}\lambda_{\mathrm{SOC}} \ll U - 3J_H$; \emph{not} literal $\lambda_{\mathrm{SOC}} \to \infty$).
+  \item \texttt{finite\_soc\_full66}: retains the full $\binom{6L}{L}$ Fock space ($66$ states on a bond, $816$ on a $3$-site cluster) with explicit $+\lambda_{\mathrm{SOC}}\mathbf{S}\cdot\mathbf{l}_{\mathrm{eff}}$ ($\lambda_{\mathrm{SOC}} > 0$).
+\end{itemize}
 
 \chapter{Symbolic Extraction vs.\ Independent 66-State Fock Oracle}
 % EDITORIAL QUESTION: Do exact SymPy Schrieffer-Wolff reductions agree identically across C3 bonds with exact 66-state Fock projection and finite-SOC corrections?
 % SOURCE [VERIFIED]: Jackeli2009, RauLeeKee2014, Winter2016
 % CLAIM: Oracle-Verified (KD-002)
 
-For general $z$-bond hopping $T_z(t_1,t_2,t_3,t_4)$, right-to-left multiplet projection onto $j_{\mathrm{eff}}=1/2 \otimes j_{\mathrm{eff}}=1/2$ recovers the Jackeli--Khaliullin coupling $K = -\frac{8 J_H t_2^2}{3(U-3J_H)(U-J_H)}$ at $t_1=t_3=t_4=0$ (spin-$1/2$ units; $K/4$ in Pauli $\sigma^\gamma\sigma^\gamma$ units)~\cite{Jackeli2009} and $\Gamma(t_4=0) = \frac{16 J_H t_2 (t_1 - t_3)}{9(U-J_H)(U-3J_H)}$~\cite{RauLeeKee2014}. Table~\ref{tab:benchmark-fock} compares symbolic CAS outputs directly against the independent $66$-state two-hole \texttt{scipy.sparse} Fock-space oracle at $\lambda_{\mathrm{int}}=0$ ($\max|\Delta_{\lambda_0}| < 10^{-16}$) alongside the finite-$\lambda_{\mathrm{SOC}}$ intermediate-state denominator shift for $\alpha$-RuCl$_3$-like parameters~\cite{Winter2016}.
+For general $z$-bond hopping $\mathbf{T}_z(t_1,t_2,t_3,t_4)$, right-to-left multiplet projection onto $j_{\mathrm{eff}}=1/2 \otimes j_{\mathrm{eff}}=1/2$ recovers the Jackeli--Khaliullin coupling $K = -\frac{8 J_H t_2^2}{3(U-3J_H)(U-J_H)}$ at $t_1=t_3=t_4=0$ (spin-$1/2$ units; $K/4$ in Pauli units)~\cite{Jackeli2009} and $\Gamma(t_4=0) = \frac{16 J_H t_2 (t_1 - t_3)}{9(U-J_H)(U-3J_H)}$~\cite{RauLeeKee2014}. Table~\ref{tab:benchmark-fock} compares symbolic CAS outputs against the independent $66$-state \texttt{scipy.sparse} Fock oracle in \texttt{soc\_projector\_charge\_denom} mode ($\max|\Delta_{\mathrm{proj}}| < 10^{-16}$) alongside the \texttt{finite\_soc\_full66} intermediate-state denominator shift for $\alpha$-RuCl$_3$-like parameters~\cite{Winter2016}.
 
 \begin{table}[htbp]
   \centering
   \small
-  \caption{ACID verification of symbolic \texttt{SymPy} $(J,K,\Gamma,\Gamma')$ against the independent 66-state Fock oracle (from \texttt{exchange\_vs\_fock\_oracle.dat}).}
+  \caption{ACID verification of symbolic \texttt{SymPy} $(J,K,\Gamma,\Gamma')$ against the independent 66-state Fock oracle (from \texttt{exchange\_vs\_fock\_oracle.dat}, \texttt{spin\_12} units in eV).}
   \label{tab:benchmark-fock}
   \pgfplotstabletypeset[
     col sep=space,
@@ -67,19 +84,20 @@ For general $z$-bond hopping $T_z(t_1,t_2,t_3,t_4)$, right-to-left multiplet pro
 \chapter{Fourth-Order BDL Exchange and 924-State Hexagon Ring Exchange}
 % EDITORIAL QUESTION: How strongly do finite-SOC j=3/2 intermediates renormalize fourth-order Kitaev couplings, and how does Peierls pi-flux isolate 6-site hexagon ring exchange?
 % SOURCE [EXECUTED]: src/kitaev_derivation/services/fourth_order_exchange.py, tests/test_fourth_order_exchange.py
-% CLAIM: Oracle-Verified (KD-003, KD-004)
+% CLAIM: Oracle-Verified (KD-003, KD-004, Issue #8 Erratum v2)
 
-In the $66$-state two-hole Fock space ($66 = 15 + 36 + 15$, with the $36$-state neutral sector splitting as $4 + 16 + 16$), partitioning $Q_0 = I_{66} - P_0$ retains both the $30$ charge-transfer states and the $32$ neutral spin-orbit excited $j_{\mathrm{eff}}=3/2$ states in \texttt{finite\_soc\_full66} mode ($\lambda_{\mathrm{SOC}} > 0$), whereas \texttt{soc\_projector\_charge\_denom} retains the $34$-state projected charge complement ($t^2/U \ll \frac{3}{2}\lambda_{\mathrm{SOC}} \ll U - 3J_H$, omitting SOC in charge denominators). Under the Hermitian Bravyi--DiVincenzo--Loss / Takahashi fourth-order expansion
+In the $66$-state two-hole Fock space ($66 = 15 + 36 + 15$, neutral $36 = 4 + 16 + 16$), the Hermitian Bravyi--DiVincenzo--Loss (BDL) / Takahashi fourth-order expansion~\cite{Bravyi2011} reads
 \begin{equation}
   H_{\mathrm{eff}}^{(4)} = -V_{PQ} R_Q V_{QQ} R_Q V_{QQ} R_Q V_{QP}
-  + \frac{1}{2}\Big\{(V_{PQ} R_Q^2 V_{QP}),\; (V_{PQ} R_Q V_{QP})\Big\},
+  + \frac{1}{2}\Big\{(V_{PQ} R_Q^2 V_{QP}),\; (V_{PQ} R_Q V_{QP})\Big\}.
 \end{equation}
-three-point Richardson elimination against non-perturbative BDL direct rotation confirms $\max|H_{\mathrm{eff}}^{(4)} - H_{\mathrm{BDL}}^{(4)}| \le 7.80 \times 10^{-10}$ ($7.7974\times 10^{-10}$ max) across representative idealized $\alpha$-RuCl$_3$ and Na$_2$IrO$_3$ model points (Table~\ref{tab:benchmark-m22}). Crucially, at finite $\lambda_{\mathrm{SOC}}=0.15$, total $J_4 = -1.79679\times 10^{-3}$ splits into the neutral $j_{\mathrm{eff}}=3/2$ chain contribution $-1.88565\times 10^{-3}$ plus the folded wavefunction-renormalization term $+8.88617\times 10^{-5}$ (and total $K_4 = +9.71788\times 10^{-4}$ splits into $+8.81130\times 10^{-4}$ chain plus $+9.06579\times 10^{-5}$ folded renormalization). Separately, on the phenomenological $6$-site half-filled $2$-mode Kramers hexagon ($\binom{12}{6}=924$ states, Table~\ref{tab:benchmark-hex-v2}), subtracting Peierls fluxes $\frac{1}{2}(H_{\mathrm{eff}}^{(6)}(0) - H_{\mathrm{eff}}^{(6)}(\pi))$ isolates odd-winding sixth-order terms ($\le 7.31 \times 10^{-7}$ vs non-perturbative BDL), with corrected Kitaev flux operator $W_p = \sigma_0^y \sigma_1^z \sigma_2^x \sigma_3^y \sigma_4^z \sigma_5^x$ ($\|[W_p, B_e]\|_F = 0$; see \texttt{ERRATUM\_20261202\_k\_ring\_wp\_v2.md}).
+Three-point Richardson elimination against non-perturbative BDL direct rotation confirms small-$\varepsilon$ Taylor coefficient parity $\max|H_{\mathrm{eff}}^{(4)} - H_{\mathrm{BDL}}^{(4)}| \le 7.80 \times 10^{-10}$ across idealized $\alpha$-RuCl$_3$ and Na$_2$IrO$_3$ points (Table~\ref{tab:benchmark-m22}). At $\lambda_{\mathrm{SOC}}=0.15$~eV, $J_4 = -1.79679\times 10^{-3}$~eV splits into $-1.88565\times 10^{-3}$~eV (neutral $j_{\mathrm{eff}}=3/2$ chain) plus $+8.88617\times 10^{-5}$~eV (folded renormalization). Separately, on the phenomenological $924$-state $2$-mode Kramers hexagon (Table~\ref{tab:benchmark-hex-v2}, \emph{not} microscopic $\binom{36}{6}$-state $t_{2g}$), Peierls flux subtraction isolates sixth-order winding terms projected onto the commuting outward flux operator $W_p = \sigma_0^y \sigma_1^z \sigma_2^x \sigma_3^y \sigma_4^z \sigma_5^x$ ($\|[W_p, B_e]\|_F = 0$; see \texttt{ERRATUM\_20261202\_k\_ring\_wp\_v2.md}).
 
 \begin{table}[htbp]
   \centering
   \scriptsize
-  \caption{Idealized multiorbital $t_{2g}$ Hubbard--Kanamori--SOC second- plus fourth-order isolated-bond couplings (from \texttt{extended\_kitaev\_material\_couplings.dat}).}
+  \setlength{\tabcolsep}{4pt}
+  \caption{Idealized multiorbital $t_{2g}$ isolated-bond second- plus fourth-order couplings (\code{extended_kitaev_material_couplings.dat}, \code{spin_12} eV).}
   \label{tab:benchmark-m22}
   \pgfplotstabletypeset[
     col sep=space,
@@ -102,7 +120,7 @@ three-point Richardson elimination against non-perturbative BDL direct rotation 
 \begin{table}[htbp]
   \centering
   \scriptsize
-  \caption{Segregated phenomenological $924$-state $2$-mode Kramers hexagon Peierls winding exchange (\texttt{phenomenological\_kramers\_hexagon\_ring\_v2.dat}, corrected $W_p=\mathrm{yzxyzx}$; see \texttt{ERRATUM\_20261202\_k\_ring\_wp\_v2.md}).}
+  \caption{Segregated phenomenological $924$-state $2$-mode Kramers hexagon Peierls winding exchange (\texttt{phenomenological\_kramers\_hexagon\_ring\_v2.dat}, corrected $W_p=\mathrm{yzxyzx}$).}
   \label{tab:benchmark-hex-v2}
   \pgfplotstabletypeset[
     col sep=space,
@@ -121,10 +139,80 @@ three-point Richardson elimination against non-perturbative BDL direct rotation 
   ]{../../data/exports/phenomenological_kramers_hexagon_ring_v2.dat}
 \end{table}
 
-\begin{thebibliography}{9}
+\chapter{Biased-Bond Exchange, 816-State NNN Cluster, and Dressed Charge Density (\texttt{M2.3})}
+% EDITORIAL QUESTION: How do scalar bias delta and NNN hopping t2' govern spin exchange and dressed charge density delta bar_N_i^eff in the canonical SW/BDL gauge?
+% SOURCE [EXECUTED]: src/kitaev_derivation/services/{biased_bond_exchange,three_site_oracle,charge_density}.py, data/exports/charge_density_operator_v1.dat
+% CLAIM: Theorem-And-Oracle-Verified (KD-005, KD-006, KD-007)
+
+\section{Scalar-Biased Bond Superexchange and Exact Null-DM Theorem}
+Adding a scalar onsite potential difference $H_E = \frac{\delta}{2}(\bar N_i - \bar N_j)$ ($\Delta_L - |\delta| > 0$) shifts the two directed doublon gaps to $\Delta_L \pm \delta$. Defining $R_L(\delta) = \Delta_L / (\Delta_L^2 - \delta^2)$ and $\xi_L = \delta / \Delta_L$, all three anisotropic couplings obey the universal enhancement law even for $t_4 \neq 0$:
+\begin{equation}
+  \frac{K(\delta)}{K(0)} = \frac{\Gamma(\delta)}{\Gamma(0)} = \frac{\Gamma'(\delta)}{\Gamma'(0)}
+  = \frac{1 + \xi_1 \xi_2}{(1 - \xi_1^2)(1 - \xi_2^2)},
+\end{equation}
+reproducing Pereira--Egger Eq.~(9)~\cite{PereiraEgger2020} and Freitas et al.\ Methods Eq.~(23)~\cite{Freitas2024} identically. By real spectral diagonalization $\mathbf{T}_{ij} = O \Lambda O^{\mathsf{T}}$ ($O \in SO(3)$) and site-preserving $D_2$ symmetry in the principal-axis frame, every directed channel has a strictly symmetric $3 \times 3$ exchange tensor, forcing $\mathbf{D}(\delta) = \mathbf{0}$ identically for any real symmetric $\mathbf{T}_{ij} = \mathbf{T}_{ij}^{\mathsf{T}}$; breaking symmetry via antisymmetric hopping $\mathbf{T}_{ij} \neq \mathbf{T}_{ij}^{\mathsf{T}}$ generates nonzero $\mathbf{D}$ verified to $<10^{-14}$ against the $66$-state oracle.
+
+\section{816-State Three-Site Oracle and Dressed Charge-Density Operator}
+On a $3$-site NN--NNN honeycomb triangle $(j,k,l)$ with apex $l$, the fixed-$3$-hole Fock space spans $\binom{18}{3} = 816 = 216 + 540 + 60$ states ($P_0$ dim $8$). In the identical BDL gauge $U_{\mathrm{eff}} = e^{-S} P_0$, differentiating $H_{\mathrm{eff}}(\lambda) = U_{\mathrm{eff}}^\dagger H U_{\mathrm{eff}}$ obeys the exact gauge-connection identity
+\begin{equation}
+  \frac{\partial H_{\mathrm{eff}}}{\partial \lambda} = \delta\bar N_i^{\mathrm{eff}} + [A_\lambda, H_{\mathrm{eff}}],
+  \qquad A_\lambda \equiv (\partial_\lambda U_{\mathrm{eff}}^\dagger) U_{\mathrm{eff}},
+\end{equation}
+verified to $< 5.7\times 10^{-11}$ on the $816$-state BDL oracle (where $\|[A_{\epsilon_l}, H_{\mathrm{eff}}]\|_{\max} \approx 8.49\times 10^{-6}$ at $g=1$). Through $O(t^3)$, $[A_\lambda, H_{\mathrm{eff}}]=0$, so $H_{\mathrm{eff}}^{(3)}$ and $\delta\bar N_i^{\mathrm{eff},(3)}$ contract the same $12$ oriented $3$-hop tensors with $w_{N_i} = \partial_{\epsilon_i} w_H$, enforcing exact operator neutrality $\sum_i \delta\bar N_i^{\mathrm{eff}} = 0$ ($<10^{-14}$) and matching the $816$-state Fock oracle to $<10^{-18}$. Electron imbalance $\delta N_l^{\mathrm{elec},(3)} = -\delta\bar N_l^{\mathrm{eff},(3)}$ reproduces Pereira--Egger Eqs.~(5)--(6) ($t_2' = +60$~meV) with zero symbolic residual; Freitas et al.\ Methods Eqs.~(34)--(35) ($t_2' = -60$~meV) equal $+\frac{1}{2}\mathcal{C}^{\mathrm{elec}} = -\frac{1}{2}\mathcal{C}^{\mathrm{hole}}$ (ordered-pair $\sum_{j\neq k}$ normalization). Turning on trigonal $t_4 = -20$~meV generates a strictly nonzero neutral scalar \texttt{III} shift ($-1.150\times 10^{-6}$ at apex $l$, $+5.748\times 10^{-7}$ at base $j,k$; ACID export \texttt{data/exports/charge\_density\_operator\_v1.dat}).
+
+\chapter{Physical-Hopping \texorpdfstring{$g \in [0, 1]$}{g in [0,1]} Perturbative Validity (\texttt{Issue \#7})}
+% EDITORIAL QUESTION: How accurate are H_2, H_2+H_4, and delta bar_N_i^(2/3) at physical hopping g=1 relative to adiabatically tracked exact BDL direct rotation?
+% SOURCE [EXECUTED]: src/kitaev_derivation/services/perturbative_validity.py, scripts/export_perturbative_validity.py
+% CLAIM: Exact-Finite-Cluster-Benchmark (KD-008, NOT lattice convergence proof)
+
+Small-$\varepsilon$ Taylor coefficient parity does \emph{not} certify finite-hopping accuracy at $g=1$ nor prove convergence. On the analytic $2$-site Hubbard dimer ($U=4$~eV, $t=0.2$~eV), exact BDL rotation matches $J_{\mathrm{exact}} = (\sqrt{U^2 + 16g^2 t^2} - U)/2$ to $1.46\times 10^{-16}$~eV, yet complex branch points at $g = \pm\mathrm{i}U/(4|t|)$ bound convergence at $R_{\mathrm{exact}} = 5.0$ (vs.\ conservative BDL Lemma~3.4 radius $R_{\mathrm{BDL}} = \Delta / (16\|V\|_2) = 0.625$) even though the real-axis gap never closes.
+
+Adiabatically tracking $H(g) = H_0 + gV$ from $g=0$ to $g=1$ monitors the $4$th/$5$th (or $8$th/$9$th) spectral gap, bare-$P_0$ overlap singular value $\sigma_{\min}(P_0 P(g))$, and step-to-step overlap, cross-checking SVD polar alignment against positive-Gram inverse square root ($\le 3.28\times 10^{-15}$). For small SOC ($\lambda_{\mathrm{SOC}}=0.02$~eV on $\alpha$-RuCl$_3$ hoppings), a neutral $j_{\mathrm{eff}}=3/2$ intruder enters before $g=0.75$: at $g=1$, naive maximum-$P_0$-overlap selects ranks $(0,1,3,4)$ with $17.2904$~meV spectral mismatch, while the lowest-$4$ polar map is numerically singular ($\sigma_{\min} = 1.06\times 10^{-14}$) despite a $2.2076$~meV endpoint gap. Our tracker flags this fail-closed (\texttt{PerturbativeDomainError}).
+
+Tables~\ref{tab:lb-pv-bond} and~\ref{tab:lb-pv-tri} summarize the healthy $g=1$ benchmarks recorded in \code{data/processed/benchmarks/perturbative_validity_g_scan.dat} (with SHA-256 sidecar \code{.meta.json}). On finite-SOC $\alpha$-RuCl$_3$ ($\lambda_{\mathrm{SOC}}=0.15$~eV), $2$nd+$4$th-order whole-matrix error drops from $21.58\%$ to $2.04\%$, yet near-cancelling $K$ shifts from $-0.6163$~meV to $-0.3124$~meV exact ($97.28\%$ relative error, $0.3039$~meV absolute); on finite-SOC Na$_2$IrO$_3$ ($\lambda_{\mathrm{SOC}}=0.40$~eV), $J$ flips sign from $+0.1397$~meV at $O(t^2)$ to $-1.6472$~meV at $O(t^4)$ vs.\ $-1.4938$~meV exact. On isolated $816$-state triangles, even-order $O(t_{\mathrm{NN}}^4)$ open-wedge apex-vs-base asymmetry creates $79$--$132\%$ raw $O(g^4)$ error; antisymmetrizing $t_2' \mapsto -t_2'$ isolates clean $O(g^5)$ connected scaling ($27.9\%$--$34.7\%$ in \code{soc_projector_charge_denom}, $96.0\%$ at $\lambda_{\mathrm{SOC}}=0.15$~eV, and $5.51\%$ on $O(t^2)$-dominated biased triangles).
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption{Isolated-bond physical-hopping ($g=1$) truncation benchmarks (\code{perturbative_validity_g_scan.dat}, \code{spin_12} meV). All healthy regimes verify $R_2(g)\sim g^{4.00}$ and $R_4(g)\sim g^{6.00}$.}
+  \label{tab:lb-pv-bond}
+  \begin{tabular}{@{}lccccccccc@{}}
+    \toprule
+    Model Ref & $R_{\mathrm{BDL}}$ & $\sigma_{\min}$ & $\varepsilon_2^{\mathrm{rel}}$ & $\varepsilon_{2+4}^{\mathrm{rel}}$ & $J_2$ & $J_{2+4}$ & $J_{\mathrm{ex}}$ & $K_{2+4}$ & $K_{\mathrm{ex}}$ \\
+    \midrule
+    $\alpha$-RuCl$_3$ (34-st proj) & $0.3842$ & $0.9885$ & $5.77\%$ & $0.39\%$ & $-2.456$ & $-2.304$ & $-2.313$ & $-1.809$ & $-1.821$ \\
+    $\alpha$-RuCl$_3$ (66-st, $0.15$) & $0.0332$ & $0.9833$ & $21.58\%$ & $2.04\%$ & $-1.699$ & $-3.496$ & $-3.610$ & $-0.616$ & $-0.312$ \\
+    Na$_2$IrO$_3$ (34-st proj) & $0.2020$ & $0.9630$ & $21.21\%$ & $5.29\%$ & $-2.721$ & $-2.035$ & $-2.158$ & $-13.924$ & $-14.699$ \\
+    Na$_2$IrO$_3$ (66-st, $0.40$) & $0.0624$ & $0.9773$ & $17.99\%$ & $2.17\%$ & $+0.140$ & $-1.647$ & $-1.494$ & $-9.047$ & $-8.894$ \\
+    RuCl$_3$ biased ($\delta=0.30$) & $0.4601$ & $0.9936$ & $3.33\%$ & $0.13\%$ & $-0.180$ & $-0.175$ & $-0.175$ & $-5.208$ & $-5.214$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption{816-state $3$-site NN--NNN triangle dressed charge-density truncation at $g=1$ (\code{perturbative_validity_g_scan.dat}). Raw error scales as $O(g^4)$ (open-wedge background); odd-in-$t_2'$ channel scales as $O(g^5)$.}
+  \label{tab:lb-pv-tri}
+  \begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    Triangle Regime & $R_{\mathrm{BDL}}$ & $\sigma_{\min}$ & $\|\delta\bar N_l^{\mathrm{ex}}\|_2$ & $\|\delta\bar N_l(t_2'{=}0)\|_2$ & Raw $\varepsilon_{2+3}^{\mathrm{rel}}$ & Odd-in-$t_2'$ $\varepsilon_3^{\mathrm{rel}}$ & Slopes $(p_{\mathrm{raw}}, p_{\mathrm{odd}})$ \\
+    \midrule
+    Pereira--Egger (proj) & $0.1358$ & $0.9781$ & $4.67\times 10^{-4}$ & $5.54\times 10^{-4}$ & $131.53\%$ & $34.70\%$ & $(4.01, 5.00)$ \\
+    Freitas 2024 Fig.~4 (proj) & $0.1901$ & $0.9889$ & $2.11\times 10^{-4}$ & $1.95\times 10^{-4}$ & $79.01\%$ & $27.93\%$ & $(3.99, 5.00)$ \\
+    $\alpha$-RuCl$_3$ $t_4$ biased (proj) & $0.1703$ & $0.9884$ & $2.12\times 10^{-3}$ & $2.19\times 10^{-3}$ & $5.51\%$ & $10.09\%$ & $(3.99, 5.00)$ \\
+    Freitas 2024 ($\lambda=0.15$) & $0.0205$ & $0.9877$ & $2.83\times 10^{-4}$ & $2.82\times 10^{-4}$ & $100.19\%$ & $96.04\%$ & $(4.01, 5.00)$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}\raggedright
 \bibitem{Jackeli2009} G.~Jackeli and G.~Khaliullin, Phys.\ Rev.\ Lett.\ \textbf{102}, 017205 (2009), \href{https://arxiv.org/abs/0809.4658}{arXiv:0809.4658}.
+\bibitem{Bravyi2011} S.~Bravyi, D.~P.~DiVincenzo, and D.~Loss, Ann.\ Phys.\ \textbf{326}, 2793 (2011), \href{https://arxiv.org/abs/1105.0675}{arXiv:1105.0675}.
 \bibitem{RauLeeKee2014} J.~G.~Rau, E.~K.-H.~Lee, and H.-Y.~Kee, Phys.\ Rev.\ Lett.\ \textbf{112}, 077204 (2014), \href{https://arxiv.org/abs/1310.7940}{arXiv:1310.7940}.
 \bibitem{Winter2016} S.~M.~Winter, Y.~Li, H.~O.~Jeschke, and R.~Valent\'i, Phys.\ Rev.\ B \textbf{93}, 214431 (2016), \href{https://arxiv.org/abs/1603.02548}{arXiv:1603.02548}.
+\bibitem{PereiraEgger2020} R.~G.~Pereira and R.~Egger, Phys.\ Rev.\ Lett.\ \textbf{125}, 227202 (2020), \href{https://doi.org/10.1103/PhysRevLett.125.227202}{doi:10.1103/PhysRevLett.125.227202}.
+\bibitem{Freitas2024} L.~Freitas, A.~Bauer, R.~Egger, and R.~G.~Pereira, npj Quantum Materials \textbf{9}, 33 (2024), \href{https://doi.org/10.1038/s41535-024-00643-5}{doi:10.1038/s41535-024-00643-5}.
 \end{thebibliography}
 
 \end{document}
