@@ -1,0 +1,10 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/lu/Projects/research/qsl/kitaev-derivation/.worktrees/independent-foundations-20261202
+configfile: pyproject.toml
+collected 12 items
+
+tests/test_fourth_order_exchange.py .........                            [ 75%]
+tests/test_generate_benchmarks.py ...                                    [100%]
+
+======================== 12 passed in 76.42s (0:01:16) =========================

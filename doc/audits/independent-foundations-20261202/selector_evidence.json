@@ -1,0 +1,175 @@
+{
+  "candidate_sha": "1db307092d45232a9af513d74aa453049e0ce841",
+  "U_eV": 3.0,
+  "J_H_eV": 0.48,
+  "hopping_g": 1.0,
+  "hoppings_eV": {
+    "t1": 0.05,
+    "t2": 0.16,
+    "t3": -0.19,
+    "t4": -0.02
+  },
+  "numpy_version": "2.5.5",
+  "rows": [
+    {
+      "lam_soc_eV": 0.15,
+      "energy_ranks_chosen_by_max_overlap_zero_based": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "is_lowest_four": true,
+      "gap_fourth_to_fifth_eV": 0.16808948695772985,
+      "min_lowest_four_parent_overlap_singular_value": 0.983265007783034,
+      "numpy_vs_scipy_low_projector_frobenius": 8.622033326576035e-15,
+      "lowest_four_energies_eV": [
+        -2.7369589438804063,
+        -2.732596844945187,
+        -2.7290084981071714,
+        -2.7286116252063484
+      ],
+      "selected_four_energies_eV": [
+        -2.7369589438804067,
+        -2.732596844945188,
+        -2.7290084981071687,
+        -2.7286116252063475
+      ],
+      "lowest_four_parent_weights": [
+        0.9668100755305702,
+        0.9708628399691628,
+        0.9827565341259092,
+        0.9803682562780824
+      ],
+      "maximum_spectral_mismatch_eV": 2.6645352591003757e-15
+    },
+    {
+      "lam_soc_eV": 0.05,
+      "energy_ranks_chosen_by_max_overlap_zero_based": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "is_lowest_four": true,
+      "gap_fourth_to_fifth_eV": 0.021738362815715284,
+      "min_lowest_four_parent_overlap_singular_value": 0.9138012574294189,
+      "numpy_vs_scipy_low_projector_frobenius": 2.376655494886991e-14,
+      "lowest_four_energies_eV": [
+        -2.549713131346156,
+        -2.5455326349075977,
+        -2.5354337689338986,
+        -2.534528163394112
+      ],
+      "selected_four_energies_eV": [
+        -2.549713131346156,
+        -2.5455326349075977,
+        -2.5354337689338906,
+        -2.53452816339411
+      ],
+      "lowest_four_parent_weights": [
+        0.8525360986900986,
+        0.8350327380795878,
+        0.9266518153629627,
+        0.9443021191165233
+      ],
+      "maximum_spectral_mismatch_eV": 7.993605777301127e-15
+    },
+    {
+      "lam_soc_eV": 0.02,
+      "energy_ranks_chosen_by_max_overlap_zero_based": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "is_lowest_four": false,
+      "gap_fourth_to_fifth_eV": 0.002207642545972721,
+      "min_lowest_four_parent_overlap_singular_value": 1.2157934741823747e-14,
+      "numpy_vs_scipy_low_projector_frobenius": 7.552280844553298e-14,
+      "lowest_four_energies_eV": [
+        -2.5076453554696307,
+        -2.5061988999773956,
+        -2.5016181127804327,
+        -2.4843276954555895
+      ],
+      "selected_four_energies_eV": [
+        -2.507645355469633,
+        -2.5061988999773943,
+        -2.4843276954555895,
+        -2.4821200529096163
+      ],
+      "lowest_four_parent_weights": [
+        0.5548201314592474,
+        0.49778129498221474,
+        7.000149827197606e-28,
+        0.7734091828457066
+      ],
+      "maximum_spectral_mismatch_eV": 0.017290417324843155
+    },
+    {
+      "lam_soc_eV": 0.005,
+      "energy_ranks_chosen_by_max_overlap_zero_based": [
+        3,
+        4,
+        17,
+        19
+      ],
+      "is_lowest_four": false,
+      "gap_fourth_to_fifth_eV": 0.0006450848675898513,
+      "min_lowest_four_parent_overlap_singular_value": 2.0776902757003917e-15,
+      "numpy_vs_scipy_low_projector_frobenius": 2.074335131324443e-13,
+      "lowest_four_energies_eV": [
+        -2.4989227009890116,
+        -2.4988405606904878,
+        -2.498642852557488,
+        -2.46679808319486
+      ],
+      "selected_four_energies_eV": [
+        -2.4667980831948597,
+        -2.466152998327271,
+        -2.407212594829366,
+        -2.406201775290428
+      ],
+      "lowest_four_parent_weights": [
+        0.2813821799930918,
+        0.26683182763740293,
+        9.409832258983304e-25,
+        0.5328408798734696
+      ],
+      "maximum_spectral_mismatch_eV": 0.09143025772812186
+    },
+    {
+      "lam_soc_eV": 0.001,
+      "energy_ranks_chosen_by_max_overlap_zero_based": [
+        4,
+        18,
+        19,
+        22
+      ],
+      "is_lowest_four": false,
+      "gap_fourth_to_fifth_eV": 0.0010343017588638759,
+      "min_lowest_four_parent_overlap_singular_value": 3.469617917601124e-15,
+      "numpy_vs_scipy_low_projector_frobenius": 7.894038148722943e-14,
+      "lowest_four_energies_eV": [
+        -2.49842723045056,
+        -2.4984242545682713,
+        -2.4984173828770757,
+        -2.465176887238401
+      ],
+      "selected_four_energies_eV": [
+        -2.464142585479537,
+        -2.4045066371381427,
+        -2.4045050547002105,
+        -2.4029878762293095
+      ],
+      "lowest_four_parent_weights": [
+        0.22271331726937355,
+        0.22020275575480022,
+        4.133659980801324e-22,
+        0.23629840877141606
+      ],
+      "maximum_spectral_mismatch_eV": 0.09391761743012861
+    }
+  ]
+}
