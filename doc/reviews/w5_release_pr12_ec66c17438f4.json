@@ -1,0 +1,100 @@
+{
+  "schema_version": 2,
+  "review_kind": "W5_red_team",
+  "review_scope": "release_main",
+  "red_team_mode": "R-Audit",
+  "risk": "R2",
+  "uow_id": "KD-PR12-WAVE4-F1-06",
+  "issue": "lufreitas0000/kitaev-derivation#7",
+  "candidate_commit": "ec66c17438f4f271502a37099ca49f2c4a7ec8e3",
+  "base_commit": "80909d12c2ace5ab49cc778648ef677eb6b32da2",
+  "branch": "feat/kd-02-05a-06-charge-density",
+  "author_agent": "blue-kd",
+  "author_lineage": "gemini-4-neon-high",
+  "reviewer_agent": "w5-release-kd12-claude",
+  "reviewer_lineage": "claude-sonnet-5-5-high",
+  "timestamp_utc": "2026-12-07T02:30:00Z",
+  "verdict": "APPROVE",
+  "prior_art_sources": [
+    "Pereira and Egger, PRL 125, 227202 (2020), Eqs. 5-6, 10 and SM Eqs. 33, 38 (cited in the candidate; not re-fetched in this read-only audit)",
+    "Freitas, Bauer, Egger and Pereira, npj Quantum Materials 9, 33 (2024), Methods Eqs. 23, 31, 34-35 (cited in the candidate; not re-fetched)",
+    "Jackeli and Khaliullin, PRL 102, 017205 (2009): K = -8 J_H t2^2 / (3 (U-3J_H)(U-J_H)); this matches the conventions-v3.0 kitaev_derivation block",
+    "Rau, Lee and Kee, PRL 112, 077204 (2014): general t1-t4 J, K, Gamma, Gamma' structure",
+    "Winter et al., PRB 93, 214431 (2016): source of the negative t2' used by Freitas et al.",
+    "Bravyi, DiVincenzo and Loss, Ann. Phys. 326, 2793 (2011), Lemma 3.4: BDL radius used in perturbative_validity.py",
+    "Schrieffer and Wolff (1966) and Takahashi (1977): canonical SW/BDL gauge for dressing H and the observables identically"
+  ],
+  "non_llm_oracles_checked": [
+    "Dispatcher-observed, not re-run by this reviewer (read-only audit): make verify on 9c446f2 gave ruff and ruff format clean, mypy --strict clean on 32 files, and 52 passed in 6009.63 s. The suite compares SymPy Schrieffer-Wolff CAS against the exact 66-state two-site and 816-state three-site t2g Fock ED oracles.",
+    "Dispatcher-observed: after ec66c17, make lint and make typecheck are clean, and repo_governance_gate.py --base-ref origin/main --json gave ok:true. The largest .py module is charge_density.py at 799 LOC, under the 900 ratchet.",
+    "Read from the candidate: the committed export header charge_density_operator_v1.meta.json records max neutrality residual 6.9e-18 (tol 1e-14), Hermiticity 4.3e-19, Parseval 5.3e-23, analytic-vs-Fock parity 6.9e-18, and literature benchmark 2.6e-19.",
+    "Independent hand re-derivations by this reviewer, which are LLM algebra and do not count as non-LLM oracles: (a) the closed-form K(0) with t1=t3=t4=0 reduces to the Jackeli-Khaliullin K = -8 J_H t2^2/(3 Delta_1 Delta_2); (b) Gamma(0) at t4=0 reduces to 16 J_H t2 (t1-t3)/(9 Delta_1 Delta_2), matching conventions-v3.0; (c) W_L(delta) = -4 Delta_L delta/(Delta_L^2-delta^2)^2 = d/d(delta) of (-2 R_L); (d) the O(t^2) signs satisfy d_delta H_eff^(2) = delta Nbar_i^(2) with H_E = (delta/2)(Nbar_i - Nbar_j) and exact neutrality; (e) the code m2 = V R O R V and m3 = -(V R O R V_QQ R V + V R V_QQ R O R V) equal d/d(eps) of H^(2) = -V R V and H^(3) = +V R V_QQ R V, using dR = -R O R and P0 V P0 = 0; (f) at 3rd order only (2,1,0)-type intermediates occur, because (3,0,0) needs 4 hops; (g) the gauge-connection identity d H_eff = U^dagger dH U + [A, H_eff] with A = (dU)^dagger U is implemented consistently in verify_bond_hellmann_feynman_and_connection and verify_triangle_hellmann_feynman_and_connection; (h) the null-DM proof (SO(3) principal-axis rotation, then C2x, C2y and C2z) is logically sound for real symmetric T_ij.",
+    "Not independently run: conventions verifier contracts/verify_conventions_v3.py (the file is not in the read set), sync_external_data.py --verify, and any regeneration of the exports from ec66c17."
+  ],
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "S1",
+      "category": "conventions_provenance",
+      "location": "KNOWLEDGE_MAP.md L18; qsl_conventions_v3.json (staged Hub branch fix/qsl-issue35-global-embedding)",
+      "description": "Alignment with conventions-v3.0 (schema_version 3) holds for what the contract specifies. The kitaev_derivation block gives H_bond = S_i.J_gamma.S_j, Pauli export J/4 (J_Pauli = J_spin12/4, J = 4 J_Pauli, h = 2 h_Pauli), the Jackeli-Khaliullin K sign, the Gamma(t4=0) formula, and the 66/816-state oracle runtime stack. The contract does NOT codify the carrier sign (delta N^elec,eff = -delta Nbar^eff, rho_i = +e delta Nbar^eff = -e delta N^elec,eff, e>0) or the two SOC regimes (soc_projector_charge_denom vs finite_soc_full66). These are local KD conventions. They are internally consistent in the derivation note, the docstrings, the export meta unit_convention, and KNOWLEDGE_MAP. KNOWLEDGE_MAP also cites contracts/qsl_conventions.json, while the staged artifact is qsl_conventions_v3.json, and that artifact is not yet on Hub main.",
+      "recommendation": "Merge the Hub conventions branch first, or state in the PR body that the conventions-v3.0 alignment is conditional on that merge. Reconcile the cited filename. Propose a Hub-level entry for the carrier and charge-sign convention and the two SOC regimes via supervisor_inbox.py enqueue --to legislation; this is a follow-up, not a blocker for this PR.",
+      "blocking": false
+    },
+    {
+      "id": "F-02",
+      "severity": "S1",
+      "category": "regime_boundary_documentation",
+      "location": "doc/rnd/exploratory/charge_density_operator_derivation.md (Sec. 1 and Sec. 5)",
+      "description": "KNOWLEDGE_MAP states both regimes clearly. soc_projector_charge_denom (34/608 states) is valid for t^2/U << (3/2) lambda << U-3J_H and is not literal lambda -> infinity. finite_soc_full66 (66/816 states) needs lambda > 0. The perturbative-validity scans show finite-g failures: a 97.28% K error at g=1, and a small-SOC lambda=0.02 eV intruder that fails closed (ranks 0,1,3,4). The derivation note itself only names the soc_projector Kanamori gaps. Its oracle table lists parity only in soc_projector_charge_denom. It does not say whether the SymPy and 12-path closed forms are valid only in soc_projector mode, nor that finite-SOC charge densities are numeric only. The code path compute_three_site_charge_density_816 supports both modes, but the 12-path engine uses bare Kanamori gaps and so is soc_projector-only.",
+      "recommendation": "Add a short regime-boundary paragraph and a finite_soc_full66 row to the derivation note and the export meta. It should say that analytic closed forms are soc_projector-only, that finite-SOC results come from the numerical resolvent, and that finite-g validity is given by the #7 scan, not by the Taylor coefficients.",
+      "blocking": false
+    },
+    {
+      "id": "F-03",
+      "severity": "S1",
+      "category": "export_provenance_freshness",
+      "location": "data/exports/charge_density_operator_v1.meta.json L6-L8",
+      "description": "The export header records git_sha 4a57769 (git_clean true). That is neither the candidate (ec66c17) nor the verified commit (9c446f2). The export is self-consistent, but candidate-bound byte reproducibility is not shown in the read set. The 1-line .gitignore change in ec66c17 cannot affect the numerics, but any service edits between 4a57769 and 9c446f2 could.",
+      "recommendation": "Before merge, regenerate the exports at the final SHA and confirm byte-identical .dat sha256 values, or record a parity statement in the PR. The same applies to perturbative_validity_g_scan.meta.json.",
+      "blocking": false
+    },
+    {
+      "id": "F-04",
+      "severity": "S1",
+      "category": "evidence_traceability",
+      "location": "PR diff stat: deletion of the independent-foundations-20261202 evidence directory (REPORT.md, TRUNCATION_REPORT.md, ring_oracle.py, selector_probe.py, truncation_oracle.py, and the *_evidence.json files; about 1,800 deleted lines)",
+      "description": "The PR deletes this scratch/evidence bundle. KNOWLEDGE_MAP still cites numbers that appear to have come from it: the #8 hexagon ring figures (yzxyzx commutes with all 6 bonds, Parseval <= 3.4e-21, 2,080 strings, 0.0123%/0.0019%) and the #7 truncation errors. The stat truncates the directory path. Nothing in the read set shows that these claims are re-anchored in the committed exports or in LOG_DISCOVERY_AND_PIVOTS.md (which gains only 2 lines).",
+      "recommendation": "State in the PR or the discovery log where each deleted artifact's claims now live. Retain a hash-indexed manifest if the files were intentionally pruned. This concerns repository intelligibility and traceability, not correctness.",
+      "blocking": false
+    },
+    {
+      "id": "F-05",
+      "severity": "S1",
+      "category": "literature_reconciliation_epistemics",
+      "location": "charge_density.py module docstring; derivation note Sec. 4 items 2-3; KNOWLEDGE_MAP row on the 816-state cluster",
+      "description": "The reconciliations rest on interpretive normalizations that the repository itself derives from the candidate's own readings of the papers. Pereira-Egger Eqs. 5-6 are matched to electron imbalance, while Eq. 10 and SM Eq. 33 are matched to hole imbalance with sign +1. SM Eq. 38 is said to carry an overall minus sign. Freitas Eqs. 34-35 are matched only up to a constant factor of -1/2 (hole) or +1/2 (electron), explained as ordered-pair sum_{j != k} normalization. The sign of t2' differs between the papers (+60 vs -60 meV). The residuals are zero in this reading, and a consistent factor across Eqs. 34 and 35 supports the normalization explanation. But 'reproduces ... with zero symbolic residual' overstates the case, because the residual vanishes only after these identified factors and carrier choices. This is a software-and-literature-consistency result, not a proof of the papers' conventions. The cross-paper t2' sign reflects a convention difference, since sign(t2') depends on orbital-phase and H_t sign choices, and the candidate does not state which signed t2' is physical for alpha-RuCl3.",
+      "recommendation": "Reword to 'reproduces up to the stated, independently motivated normalization'. Add one sentence on the t2' sign-convention dependence. Re-verify the printed equation signs and factors against the PDFs; this audit did not fetch them.",
+      "blocking": false
+    },
+    {
+      "id": "F-06",
+      "severity": "S0",
+      "category": "test_and_import_cost",
+      "location": "services/biased_bond_exchange.py L113 (module-level _EXACT_FL_TENSORS); three_site_oracle.py L110 (_P_BASIS_816); make verify = 6009.63 s",
+      "description": "Import-time construction of the sympy F_L tensors (6^4 simplify loops) and the 816x8 basis taxes every importer, including charge_density and perturbative_validity. The full suite takes 1 h 40 min, which is hard to run as a routine merge gate.",
+      "recommendation": "Make the construction lazy (functools.cache), and tag the oracle-heavy tests with a slow marker plus a fast tier for CI. This is a follow-up.",
+      "blocking": false
+    },
+    {
+      "id": "F-07",
+      "severity": "S0",
+      "category": "modularity_and_api_hygiene",
+      "location": "charge_density.py (799 LOC), biased_bond_exchange.py (740), perturbative_validity.py (700); cross-module private imports (_carrier_sign, _extract_full_tensor_num, _P_BASIS_816, _N_DIAGS_816, _three_site_active_partition); assert len(pots) == 3; np.any(np.abs(q_basis) > 0.5) basis-mask heuristic",
+      "description": "The LOC ratchet is satisfied: max 799 against the 900 limit (gate ok:true). charge_density.py is close to the ceiling, and further growth should split by section: bond, triangle, literature formulas. Several underscore-private symbols are imported across service modules. Production asserts are stripped under python -O. The soc_projector Q-index selection depends on the structure of the basis, not on an explicit mask.",
+      "recommendation": "On the next touch, promote the shared helpers to public names in a core module, use explicit raises instead of asserts, and reuse _Q_CHARGE_MASK_816 (as perturbative_validity.py does) instead of the amplitude heuristic.",
+      "blocking": false
+    }
+  ],
+  "summary": "APPROVE for release_main, with seven non-blocking follow-ups (five S1, two S0). I found no unresolved S2/S3 scientific or sign defect and no modularity violation. Scope: this was a read-only audit of the stat, the conventions JSON, KNOWLEDGE_MAP.md, the derivation note, the export meta header, and spot-checks of charge_density.py, biased_bond_exchange.py, three_site_oracle.py, perturbative_validity.py, validity_core.py and export_perturbative_validity.py. I did not re-run any oracle. The derivation note is at doc/rnd/exploratory/charge_density_operator_derivation.md, not doc/rnd/ as named in the request.\n\nKey conclusions. (1) The O(t^2) biased-bond and O(t^3) three-site dressed-density algebra is internally consistent and sign-correct. The code's m2/m3 are exactly the parameter derivatives of H^(2) and H^(3). Hellmann-Feynman and the gauge-connection commutator A = (dU)^dagger U are implemented consistently. Neutrality holds by construction. The closed-form K and Gamma reduce to the Jackeli-Khaliullin and conventions-v3.0 values. The null-DM proof is sound. (2) The hole/electron convention is consistent across code, docstrings, derivation note, export meta and KNOWLEDGE_MAP: rho_i = +e delta Nbar_i = -e delta N_i^elec, e>0. The Pauli bridge is consistent: J_Pauli = J_spin12/4, equivalently J = 4 J_Pauli. (3) The SOC regime boundaries are explicit in KNOWLEDGE_MAP and demonstrated by the validity scans, including fail-closed behaviour, but the derivation note and export meta should say which results are analytic (soc_projector-only) and which are numerical (finite_soc_full66) (F-02). (4) Conventions-v3.0 does not yet contain the Wave-4 carrier/charge-sign or SOC-regime entries, and the contract file is staged off Hub main (F-01).\n\nEpistemic status: the Taylor-coefficient and finite-cluster results are exact within the stated models. They are not lattice convergence proofs, and KNOWLEDGE_MAP says so honestly. The literature reconciliations hold only after the stated normalizations (F-05).\n\nRecommended merge order: Hub conventions branch first (F-01), then regenerate the exports at the final SHA (F-03), and account for the deleted evidence directory (F-04). Agent vs. PI ownership: agents (blue-kd and the Hub coordinator) own F-01 through F-07. PI action: none required for this verdict. Final main-merge sign-off remains with the PI."
+}
