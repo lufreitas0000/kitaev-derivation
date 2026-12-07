@@ -1,0 +1,55 @@
+{
+  "candidate_sha": "1db307092d45232a9af513d74aa453049e0ce841",
+  "physical_dimensions": {
+    "full": 924,
+    "one_per_site": 64,
+    "charge": 860
+  },
+  "true_wp_bond_commutators_frobenius": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "legacy_string_bond_commutators_frobenius": [
+    16.0,
+    16.0,
+    16.0,
+    16.0,
+    16.0,
+    16.0
+  ],
+  "numpy_version": "2.5.5",
+  "rows": [
+    {
+      "u_eff": 2.0,
+      "t_iso": 0.1,
+      "t_kitaev": 0.16,
+      "independent_vs_candidate_max_abs": 2.172375311827843e-19,
+      "true_wp_coefficient": -3.3569235000000005e-06,
+      "legacy_string_coefficient": 1.2771076500000001e-05,
+      "scalar_coefficient": -1.598534999999993e-07,
+      "wp_squared_frobenius_fraction": 0.00012299200019038912,
+      "ring_frobenius_norm": 0.002421547537600962,
+      "independent_parseval_residual": 7.623296525288703e-21,
+      "nonzero_strings_above_1e_minus14": 2080,
+      "candidate_resolvent_vs_bdl_max_abs": 5.186979925778788e-07
+    },
+    {
+      "u_eff": 2.5,
+      "t_iso": 0.15,
+      "t_kitaev": 0.2,
+      "independent_vs_candidate_max_abs": 8.6752304905701e-19,
+      "true_wp_coefficient": -2.3612400000000023e-06,
+      "legacy_string_coefficient": 3.2475240000000007e-05,
+      "scalar_coefficient": -1.124399999999763e-07,
+      "wp_squared_frobenius_fraction": 1.9357498456556976e-05,
+      "ring_frobenius_norm": 0.004293441027278251,
+      "independent_parseval_residual": 0.0,
+      "nonzero_strings_above_1e_minus14": 2080,
+      "candidate_resolvent_vs_bdl_max_abs": 7.307941470760099e-07
+    }
+  ]
+}
